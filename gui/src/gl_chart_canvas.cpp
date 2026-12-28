@@ -2160,6 +2160,20 @@ void glChartCanvas::DrawEmboss(ocpnDC &dc, emboss_data *emboss) {
   glDisable(GL_TEXTURE_2D);
 }
 
+// Custom ownship: interpolate the maximum nominal icon length in log scale.
+static double CustomOwnshipLength(double scale) {
+  const double scales[] = {10000, 50000, 100000, 300000, 500000, 1000000, 5000000};
+  const double lengths[] = {44, 40, 34, 28, 24, 20, 16};
+  if (scale <= scales[0]) return lengths[0];
+  for (int i = 1; i < 7; ++i) {
+    if (scale <= scales[i]) {
+      double t = log(scale / scales[i - 1]) / log(scales[i] / scales[i - 1]);
+      return lengths[i - 1] + t * (lengths[i] - lengths[i - 1]);
+    }
+  }
+  return lengths[6];
+}
+
 void glChartCanvas::ShipDraw(ocpnDC &dc) {
   if (!m_pParentCanvas->GetVP().IsValid()) return;
   wxPoint GPSOffsetPixels(0, 0);
@@ -2434,6 +2448,12 @@ void glChartCanvas::ShipDraw(ocpnDC &dc) {
         float h = nominal_ownship_size_pixels * scale_factor_y;
         float w = nominal_ownship_size_pixels * scale_factor_x *
                   ownship_size.x / ownship_size.y;
+        if (m_pParentCanvas->GetVP().chart_scale > 10000 && h > 0) {
+          const double target = CustomOwnshipLength(m_pParentCanvas->GetVP().chart_scale);
+          const double ratio = wxMin(1.0, target / h);
+          h *= ratio;
+          w *= ratio;
+        }
         float glw = ownship_tex_size.x, glh = ownship_tex_size.y;
         float u = ownship_size.x / glw, v = ownship_size.y / glh;
 

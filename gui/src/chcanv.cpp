@@ -6266,6 +6266,20 @@ bool ChartCanvas::CanAccelerateGlPanning() { return false; }
 void ChartCanvas::SetupGlCompression() {}
 #endif
 
+// Custom ownship: interpolate the maximum nominal icon length in log scale.
+static double CustomOwnshipLength(double scale) {
+  const double scales[] = {10000, 50000, 100000, 300000, 500000, 1000000, 5000000};
+  const double lengths[] = {44, 40, 34, 28, 24, 20, 16};
+  if (scale <= scales[0]) return lengths[0];
+  for (int i = 1; i < 7; ++i) {
+    if (scale <= scales[i]) {
+      double t = log(scale / scales[i - 1]) / log(scales[i] / scales[i - 1]);
+      return lengths[i - 1] + t * (lengths[i] - lengths[i - 1]);
+    }
+  }
+  return lengths[6];
+}
+
 void ChartCanvas::ComputeShipScaleFactor(
     float icon_hdt, int ownShipWidth, int ownShipLength,
     wxPoint2DDouble &lShipMidPoint, wxPoint &GPSOffsetPixels,
@@ -6290,6 +6304,9 @@ void ChartCanvas::ComputeShipScaleFactor(
   //  Set minimum ownship drawing size
   float ownship_min_mm = g_n_ownship_min_mm;
   ownship_min_mm = wxMax(ownship_min_mm, 1.0);
+  if (GetVP().chart_scale > 10000 && screenResolution > 0)
+    ownship_min_mm = wxMin(ownship_min_mm,
+                          CustomOwnshipLength(GetVP().chart_scale) / screenResolution);
 
   //  Calculate Nautical Miles distance from midships to gps antenna
   float hdt_ant = icon_hdt + 180.;
@@ -6303,7 +6320,7 @@ void ChartCanvas::ComputeShipScaleFactor(
 
   //  If the drawn ship size is going to be clamped, adjust the gps antenna
   //  offsets
-  if (shipLength_mm < ownship_min_mm) {
+  if (shipLength_mm > 0 && shipLength_mm < ownship_min_mm) {
     dy /= shipLength_mm / ownship_min_mm;
     dx /= shipLength_mm / ownship_min_mm;
   }
@@ -6492,6 +6509,16 @@ void ChartCanvas::ShipDraw(ocpnDC &dc) {
         dc.SetBrush(wxBrush(GetGlobalColor("UIBCK")));
         dc.StrokeCircle(lGPSPoint.m_x, lGPSPoint.m_y, circle_rad);
       } else {  // Fixed bitmap icon.
+        if (GetVP().chart_scale > 10000) {
+          const double target = CustomOwnshipLength(GetVP().chart_scale);
+          const double factor = g_ShipScaleFactorExp > 1
+              ? log(g_ShipScaleFactorExp) + 1.0 : 1.0;
+          const double ratio = wxMin(1.0, target / (pos_image.GetHeight() * factor));
+          if (ratio < 1.0)
+            pos_image.Rescale(wxMax(1, (int)(pos_image.GetWidth() * ratio)),
+                              wxMax(1, (int)(pos_image.GetHeight() * ratio)),
+                              wxIMAGE_QUALITY_HIGH);
+        }
         /* non opengl, or suboptimal opengl via ocpndc: */
         wxPoint rot_ctr(pos_image.GetWidth() / 2, pos_image.GetHeight() / 2);
         wxImage rot_image =
