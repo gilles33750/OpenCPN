@@ -2163,7 +2163,7 @@ void glChartCanvas::DrawEmboss(ocpnDC &dc, emboss_data *emboss) {
 // Custom ownship: interpolate the maximum nominal icon length in log scale.
 static double CustomOwnshipLength(double scale) {
   const double scales[] = {10000, 50000, 100000, 300000, 500000, 1000000, 5000000};
-  const double lengths[] = {44, 40, 34, 28, 24, 20, 16};
+  const double lengths[] = {44, 40, 36, 30, 26, 22, 18};
   if (scale <= scales[0]) return lengths[0];
   for (int i = 1; i < 7; ++i) {
     if (scale <= scales[i]) {

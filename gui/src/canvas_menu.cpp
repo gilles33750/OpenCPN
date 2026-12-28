@@ -209,6 +209,9 @@ CanvasMenuHandler::CanvasMenuHandler(ChartCanvas *parentCanvas,
   if (!m_scaledFont.IsOk()) {
     wxFont *qFont = GetOCPNScaledFont(_("Menu"));
     m_scaledFont = *qFont;
+#if defined(__WXMSW__)
+    m_scaledFont.SetPointSize(wxMax(11, m_scaledFont.GetPointSize()));
+#endif
   }
 
   m_DIPFactor = g_Platform->GetDisplayDIPMult(wxTheApp->GetTopWindow());
@@ -222,9 +225,10 @@ CanvasMenuHandler::~CanvasMenuHandler() {}
 
 void CanvasMenuHandler::PrepareMenuItem(wxMenuItem *item) {
 #if defined(__WXMSW__)
-  wxColour ctrl_back_color = GetGlobalColor("DILG1");  // Control Background
+  // NavPilot palette for native chart context menus.
+  wxColour ctrl_back_color(36, 48, 62);
   item->SetBackgroundColour(ctrl_back_color);
-  wxColour menu_text_color = GetGlobalColor("UITX1");
+  wxColour menu_text_color(245, 248, 252);
   item->SetTextColour(menu_text_color);
 #endif
 }
