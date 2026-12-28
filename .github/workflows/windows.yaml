@@ -1,19 +1,15 @@
 ---
 
-name: Windows
+name: Windows x86 - Custom Ownship
 
 'on':
+  workflow_dispatch:
   push:
     branches:
-      - master
-      - v5.14.x
-    paths-ignore:
-      - 'buildandroid/**'
-  pull_request:
-    branches:
-      - master
-    paths-ignore:
-      - 'buildandroid/**'
+      - custom-ownship
+
+permissions:
+  contents: read
 
 env:
   # Customize the CMake build type here (Release, Debug, RelWithDebInfo, etc.)
@@ -76,9 +72,9 @@ jobs:
           cd build
           cmake --build . --config $CONFIGURATION --target run-tests
 
-      - name: Upload
-        shell: bash
-        run: ci/generic-upload.sh
-        env:
-          CLOUDSMITH_API_KEY: ${{ secrets.CLOUDSMITH_API_KEY }}
-          CLOUDSMITH_REPO: ${{ secrets.CLOUDSMITH_REPO }}
+      - name: Upload custom Windows installer
+        uses: actions/upload-artifact@v4
+        with:
+          name: OpenCPN-Custom-Windows-x86
+          path: build/*.exe
+          if-no-files-found: error
