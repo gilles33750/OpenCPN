@@ -6378,8 +6378,7 @@ void ChartCanvas::ShipDraw(ocpnDC &dc) {
   // TODO: fix to include actual size of boat that will be rendered
   int img_height = 0;
   if (bb_screen.PointInBox(lShipMidPoint, 20)) {
-    if (GetVP().chart_scale >
-        300000)  // According to S52, this should be 50,000
+    if (false)  // Custom ownship: retain boat silhouette at all chart scales
     {
       ShipDrawLargeScale(dc, lShipMidPoint);
       img_height = 20;
