@@ -2246,8 +2246,7 @@ void glChartCanvas::ShipDraw(ocpnDC &dc) {
     if (g_GLOptions.m_GLLineSmoothing) glEnable(GL_LINE_SMOOTH);
     if (g_GLOptions.m_GLPolygonSmoothing) glEnable(GL_POLYGON_SMOOTH);
 
-    if (m_pParentCanvas->GetVP().chart_scale >
-        300000)  // According to S52, this should be 50,000
+    if (false)  // Custom ownship: retain boat silhouette at all chart scales
     {
       float scale_factor = 1.0;
       // Scale the generic icon to ChartScaleFactor, slightly softened....
