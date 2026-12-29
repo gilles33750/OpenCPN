@@ -47,6 +47,7 @@
 #endif
 #include "tcmgr.h"
 #include "top_frame.h"
+#include "custom_navpilot_dialog_theme.h"
 
 #define UTCINPUT 0  //!< Format date/time in UTC.
 #define LTINPUT \
@@ -1000,7 +1001,10 @@ void RoutePropDlgImpl::SaveChanges() {
   }
 }
 
-void RoutePropDlgImpl::SetColorScheme(ColorScheme cs) { DimeControl(this); }
+void RoutePropDlgImpl::SetColorScheme(ColorScheme cs) {
+  DimeControl(this);
+  navpilot_theme::ApplyDialog(this, cs);
+}
 
 void RoutePropDlgImpl::SaveGeometry() {
   GetSize(&g_route_prop_sx, &g_route_prop_sy);
@@ -1400,6 +1404,7 @@ void RoutePropDlgImpl::OnHyperlinkClick(wxHyperlinkEvent& event) {
 
 void RoutePropDlgImpl::HyperlinkContextMenu(wxMouseEvent& event) {
   m_pEditedLink = (wxHyperlinkCtrl*)event.GetEventObject();
+  navpilot_theme::ApplyNativeMenu(m_menuLink, global_color_scheme);
   m_scrolledWindowLinks->PopupMenu(
       m_menuLink, m_pEditedLink->GetPosition().x + event.GetPosition().x,
       m_pEditedLink->GetPosition().y + event.GetPosition().y);

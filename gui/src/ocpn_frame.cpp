@@ -150,6 +150,7 @@
 #include "toolbar.h"
 #include "track_prop_dlg.h"
 #include "user_colors.h"
+#include "custom_navpilot_dialog_theme.h"
 #include "waypointman_gui.h"
 #include "canvas_options.h"
 #include "udev_rule_mgr.h"
@@ -1080,7 +1081,10 @@ void MyFrame::SetAndApplyColorScheme(ColorScheme cs) {
 
 void MyFrame::ApplyGlobalColorSchemetoStatusBar() {
   if (m_pStatusBar != NULL) {
-    m_pStatusBar->SetBackgroundColour(GetGlobalColor("UIBDR"));  // UINFF
+    const bool dim = navpilot_theme::Dim(global_color_scheme);
+    m_pStatusBar->SetBackgroundColour(navpilot_theme::Background(dim));
+    m_pStatusBar->SetForegroundColour(navpilot_theme::Text(dim));
+    navpilot_theme::Bold(m_pStatusBar);
     m_pStatusBar->ClearBackground();
   }
 }

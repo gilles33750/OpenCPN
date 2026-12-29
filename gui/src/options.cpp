@@ -119,6 +119,7 @@
 #include "s57_load.h"
 #include "styles.h"
 #include "top_frame.h"
+#include "custom_navpilot_dialog_theme.h"
 #include "usb_devices.h"
 #include "waypointman_gui.h"
 
@@ -917,7 +918,10 @@ void MMSIEditDialog::CreateControls() {
   SetColorScheme(GLOBAL_COLOR_SCHEME_RGB);
 }
 
-void MMSIEditDialog::SetColorScheme(ColorScheme cs) { DimeControl(this); }
+void MMSIEditDialog::SetColorScheme(ColorScheme cs) {
+  DimeControl(this);
+  navpilot_theme::ApplyDialog(this, cs);
+}
 
 void MMSIEditDialog::OnMMSIEditCancelClick(wxCommandEvent& event) {
   EndModal(wxID_CANCEL);
@@ -1129,6 +1133,7 @@ void MMSIListCtrl::OnListItemRightClick(wxListEvent& event) {
 #endif
 
   wxPoint p = ScreenToClient(wxGetMousePosition());
+  navpilot_theme::ApplyNativeMenu(menu, global_color_scheme);
   PopupMenu(menu, p.x, p.y);
 
   SetItemCount(g_MMSI_Props_Array.GetCount());
@@ -6188,6 +6193,7 @@ void options::SetColorScheme(ColorScheme cs) {
 
   //  Some panels need specific color change method
   comm_dialog->SetColorScheme(cs);
+  navpilot_theme::ApplyDialog(this, cs);
 }
 
 void options::OnAISRolloverClick(wxCommandEvent& event) {

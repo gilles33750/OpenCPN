@@ -47,6 +47,7 @@
 #include "routemanagerdialog.h"
 #include "routeman_gui.h"
 #include "top_frame.h"
+#include "custom_navpilot_dialog_theme.h"
 #include "track_printout.h"
 #include "track_prop_dlg.h"
 
@@ -106,6 +107,7 @@ TrackPropDlg::TrackPropDlg(wxWindow* parent, wxWindowID id,
   CreateControls();
 #endif
 
+  navpilot_theme::ApplyDialog(this, global_color_scheme);
   RecalculateSize();
 
   // Centre( );
@@ -1416,6 +1418,8 @@ void TrackPropDlg::OnTrackPropRightClick(wxListEvent& event) {
   wxMenuItem* copyItem =
       menu.Append(ID_RCLK_MENU_COPY_TEXT, _("&Copy all as text"));
 
+  navpilot_theme::ApplyNativeMenu(&menu, global_color_scheme);
+
   PopupMenu(&menu);
 }
 
@@ -1478,6 +1482,7 @@ void TrackPropDlg::m_hyperlinkContextMenu(wxMouseEvent& event) {
   Connect(
       wxEVT_COMMAND_MENU_SELECTED,
       (wxObjectEventFunction)(wxEventFunction)&TrackPropDlg::PopupMenuHandler);
+  navpilot_theme::ApplyNativeMenu(m_menuLink, global_color_scheme);
   m_scrolledWindowLinks->PopupMenu(
       m_menuLink, m_pEditedLink->GetPosition().x + event.GetPosition().x,
       m_pEditedLink->GetPosition().y + event.GetPosition().y);

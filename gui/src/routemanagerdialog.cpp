@@ -77,6 +77,7 @@
 #include "send_to_peer_dlg.h"
 #include "styles.h"
 #include "top_frame.h"
+#include "custom_navpilot_dialog_theme.h"
 #include "model/svg_utils.h"
 #include "track_prop_dlg.h"
 
@@ -1143,7 +1144,10 @@ void RouteManagerDialog::OnOK(wxCommandEvent &event) {
   Hide();
 }
 
-void RouteManagerDialog::SetColorScheme() { DimeControl(this); }
+void RouteManagerDialog::SetColorScheme() {
+  DimeControl(this);
+  navpilot_theme::ApplyDialog(this, global_color_scheme);
+}
 
 void RouteManagerDialog::OnShowAllRteCBClicked(wxCommandEvent &event) {
   bool viz = m_cbShowAllRte->GetValue();
@@ -1858,6 +1862,7 @@ void RouteManagerDialog::OnTrkRightClick(wxListEvent &event) {
   cleanItem->Enable(m_pTrkListCtrl->GetSelectedItemCount() == 1);
   wxMenuItem *copyItem = menu.Append(TRACK_COPY_TEXT, _("&Copy as text"));
   copyItem->Enable(m_pTrkListCtrl->GetSelectedItemCount() > 0);
+  navpilot_theme::ApplyNativeMenu(&menu, global_color_scheme);
   PopupMenu(&menu);
 }
 

@@ -63,6 +63,7 @@
 #include "tcmgr.h"
 #include "tc_win.h"
 #include "ui_utils.h"
+#include "custom_navpilot_dialog_theme.h"
 
 #ifdef __ANDROID__
 #include "androidUTIL.h"
@@ -854,7 +855,10 @@ void MarkInfoDlg::InitialFocus() {
   m_textName->SetInsertionPointEnd();
 }
 
-void MarkInfoDlg::SetColorScheme(ColorScheme cs) { DimeControl(this); }
+void MarkInfoDlg::SetColorScheme(ColorScheme cs) {
+  DimeControl(this);
+  navpilot_theme::ApplyDialog(this, cs);
+}
 
 void MarkInfoDlg::ClearData() {
   m_pRoutePoint = NULL;
@@ -1088,6 +1092,7 @@ void MarkInfoDlg::m_htmlListContextMenu(wxMouseEvent& event) {
       wxEVT_COMMAND_MENU_SELECTED,
       wxCommandEventHandler(MarkInfoDlg::On_html_link_popupmenu_Click), NULL,
       this);
+  navpilot_theme::ApplyNativeMenu(popup, global_color_scheme);
   PopupMenu(popup);
   delete popup;
 #else
@@ -1144,6 +1149,7 @@ void MarkInfoDlg::m_htmlListContextMenu(wxMouseEvent& event) {
         this);
     wxPoint p = m_scrolledWindowLinks->GetPosition();
     p.x += m_scrolledWindowLinks->GetSize().x / 2;
+    navpilot_theme::ApplyNativeMenu(popup, global_color_scheme);
     PopupMenu(popup, p);
     delete popup;
 
@@ -1239,6 +1245,8 @@ void MarkInfoDlg::OnRightClickLatLon(wxCommandEvent& event) {
   popup->Connect(wxEVT_COMMAND_MENU_SELECTED,
                  wxCommandEventHandler(MarkInfoDlg::OnCopyPasteLatLon), NULL,
                  this);
+
+  navpilot_theme::ApplyNativeMenu(popup, global_color_scheme);
 
   PopupMenu(popup);
   delete popup;

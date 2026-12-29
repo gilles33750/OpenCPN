@@ -24,20 +24,37 @@ function Check-X86([string]$Path) {
     } finally { $stream.Dispose() }
 }
 
-$oldSetups = @(Get-ChildItem -LiteralPath $OldArtifactDir -Recurse -File -Filter '*setup.exe')
-if ($oldSetups.Count -ne 1) { throw 'Expected exactly one previous Custom installer.' }
-$sevenZip = (Get-Command 7z.exe -ErrorAction SilentlyContinue)
-if ($null -eq $sevenZip) { $sevenZipPath = Join-Path $env:ProgramFiles '7-Zip\7z.exe' }
-else { $sevenZipPath = $sevenZip.Source }
-if (-not (Test-Path -LiteralPath $sevenZipPath)) { throw '7-Zip unavailable.' }
-
-$extract = Join-Path $OldArtifactDir 'extracted'
-New-Item -ItemType Directory -Path $extract -Force | Out-Null
-& $sevenZipPath x -y "-o$extract" $oldSetups[0].FullName
-if ($LASTEXITCODE -ne 0) { throw 'Could not extract the previous installer.' }
-$oldExes = @(Get-ChildItem -LiteralPath $extract -Recurse -File -Filter 'opencpn.exe')
-if ($oldExes.Count -ne 1) { throw 'Expected exactly one previous OpenCPN executable.' }
-$oldExe = $oldExes[0].FullName
+# Use the verified executable from the preceding incremental release when
+# available. Retain the installer baseline path for older releases.
+$previousExe = Join-Path $OldArtifactDir 'opencpn.exe'
+$previousManifest = Join-Path $OldArtifactDir 'update-manifest.json'
+if ((Test-Path -LiteralPath $previousExe -PathType Leaf) -and
+    (Test-Path -LiteralPath $previousManifest -PathType Leaf)) {
+    $previous = Get-Content -LiteralPath $previousManifest -Raw | ConvertFrom-Json
+    if ($previous.schema -ne 1 -or
+        $previous.product -ne 'OpenCPN-Custom-Windows-x86' -or
+        $previous.to_version -ne $FromVersion -or
+        (Get-FileHash -LiteralPath $previousExe -Algorithm SHA256).Hash -ne $previous.to_sha256) {
+        throw 'Previous update manifest or executable did not match the requested baseline.'
+    }
+    $oldExe = $previousExe
+} else {
+    $oldSetups = @(Get-ChildItem -LiteralPath $OldArtifactDir -Recurse -File -Filter '*setup.exe')
+    if ($oldSetups.Count -ne 1) { throw 'Expected exactly one previous Custom installer.' }
+    $sevenZip = (Get-Command 7z.exe -ErrorAction SilentlyContinue)
+    if ($null -eq $sevenZip) { $sevenZipPath = Join-Path $env:ProgramFiles '7-Zip\7z.exe' }
+    else { $sevenZipPath = $sevenZip.Source }
+    if (-not (Test-Path -LiteralPath $sevenZipPath)) { throw '7-Zip unavailable.' }
+    
+    $extract = Join-Path $OldArtifactDir 'extracted'
+    New-Item -ItemType Directory -Path $extract -Force | Out-Null
+    & $sevenZipPath x -y "-o$extract" $oldSetups[0].FullName
+    if ($LASTEXITCODE -ne 0) { throw 'Could not extract the previous installer.' }
+    $oldExes = @(Get-ChildItem -LiteralPath $extract -Recurse -File -Filter 'opencpn.exe')
+    if ($oldExes.Count -ne 1) { throw 'Expected exactly one previous OpenCPN executable.' }
+    $oldExe = $oldExes[0].FullName
+    
+}
 
 Check-X86 $oldExe
 Check-X86 $NewExe

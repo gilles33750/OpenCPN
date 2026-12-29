@@ -41,6 +41,7 @@
 #include "routemanagerdialog.h"
 #include "styles.h"
 #include "top_frame.h"
+#include "custom_navpilot_dialog_theme.h"
 
 AISTargetListDialog *g_pAISTargetList;  // Global instance
 
@@ -850,7 +851,10 @@ void AISTargetListDialog::OnClose(wxCloseEvent &event) {
 
 void AISTargetListDialog::Disconnect_decoder() { m_pdecoder = NULL; }
 
-void AISTargetListDialog::SetColorScheme() { DimeControl(this); }
+void AISTargetListDialog::SetColorScheme() {
+  DimeControl(this);
+  navpilot_theme::ApplyDialog(this, global_color_scheme);
+}
 
 void AISTargetListDialog::OnPaneClose(wxAuiManagerEvent &event) {
   if (event.pane->name == "AISTargetList") {
@@ -1369,6 +1373,8 @@ void AISTargetListDialog::OnRightClickContext(wxCommandEvent &event) {
     popup->Connect(wxEVT_COMMAND_MENU_SELECTED,
                    wxCommandEventHandler(AISTargetListDialog::OnContextUndock),
                    NULL, this);
+
+    navpilot_theme::ApplyNativeMenu(popup, global_color_scheme);
 
     PopupMenu(popup);
     delete popup;
