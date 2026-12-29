@@ -37,6 +37,18 @@
 #include <wx/listbook.h>
 #include <wx/menu.h>
 
+#ifdef __WXMSW__
+#include <wx/control.h>
+#include <wx/dcbuffer.h>
+#include <wx/dcclient.h>
+#include <wx/display.h>
+#include <wx/evtloop.h>
+#include <wx/popupwin.h>
+#include <wx/msw/wrapwin.h>
+#include <utility>
+#include <vector>
+#endif
+
 #include "model/ais_decoder.h"
 #include "model/ais_state_vars.h"
 #include "model/ais_target_data.h"
@@ -173,6 +185,10 @@ enum {
   ID_DEF_MENU_LAST
 };
 
+#ifdef __WXMSW__
+#include "custom_canvas_menu.h"
+#endif
+
 // Helper to create menu label + hotkey string when registering menus
 static wxString _menuText(wxString name, wxString shortcut) {
   wxString menutext;
@@ -281,6 +297,9 @@ void CanvasMenuHandler::SetMenuItemFont1(wxMenuItem *item) {
 }
 
 void CanvasMenuHandler::CanvasPopupMenu(int x, int y, int seltype) {
+#ifdef __WXMSW__
+  if (custom_canvas_menu::menuActive) return;
+#endif
   wxMenu *contextMenu = new wxMenu;
   wxMenu *menuWaypoint = NULL;
   wxMenu *menuRoute = NULL;
@@ -1037,7 +1056,39 @@ void CanvasMenuHandler::CanvasPopupMenu(int x, int y, int seltype) {
     setMenuStyleSheet(menuAIS, GetOCPNGUIScaledFont(_("Menu")));
 #endif
 
+#ifdef __WXMSW__
+    // Shift + right click retains the original native menu for keyboard
+    // accelerators, accessibility, and any unexpected display issue.
+    bool customShown = false;
+    wxMenuItem* selected = nullptr;
+    if (!wxGetKeyState(WXK_SHIFT)) {
+      custom_canvas_menu::Popup popup;
+      if (popup.Init(parent, menuFocus, contextMenu,
+                     parent->ClientToScreen(wxPoint(x, y)), m_scaledFont,
+                     global_color_scheme == GLOBAL_COLOR_SCHEME_DUSK ||
+                         global_color_scheme == GLOBAL_COLOR_SCHEME_NIGHT)) {
+        customShown = true;
+        selected = popup.Run();
+      }
+    }
+    if (customShown) {
+      if (selected && selected->IsEnabled()) {
+        // Match native check/radio semantics before dispatching the real ID.
+        if (selected->GetKind() == wxITEM_CHECK)
+          selected->Check(!selected->IsChecked());
+        else if (selected->GetKind() == wxITEM_RADIO)
+          selected->Check(true);
+        wxCommandEvent event(wxEVT_MENU, selected->GetId());
+        event.SetEventObject(selected->GetMenu());
+        if (selected->IsCheckable()) event.SetInt(selected->IsChecked());
+        PopupMenuHandler(event);
+      }
+    } else {
+      parent->PopupMenu(menuFocus, x, y);
+    }
+#else
     parent->PopupMenu(menuFocus, x, y);
+#endif
 
 #ifdef __ANDROID__
     androidEnableBackButton(true);
@@ -2049,3 +2100,4 @@ void CanvasMenuHandler::PopupMenuHandler(wxCommandEvent &event) {
 
   g_click_stop = 0;  // Context menu was processed, all is well
 }
+
