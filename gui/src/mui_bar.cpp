@@ -47,6 +47,13 @@
 #include "styles.h"
 #include "tooltip.h"
 
+#ifdef __WXMSW__
+#include <wx/dcmemory.h>
+#include <wx/graphics.h>
+#include <memory>
+#include "custom_navpilot_theme.h"
+#endif
+
 #ifdef ocpnUSE_GL
 #include "gl_chart_canvas.h"
 #endif
@@ -318,28 +325,99 @@ void MUIButton::CreateControls() {
   //                       wxFONTWEIGHT_NORMAL, false, "Tahoma"));
 }
 
+#ifdef __WXMSW__
+// Original compact chart-control artwork, drawn at the actual DPI size.
+// Distinct follow states preserve the existing red/green/blue status meaning:
+// off = red target, follow = green, look-ahead = blue plus heading arrow.
+static wxBitmap NavPilotMuiBitmap(const wxString& name, const wxSize& size,
+                                 ColorScheme cs) {
+  if (size.x <= 0 || size.y <= 0) return wxNullBitmap;
+  const bool plus = name.EndsWith("MUI_zoom-in.svg");
+  const bool minus = name.EndsWith("MUI_zoom-out.svg");
+  const bool menu = name.EndsWith("MUI_menu.svg");
+  const bool ahead = name.EndsWith("MUI_follow_ahead.svg");
+  const bool active = name.EndsWith("MUI_follow_active.svg");
+  const bool follow = name.EndsWith("MUI_follow.svg") || ahead || active;
+  if (!plus && !minus && !menu && !follow) return wxNullBitmap;
+
+  const bool dim = navpilot_theme::Dim(cs);
+  const wxColour bg = navpilot_theme::Background(dim);
+  const wxColour fg = navpilot_theme::Text(dim);
+  wxBitmap bitmap(size.x, size.y);
+  wxMemoryDC dc;
+  dc.SelectObject(bitmap);
+  dc.SetBackground(wxBrush(bg));
+  dc.Clear();
+  {
+    std::unique_ptr<wxGraphicsContext> g(wxGraphicsContext::Create(dc));
+    if (!g) {
+      dc.SelectObject(wxNullBitmap);
+      return wxNullBitmap;
+    }
+    const double scale = wxMin(size.x, size.y) / 32.0;
+    g->Translate((size.x - 32 * scale) / 2.0,
+                 (size.y - 32 * scale) / 2.0);
+    g->Scale(scale, scale);
+    g->SetPen(*wxTRANSPARENT_PEN);
+    g->SetBrush(wxBrush((active || ahead) ? navpilot_theme::Highlight(dim)
+                                         : navpilot_theme::Tile(dim)));
+    g->DrawRoundedRectangle(1.5, 1.5, 29, 29, 6);
+    wxColour stroke = fg;
+    if (follow && !active && !ahead) stroke = navpilot_theme::Inactive(dim);
+    if (active) stroke = navpilot_theme::Follow(dim);
+    if (ahead) stroke = navpilot_theme::Accent(dim);
+    g->SetPen(wxPen(stroke, 2, wxPENSTYLE_SOLID));
+    g->SetBrush(*wxTRANSPARENT_BRUSH);
+    if (plus || minus) {
+      g->StrokeLine(9, 16, 23, 16);
+      if (plus) g->StrokeLine(16, 9, 16, 23);
+    } else if (menu) {
+      for (int y = 10; y <= 22; y += 6) g->StrokeLine(9, y, 23, y);
+    } else {
+      g->DrawEllipse(7, 7, 18, 18);
+      g->StrokeLine(16, 4, 16, 8);
+      g->StrokeLine(16, 24, 16, 28);
+      g->StrokeLine(4, 16, 8, 16);
+      g->StrokeLine(24, 16, 28, 16);
+      wxGraphicsPath arrow = g->CreatePath();
+      arrow.MoveToPoint(16, 10);
+      arrow.AddLineToPoint(21, 21);
+      arrow.AddLineToPoint(16, 18);
+      arrow.AddLineToPoint(11, 21);
+      arrow.CloseSubpath();
+      g->SetBrush(wxBrush(stroke));
+      g->FillPath(arrow);
+      if (ahead) {
+        g->StrokeLine(13, 5, 16, 2.5);
+        g->StrokeLine(16, 2.5, 19, 5);
+      }
+    }
+  }
+  dc.SelectObject(wxNullBitmap);
+  return bitmap;
+}
+#endif
+
+static wxBitmap LoadMuiButton(const wxString& name, const wxSize& size,
+                              ColorScheme cs) {
+  if (name.empty()) return wxNullBitmap;
+#ifdef __WXMSW__
+  wxBitmap themed = NavPilotMuiBitmap(name, size, cs);
+  if (themed.IsOk()) return themed;
+#endif
+  wxBitmap bmp = LoadSVG(name, size.x, size.y);
+  if (!bmp.IsOk()) return bmp;
+  return g_StyleManager->GetCurrentStyle()->SetBitmapBrightness(bmp, cs);
+}
+
 void MUIButton::SetColorScheme(ColorScheme cs) {
 #if 1
   if (m_cs != cs) {
-    wxColour backColor = GetGlobalColor("GREY3");
-    // SetBackgroundColour(backColor);
-
-    ocpnStyle::Style* style = g_StyleManager->GetCurrentStyle();
-
-    wxBitmap bmp = LoadSVG(m_bitmapFileState0, m_size.x, m_size.y);
-    m_bitmapState0 = style->SetBitmapBrightness(bmp, cs);
-
-    bmp = LoadSVG(m_bitmapFileState1, m_size.x, m_size.y);
-    if (bmp.IsOk())
-      m_bitmapState1 = style->SetBitmapBrightness(bmp, cs);
-    else
-      m_bitmapState1 = m_bitmapState0;
-
-    bmp = LoadSVG(m_bitmapFileState2, m_size.x, m_size.y);
-    if (bmp.IsOk())
-      m_bitmapState2 = style->SetBitmapBrightness(bmp, cs);
-    else
-      m_bitmapState2 = m_bitmapState0;
+    m_bitmapState0 = LoadMuiButton(m_bitmapFileState0, m_size, cs);
+    m_bitmapState1 = LoadMuiButton(m_bitmapFileState1, m_size, cs);
+    if (!m_bitmapState1.IsOk()) m_bitmapState1 = m_bitmapState0;
+    m_bitmapState2 = LoadMuiButton(m_bitmapFileState2, m_size, cs);
+    if (!m_bitmapState2.IsOk()) m_bitmapState2 = m_bitmapState0;
 
     switch (mState) {
       case 0:
@@ -389,17 +467,17 @@ void MUIButton::OnSize(wxSizeEvent& event) {
 
   if (!m_bitmapFileState0.IsEmpty())
     m_bitmapState0 =
-        LoadSVG(m_bitmapFileState0, event.GetSize().x, event.GetSize().y);
+        LoadMuiButton(m_bitmapFileState0, event.GetSize(), m_cs);
 
   if (!m_bitmapFileState1.IsEmpty())
     m_bitmapState1 =
-        LoadSVG(m_bitmapFileState1, event.GetSize().x, event.GetSize().y);
+        LoadMuiButton(m_bitmapFileState1, event.GetSize(), m_cs);
   if (!m_bitmapState1.IsOk() || m_bitmapFileState1.IsEmpty())
     m_bitmapState1 = m_bitmapState0;
 
   if (!m_bitmapFileState2.IsEmpty())
     m_bitmapState2 =
-        LoadSVG(m_bitmapFileState2, event.GetSize().x, event.GetSize().y);
+        LoadMuiButton(m_bitmapFileState2, event.GetSize(), m_cs);
   if (!m_bitmapState2.IsOk() || m_bitmapFileState2.IsEmpty())
     m_bitmapState2 = m_bitmapState0;
 
@@ -656,9 +734,9 @@ void MUITextButton::SetText(const wxString& text) {
 
 void MUITextButton::SetColorScheme(ColorScheme cs) {
   if (m_cs != cs) {
-    // wxColour backColor = GetGlobalColor("GREY3");
-    // SetBackgroundColour(backColor);
-
+#ifdef __WXMSW__
+    m_backgrounColor = navpilot_theme::Background(navpilot_theme::Dim(cs));
+#endif
     m_cs = cs;
   }
   BuildBitmap();
@@ -694,8 +772,13 @@ void MUITextButton::BuildBitmap() {
     image_data[idx + 2] = m_backgrounColor.Blue();
   }
 
+#ifdef __WXMSW__
+  const wxColour textColor = navpilot_theme::Text(navpilot_theme::Dim(m_cs));
+#else
+  const wxColour textColor = GetGlobalColor("CHWHT");
+#endif
   RenderStringToBuffer(image_data, t, wbox, hbox, baseline,
-                       GetGlobalColor("CHWHT"), m_backgrounColor);
+                       textColor, m_backgrounColor);
 
   wxImage fimage = wxImage(wbox, hbox, image_data);
   wxSize clip_size = wxSize(wbox, baseline + 2);
@@ -752,7 +835,11 @@ void MUIBar::Init() {
   m_canvasOptions = NULL;
   m_canvasOptionsAnimationTimer.SetOwner(this,
                                          CANVAS_OPTIONS_ANIMATION_TIMER_1);
+#ifdef __WXMSW__
+  m_backcolor = navpilot_theme::Background(false);
+#else
   m_backcolor = GetGlobalColor("GREY3");
+#endif
   m_capture_size_y = 0;
 
   m_COTopOffset = 60;  //  TODO should be below GPS/Compass
@@ -770,6 +857,9 @@ void MUIBar::Init() {
 
 void MUIBar::SetColorScheme(ColorScheme cs) {
   if (m_cs != cs) {
+#ifdef __WXMSW__
+    m_backcolor = navpilot_theme::Background(navpilot_theme::Dim(cs));
+#endif
     if (m_zinButton) m_zinButton->SetColorScheme(cs);
     if (m_zoutButton) m_zoutButton->SetColorScheme(cs);
     if (m_followButton) m_followButton->SetColorScheme(cs);

@@ -26,6 +26,9 @@
 #include "ocpn_platform.h"
 #include "navutil.h"
 #include "top_frame.h"
+#ifdef __WXMSW__
+#include "custom_navpilot_theme.h"
+#endif
 
 // Define timer event ID
 #define TOOLTIP_TIMER_ID 10002
@@ -78,9 +81,14 @@ void Tooltip::SetHiviz(bool hiviz) { m_hiviz = hiviz; }
 
 void Tooltip::SetColorScheme(ColorScheme cs) {
   m_cs = cs;
+#ifdef __WXMSW__
+  m_back_color = navpilot_theme::Background(navpilot_theme::Dim(cs));
+  m_text_color = navpilot_theme::Text(navpilot_theme::Dim(cs));
+#else
   m_back_color =
       GetGlobalColor("DILG0");  // Background gets progressively darker
   m_text_color = GetGlobalColor("DILG4");  // Text gets progressively lighter
+#endif
 }
 
 void Tooltip::SetRelativePosition(const wxRect &windowRect, int offsetX,
@@ -146,6 +154,9 @@ wxSize Tooltip::GetRenderedSize() const {
 
   wxFont *plabelFont = FontMgr::Get().GetFont(_("ToolTips"));
   wxFont sFont = plabelFont->Scaled(1.0 / scaler);
+#ifdef __WXMSW__
+  sFont.SetWeight(wxFONTWEIGHT_BOLD);
+#endif
 
   int w, h;
   cdc.GetMultiLineTextExtent(m_string, &w, &h, nullptr, &sFont);
@@ -166,6 +177,9 @@ void Tooltip::CreateBitmap() {
 
   wxFont *plabelFont = FontMgr::Get().GetFont(_("ToolTips"));
   wxFont sFont = plabelFont->Scaled(1.0 / scaler);
+#ifdef __WXMSW__
+  sFont.SetWeight(wxFONTWEIGHT_BOLD);
+#endif
 
   int w, h;
   cdc.GetMultiLineTextExtent(m_string, &w, &h, nullptr, &sFont);
@@ -182,8 +196,17 @@ void Tooltip::CreateBitmap() {
   m_pbm = new wxBitmap(m_size.x, m_size.y, -1);
   mdc.SelectObject(*m_pbm);
 
+#ifdef __WXMSW__
+  // Keep the high-visibility mode legible even with the new white text.
+  bool highVisibility = m_hiviz && navpilot_theme::Dim(m_cs);
+  const wxColour actualBack = highVisibility ? wxColour(200, 200, 200) : m_back_color;
+  const wxColour actualText = highVisibility ? wxColour(15, 20, 28) : m_text_color;
+  wxPen pborder(actualBack);
+  wxBrush bback(actualBack);
+#else
   wxPen pborder(m_text_color);
   wxBrush bback(m_back_color);
+#endif
   mdc.SetPen(pborder);
   mdc.SetBrush(bback);
 
@@ -200,8 +223,13 @@ void Tooltip::CreateBitmap() {
 
   // Draw the text
   mdc.SetFont(sFont);
+#ifdef __WXMSW__
+  mdc.SetTextForeground(actualText);
+  mdc.SetTextBackground(actualBack);
+#else
   mdc.SetTextForeground(m_text_color);
   mdc.SetTextBackground(m_back_color);
+#endif
 
   int offx = GetCharWidth();
   int offy = GetCharHeight() / 4;

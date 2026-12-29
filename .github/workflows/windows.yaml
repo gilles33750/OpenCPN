@@ -10,6 +10,7 @@ name: Windows x86 - Custom Ownship
 
 permissions:
   contents: read
+  actions: read
 
 env:
   # Customize the CMake build type here (Release, Debug, RelWithDebInfo, etc.)
@@ -77,4 +78,30 @@ jobs:
         with:
           name: OpenCPN-Custom-Windows-x86
           path: build/*.exe
+          if-no-files-found: error
+
+      # Pin the tested preceding full build. Future incremental packages
+      # change these version/run identifiers, not the updater script.
+      - name: Download validated V2.1 baseline
+        uses: actions/download-artifact@v4
+        with:
+          name: OpenCPN-Custom-Windows-x86
+          run-id: 52472129871
+          github-token: ${{ github.token }}
+          path: build/custom-update-base
+
+      - name: Create and test V2.2 incremental update
+        shell: pwsh
+        run: |
+          ./ci/custom-update/Build-Update.ps1 `
+            -OldArtifactDir build/custom-update-base `
+            -NewExe build/Release/opencpn.exe `
+            -OutputDir build/custom-update-v22 `
+            -FromVersion 2.1 -ToVersion 2.2
+
+      - name: Upload V2.2 incremental update
+        uses: actions/upload-artifact@v4
+        with:
+          name: OpenCPN-Custom-V22-Update-x86
+          path: build/custom-update-v22/*
           if-no-files-found: error

@@ -42,6 +42,9 @@
 #include "routemanagerdialog.h"
 #include "route_printout.h"
 #include "route_prop_dlg_impl.h"
+#ifdef __WXMSW__
+#include "custom_navpilot_theme.h"
+#endif
 #include "tcmgr.h"
 #include "top_frame.h"
 
@@ -907,11 +910,14 @@ void RoutePropDlgImpl::WaypointsOnDataViewListCtrlItemContextMenu(
     delItem->SetFont(*pf);
 #endif
 #if defined(__WXMSW__)
-    wxFont* pf = GetOCPNScaledFont(_("Menu"));
-    editItem->SetFont(*pf);
-    moveUpItem->SetFont(*pf);
-    moveDownItem->SetFont(*pf);
-    delItem->SetFont(*pf);
+    const wxFont font = navpilot_theme::MenuFont(*GetOCPNScaledFont(_("Menu")));
+    const bool dim = navpilot_theme::Dim(global_color_scheme);
+    wxMenuItem* items[] = {editItem, moveUpItem, moveDownItem, delItem};
+    for (wxMenuItem* item : items) {
+      item->SetFont(font);
+      item->SetBackgroundColour(navpilot_theme::Background(dim));
+      item->SetTextColour(navpilot_theme::Text(dim));
+    }
 #endif
 
     menu.Append(editItem);
@@ -937,8 +943,10 @@ void RoutePropDlgImpl::WaypointsOnDataViewListCtrlItemContextMenu(
       new wxMenuItem(&menu, ID_RCLK_MENU_COPY_TEXT, _("&Copy all as text"));
 
 #if defined(__WXMSW__)
-  wxFont* qFont = GetOCPNScaledFont(_("Menu"));
-  copyItem->SetFont(*qFont);
+  const bool dim = navpilot_theme::Dim(global_color_scheme);
+  copyItem->SetFont(navpilot_theme::MenuFont(*GetOCPNScaledFont(_("Menu"))));
+  copyItem->SetBackgroundColour(navpilot_theme::Background(dim));
+  copyItem->SetTextColour(navpilot_theme::Text(dim));
 #endif
 
   if (g_btouch) menu.AppendSeparator();

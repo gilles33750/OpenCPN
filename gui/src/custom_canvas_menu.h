@@ -3,6 +3,8 @@
 #ifndef CUSTOM_CANVAS_MENU_H
 #define CUSTOM_CANVAS_MENU_H
 
+#include "custom_navpilot_theme.h"
+
 namespace custom_canvas_menu {
 
 struct Entry {
@@ -202,13 +204,11 @@ public:
         m_work.height < parent->FromDIP(170)) return false;
     if (!Create(parent, wxBORDER_NONE | wxPU_CONTAINS_CONTROLS)) return false;
 
-    m_bg = dim ? wxColour(21, 27, 43) : wxColour(30, 43, 68);
-    m_hover = dim ? wxColour(39, 51, 72) : wxColour(49, 72, 105);
-    m_fg = dim ? wxColour(180, 191, 210) : wxColour(247, 249, 253);
-    m_muted = dim ? wxColour(99, 110, 128) : wxColour(153, 167, 187);
-    m_font = font;
-    m_font.SetWeight(wxFONTWEIGHT_BOLD);
-    m_font.SetPointSize(wxMax(11, m_font.GetPointSize()));
+    m_bg = navpilot_theme::Background(dim);
+    m_hover = navpilot_theme::Highlight(dim);
+    m_fg = navpilot_theme::Text(dim);
+    m_muted = navpilot_theme::Muted(dim);
+    m_font = navpilot_theme::MenuFont(font);
     m_pad = parent->FromDIP(6);
     m_gap = parent->FromDIP(4);
     m_radius = parent->FromDIP(9);

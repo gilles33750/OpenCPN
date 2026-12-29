@@ -51,6 +51,10 @@
 #include "top_frame.h"
 #include "user_colors.h"
 
+#ifdef __WXMSW__
+#include "custom_navpilot_theme.h"
+#endif
+
 #ifdef __ANDROID__
 #include "androidUTIL.h"
 #endif
@@ -148,6 +152,50 @@ public:
   wxBitmap m_activeBitmap;
 };
 
+#ifdef __WXMSW__
+// Paint the existing native or plugin icon unmodified on a coordinated tile.
+// Tool geometry, hit-testing, enabled state and command IDs remain native.
+static void PaintNavPilotTool(wxDC& dc, const wxBitmap& icon,
+                             ocpnToolBarTool& tool, ColorScheme cs,
+                             const wxPoint& position) {
+  if (!icon.IsOk()) return;
+  if (tool.GetId() == ID_MOB || tool.GetWidth() < 20 || tool.GetHeight() < 20) {
+    dc.DrawBitmap(icon, position, true);
+    return;
+  }
+  const bool dim = navpilot_theme::Dim(cs);
+  const int width = tool.GetWidth(), height = tool.GetHeight();
+  const int margin = wxMax(2, wxMin(width, height) / 10);
+  const bool emphasized = tool.IsToggled() || tool.rollover;
+  const wxColour back = emphasized ? navpilot_theme::Highlight(dim)
+                                   : navpilot_theme::Tile(dim);
+  dc.SetPen(*wxTRANSPARENT_PEN);
+  dc.SetBrush(wxBrush(back));
+  dc.DrawRoundedRectangle(position.x + 1, position.y + 1, width - 2,
+                          height - 2, wxMax(3, margin + 1));
+  // Preserve the colours and silhouette of existing icons, including plugin
+  // state badges. Scale down only to provide a narrow dark-blue surround.
+  const double factor = wxMin(1.0, wxMin(
+      double(width - 2 * margin) / icon.GetWidth(),
+      double(height - 2 * margin) / icon.GetHeight()));
+  wxBitmap rendered = icon;
+  if (factor < 0.999) {
+    wxImage image = icon.ConvertToImage();
+    if (image.IsOk())
+      rendered = wxBitmap(image.Scale(wxMax(1, int(icon.GetWidth() * factor)),
+                                     wxMax(1, int(icon.GetHeight() * factor)),
+                                     wxIMAGE_QUALITY_HIGH));
+  }
+  dc.DrawBitmap(rendered, position.x + (width - rendered.GetWidth()) / 2,
+                position.y + (height - rendered.GetHeight()) / 2, true);
+  if (tool.IsToggled() && tool.IsEnabled()) {
+    dc.SetBrush(wxBrush(navpilot_theme::Accent(dim)));
+    dc.DrawRoundedRectangle(position.x + margin, position.y + height - 3,
+                            width - 2 * margin, 2, 1);
+  }
+}
+#endif
+
 //---------------------------------------------------------------------------------------
 //          ocpnFloatingToolbarDialog Implementation
 //---------------------------------------------------------------------------------------
@@ -177,9 +225,11 @@ ocpnFloatingToolbarDialog::ocpnFloatingToolbarDialog(wxWindow *parent,
   m_enableRolloverBitmaps = true;
   m_auxOffsetY = 0;
 
+  m_cs = GLOBAL_COLOR_SCHEME_RGB;
   m_ptoolbar = CreateNewToolbar();
+#ifndef __WXMSW__
   if (m_ptoolbar) m_ptoolbar->SetBackgroundColour(GetGlobalColor("GREY3"));
-  m_cs = (ColorScheme)-1;
+#endif
 
   m_style = g_StyleManager->GetCurrentStyle();
   SetULDockPosition(wxPoint(4, g_maintoolbar_y));
@@ -562,7 +612,7 @@ void ocpnFloatingToolbarDialog::DrawGL(ocpnDC &gldc, double displayScale) {
 #ifdef ocpnUSE_GL
   if (!m_ptoolbar) return;
 
-  wxColour backColor = GetGlobalColor("GREY3");
+  wxColour backColor = m_ptoolbar->GetBackgroundColour();
   gldc.SetBrush(wxBrush(backColor));
   gldc.SetPen(wxPen(backColor));
 
@@ -1044,6 +1094,12 @@ void ocpnToolBarSimple::SetColorScheme(ColorScheme cs) {
   m_toolOutlineColour = GetGlobalColor("UIBDR");
 
   m_currentColorScheme = cs;
+#ifdef __WXMSW__
+  SetBackgroundColour(navpilot_theme::Background(navpilot_theme::Dim(cs)));
+  SetToggledBackgroundColour(navpilot_theme::Highlight(navpilot_theme::Dim(cs)));
+  InvalidateBitmaps();
+  SetDirty(true);
+#endif
 }
 
 bool ocpnToolBarSimple::Realize() {
@@ -1198,7 +1254,12 @@ wxBitmap &ocpnToolBarSimple::CreateBitmap(double display_scale) {
     CreateToolBitmap(tool);
 
     if (tools->m_activeBitmap.IsOk()) {
+#ifdef __WXMSW__
+      PaintNavPilotTool(mdc, tools->m_activeBitmap, *tools,
+                        m_currentColorScheme, wxPoint(tools->m_x, tools->m_y));
+#else
       mdc.DrawBitmap(tools->m_activeBitmap, tools->m_x, tools->m_y, false);
+#endif
     }
     int yyp = 5;
   }
@@ -1613,7 +1674,7 @@ void ocpnToolBarSimple::DrawTool(wxDC &dc, wxToolBarToolBase *toolBase) {
   if ((tool->last_rect.width &&
        (tool->last_rect.x != drawAt.x || tool->last_rect.y != drawAt.y)) ||
       bNeedClear) {
-    wxBrush bb(GetGlobalColor("GREY3"));
+    wxBrush bb(GetBackgroundColour());
     dc.SetBrush(bb);
     dc.SetPen(*wxTRANSPARENT_PEN);
     dc.DrawRectangle(tool->last_rect.x, tool->last_rect.y,
@@ -1632,9 +1693,14 @@ void ocpnToolBarSimple::DrawTool(wxDC &dc, wxToolBarToolBase *toolBase) {
         wxRect(drawAt.x, drawAt.y, sbmp.GetWidth(), sbmp.GetHeight());
 
   } else {
+#ifdef __WXMSW__
+    PaintNavPilotTool(dc, bmp, *tool, m_currentColorScheme, drawAt);
+    tool->last_rect = wxRect(drawAt.x, drawAt.y, tool->GetWidth(), tool->GetHeight());
+#else
     dc.DrawBitmap(bmp, drawAt);
     tool->last_rect =
         wxRect(drawAt.x, drawAt.y, bmp.GetWidth(), bmp.GetHeight());
+#endif
   }
 }
 
