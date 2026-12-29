@@ -33,9 +33,6 @@
 #include <windows.h>
 #endif
 
-#include <algorithm>
-#include <cmath>
-
 #include <wx/wx.h>
 #include <wx/tokenzr.h>
 #include <wx/datetime.h>
@@ -66,30 +63,11 @@
 #include "styles.h"
 #include "top_frame.h"
 #include "user_colors.h"
+#include "custom_navpilot_night_symbols.h"
 
 extern OCPNPlatform *g_Platform;
 
 extern AISTargetQueryDialog *g_pais_query_dialog_active;
-
-static float CustomAisShipScale(float original, double chartScale,
-                                int importance, double dipRatio) {
-  // Preserve the V2.3 aspect ratio and zoom response, but reduce both axes
-  // uniformly by 20% following the on-board display feedback.
-  if (!std::isfinite(dipRatio) || dipRatio <= 0.0) dipRatio = 1.0;
-  if (!std::isfinite(original) || original <= 0.0) original = dipRatio;
-  if (!std::isfinite(chartScale) || chartScale <= 0.0) chartScale = 100000.0;
-  const double progress = std::max(0.0, std::min(1.0,
-      std::log(chartScale / 100000.0) / std::log(50.0)));
-  const double factor = 2.0 - 0.6 * progress;
-  const double weight = std::max(50, std::min(100, importance)) / 100.0;
-  // The hull is 30 geometry units long before AIS importance attenuation.
-  const double minLength = (14.0 + 16.0 * weight) * dipRatio;
-  const int clampedImportance = std::max(50, std::min(100, importance));
-  const double hullLength = 24 * clampedImportance / 100 + 6 * clampedImportance / 100;
-  constexpr double visualAdjustment = 0.80;
-  return static_cast<float>(visualAdjustment *
-                            std::max(original * factor, minLength / hullLength));
-}
 
 int ImportanceSwitchPoint = 100;
 
@@ -959,17 +937,6 @@ static void AISDrawTarget(AisTargetData *td, ocpnDC &dc, ViewPort &vp,
     }
   }
 
-  const bool customShipSymbol = !g_bInlandEcdis && !td->b_isFollower &&
-      (td->Class == AIS_CLASS_A || td->Class == AIS_CLASS_B);
-  const float shipSymbolScale = customShipSymbol
-      ? CustomAisShipScale(AIS_scale_factor, vp.chart_scale, targetscale,
-                           g_current_monitor_dip_px_ratio)
-      : AIS_scale_factor;
-  const int shipSymbolExtent = customShipSymbol
-      ? static_cast<int>(std::ceil(24 * targetscale / 100.0 * shipSymbolScale))
-      : 0;
-  const float shipSymbolMultiplier = customShipSymbol ? shipSymbolScale : 1.0f;
-
   //  Draw the icon rotated to the COG
   wxPoint ais_real_size[6];
   bool bcan_draw_size = true;
@@ -1070,20 +1037,30 @@ static void AISDrawTarget(AisTargetData *td, ocpnDC &dc, ViewPort &vp,
   wxColour UBLCK = GetGlobalColor("UBLCK");
   dc.SetPen(wxPen(UBLCK));
 
+  // Preserve the native AIS geometry and status priority. Only the
+  // vessel-specific colour selection is brighter in night mode.
+  const bool brightVessel = navpilot_symbols::Night(global_color_scheme) &&
+      !g_bInlandEcdis && (td->Class == AIS_CLASS_A || td->Class == AIS_CLASS_B);
+  auto vesselColour = [&](const char* key, const wxColour& bright) {
+    return brightVessel ? bright : GetGlobalColor(key);
+  };
+
   // Default color is green
-  wxColour UINFG = GetGlobalColor("UINFG");
+  wxColour UINFG = vesselColour("UINFG", navpilot_symbols::Green());
   wxBrush target_brush = wxBrush(UINFG);
 
   // Euro Inland targets render slightly differently, unless in InlandENC mode
   if (td->b_isEuroInland && !g_bInlandEcdis)
-    target_brush = wxBrush(GetGlobalColor("TEAL1"));
+    target_brush = wxBrush(vesselColour("TEAL1", navpilot_symbols::Teal()));
 
   // Target name comes from cache
-  if (td->b_nameFromCache) target_brush = wxBrush(GetGlobalColor("GREEN5"));
+  if (td->b_nameFromCache)
+    target_brush = wxBrush(vesselColour("GREEN5", navpilot_symbols::CachedGreen()));
 
   // and....
-  wxColour URED = GetGlobalColor("URED");
-  if (!td->b_nameValid) target_brush = wxBrush(GetGlobalColor("CHYLW"));
+  wxColour URED = vesselColour("URED", navpilot_symbols::Red());
+  if (!td->b_nameValid)
+    target_brush = wxBrush(vesselColour("CHYLW", navpilot_symbols::Yellow()));
 
   if ((td->Class == AIS_DSC) &&
       ((td->ShipType == 12) || (td->ShipType == 16)))  // distress(relayed)
@@ -1098,7 +1075,8 @@ static void AISDrawTarget(AisTargetData *td, ocpnDC &dc, ViewPort &vp,
       (!td->b_isFollower))
     target_brush = wxBrush(URED);
 
-  if (td->b_positionDoubtful) target_brush = wxBrush(GetGlobalColor("UINFF"));
+  if (td->b_positionDoubtful)
+    target_brush = wxBrush(vesselColour("UINFF", navpilot_symbols::Grey()));
 
   wxPen target_outline_pen(UBLCK, AIS_width_target_outline);
 
@@ -1210,8 +1188,7 @@ static void AISDrawTarget(AisTargetData *td, ocpnDC &dc, ViewPort &vp,
   //  Highlight the AIS target symbol if a query dialog is currently open for it
   if (g_pais_query_dialog_active && g_pais_query_dialog_active->IsShown()) {
     if (g_pais_query_dialog_active->GetMMSI() == td->MMSI)
-      TargetFrame(dc, wxPen(UBLCK, 2), TargetPoint.x, TargetPoint.y,
-                  std::max(25, shipSymbolExtent + 4));
+      TargetFrame(dc, wxPen(UBLCK, 2), TargetPoint.x, TargetPoint.y, 25);
   }
 
   //       Render the COG line if the speed is greater than moored speed defined
@@ -1241,7 +1218,9 @@ static void AISDrawTarget(AisTargetData *td, ocpnDC &dc, ViewPort &vp,
 
         if (AIS_width_cogpredictor_base > 1) {
           //    Draw narrow black line
-          wxPen narrow_pen(UBLCK, AIS_width_cogpredictor_line);
+          wxPen narrow_pen(brightVessel && targetscale < 75
+                               ? target_brush.GetColour() : UBLCK,
+                           AIS_width_cogpredictor_line);
           if (targetscale < 75) {
             narrow_pen.SetWidth(1);
             narrow_pen.SetStyle(wxPENSTYLE_USER_DASH);
@@ -1545,13 +1524,13 @@ static void AISDrawTarget(AisTargetData *td, ocpnDC &dc, ViewPort &vp,
 
       wxBrush realtime_brush = wxBrush(GetGlobalColor("GREY1"));
       dc.SetBrush(realtime_brush);
-      dc.StrokePolygon(nPoints, iconPoints, Point.x, Point.y, shipSymbolScale);
+      dc.StrokePolygon(nPoints, iconPoints, Point.x, Point.y, AIS_scale_factor);
     }
     dc.SetBrush(target_brush);
 
     if (dc.GetDC()) {
       dc.StrokePolygon(nPoints, iconPoints, TargetPoint.x, TargetPoint.y,
-                       shipSymbolScale);
+                       AIS_scale_factor);
     } else {
 #ifdef ocpnUSE_GL
 // #ifndef USE_ANDROID_GLES2
@@ -1562,7 +1541,7 @@ static void AISDrawTarget(AisTargetData *td, ocpnDC &dc, ViewPort &vp,
 
       glPushMatrix();
       glTranslated(TargetPoint.x, TargetPoint.y, 0);
-      glScalef(shipSymbolScale, shipSymbolScale, shipSymbolScale);
+      glScalef(AIS_scale_factor, AIS_scale_factor, AIS_scale_factor);
 
       glBegin(GL_TRIANGLE_FAN);
 
@@ -1591,16 +1570,16 @@ static void AISDrawTarget(AisTargetData *td, ocpnDC &dc, ViewPort &vp,
 #else
       dc.SetPen(target_outline_pen);
       dc.DrawPolygon(nPoints, iconPoints, TargetPoint.x, TargetPoint.y,
-                     shipSymbolScale);
+                     AIS_scale_factor);
 #endif
 #endif
     }
     // Draw stroke "inverted v" for GPS Follower
     if (td->b_isFollower) {
       wxPoint ais_follow_stroke[3];
-      ais_follow_stroke[0] = wxPoint(-3, -20) * shipSymbolScale;
-      ais_follow_stroke[1] = wxPoint(0, 0) * shipSymbolScale;
-      ais_follow_stroke[2] = wxPoint(3, -20) * shipSymbolScale;
+      ais_follow_stroke[0] = wxPoint(-3, -20) * AIS_scale_factor;
+      ais_follow_stroke[1] = wxPoint(0, 0) * AIS_scale_factor;
+      ais_follow_stroke[2] = wxPoint(3, -20) * AIS_scale_factor;
 
       transrot_pts(3, ais_follow_stroke, sin_theta, cos_theta);
 
@@ -1641,71 +1620,71 @@ static void AISDrawTarget(AisTargetData *td, ocpnDC &dc, ViewPort &vp,
       switch (navstatus) {
         case MOORED:
         case AT_ANCHOR: {
-          dc.StrokeCircle(TargetPoint.x, TargetPoint.y, 4 * shipSymbolScale);
+          dc.StrokeCircle(TargetPoint.x, TargetPoint.y, 4 * AIS_scale_factor);
           break;
         }
         case RESTRICTED_MANOEUVRABILITY: {
           wxPoint diamond[4];
-          diamond[0] = wxPoint(4, 0) * shipSymbolScale;
-          diamond[1] = wxPoint(0, -6) * shipSymbolScale;
-          diamond[2] = wxPoint(-4, 0) * shipSymbolScale;
-          diamond[3] = wxPoint(0, 6) * shipSymbolScale;
+          diamond[0] = wxPoint(4, 0) * AIS_scale_factor;
+          diamond[1] = wxPoint(0, -6) * AIS_scale_factor;
+          diamond[2] = wxPoint(-4, 0) * AIS_scale_factor;
+          diamond[3] = wxPoint(0, 6) * AIS_scale_factor;
           dc.StrokePolygon(4, diamond, TargetPoint.x,
-                           TargetPoint.y - (11 * shipSymbolScale));
-          dc.StrokeCircle(TargetPoint.x, TargetPoint.y, 4 * shipSymbolScale);
+                           TargetPoint.y - (11 * AIS_scale_factor));
+          dc.StrokeCircle(TargetPoint.x, TargetPoint.y, 4 * AIS_scale_factor);
           dc.StrokeCircle(TargetPoint.x,
-                          TargetPoint.y - (22 * shipSymbolScale),
-                          4 * shipSymbolScale);
+                          TargetPoint.y - (22 * AIS_scale_factor),
+                          4 * AIS_scale_factor);
           break;
           break;
         }
         case CONSTRAINED_BY_DRAFT: {
-          wxPoint can[4] = {wxPoint(-3, 0) * shipSymbolScale,
-                            wxPoint(3, 0) * shipSymbolScale,
-                            wxPoint(3, -16) * shipSymbolScale,
-                            wxPoint(-3, -16) * shipSymbolScale};
+          wxPoint can[4] = {wxPoint(-3, 0) * AIS_scale_factor,
+                            wxPoint(3, 0) * AIS_scale_factor,
+                            wxPoint(3, -16) * AIS_scale_factor,
+                            wxPoint(-3, -16) * AIS_scale_factor};
           dc.StrokePolygon(4, can, TargetPoint.x, TargetPoint.y);
           break;
         }
         case NOT_UNDER_COMMAND: {
-          dc.StrokeCircle(TargetPoint.x, TargetPoint.y, 4 * shipSymbolScale);
-          dc.StrokeCircle(TargetPoint.x, TargetPoint.y - 9 * shipSymbolMultiplier,
-                          4 * shipSymbolScale);
+          dc.StrokeCircle(TargetPoint.x, TargetPoint.y, 4 * AIS_scale_factor);
+          dc.StrokeCircle(TargetPoint.x, TargetPoint.y - 9,
+                          4 * AIS_scale_factor);
           break;
         }
         case FISHING: {
           wxPoint tri[3];
-          tri[0] = wxPoint(-4, 0) * shipSymbolScale;
-          tri[1] = wxPoint(4, 0) * shipSymbolScale;
-          tri[2] = wxPoint(0, -9) * shipSymbolScale;
+          tri[0] = wxPoint(-4, 0) * AIS_scale_factor;
+          tri[1] = wxPoint(4, 0) * AIS_scale_factor;
+          tri[2] = wxPoint(0, -9) * AIS_scale_factor;
           dc.StrokePolygon(3, tri, TargetPoint.x, TargetPoint.y);
-          tri[0] = wxPoint(0, -9) * shipSymbolScale;
-          tri[1] = wxPoint(4, -18) * shipSymbolScale;
-          tri[2] = wxPoint(-4, -18) * shipSymbolScale;
+          tri[0] = wxPoint(0, -9) * AIS_scale_factor;
+          tri[1] = wxPoint(4, -18) * AIS_scale_factor;
+          tri[2] = wxPoint(-4, -18) * AIS_scale_factor;
           dc.StrokePolygon(3, tri, TargetPoint.x, TargetPoint.y);
           break;
         }
         case AGROUND: {
-          dc.StrokeCircle(TargetPoint.x, TargetPoint.y, 4 * shipSymbolScale);
-          dc.StrokeCircle(TargetPoint.x, TargetPoint.y - 9 * shipSymbolMultiplier,
-                          4 * shipSymbolScale);
-          dc.StrokeCircle(TargetPoint.x, TargetPoint.y - 18 * shipSymbolMultiplier,
-                          4 * shipSymbolScale);
+          dc.StrokeCircle(TargetPoint.x, TargetPoint.y, 4 * AIS_scale_factor);
+          dc.StrokeCircle(TargetPoint.x, TargetPoint.y - 9,
+                          4 * AIS_scale_factor);
+          dc.StrokeCircle(TargetPoint.x, TargetPoint.y - 18,
+                          4 * AIS_scale_factor);
           break;
         }
         case HSC:
         case WIG: {
           dc.SetBrush(target_brush);
 
-          wxPoint arrow1[3] = {wxPoint(-4, 20) * shipSymbolScale,
-                               wxPoint(0, 27) * shipSymbolScale,
-                               wxPoint(4, 20) * shipSymbolScale};
+          wxPoint arrow1[3] = {wxPoint(-4, 20) * AIS_scale_factor,
+                               wxPoint(0, 27) * AIS_scale_factor,
+                               wxPoint(4, 20) * AIS_scale_factor};
           transrot_pts(3, arrow1, sin_theta, cos_theta, TargetPoint);
           dc.StrokePolygon(3, arrow1);
 
-          wxPoint arrow2[3] = {wxPoint(-4, 27) * shipSymbolScale,
-                               wxPoint(0, 34) * shipSymbolScale,
-                               wxPoint(4, 27) * shipSymbolScale};
+          wxPoint arrow2[3] = {wxPoint(-4, 27) * AIS_scale_factor,
+                               wxPoint(0, 34) * AIS_scale_factor,
+                               wxPoint(4, 27) * AIS_scale_factor};
           transrot_pts(3, arrow2, sin_theta, cos_theta, TargetPoint);
           dc.StrokePolygon(3, arrow2);
           break;
@@ -1715,9 +1694,9 @@ static void AISDrawTarget(AisTargetData *td, ocpnDC &dc, ViewPort &vp,
 
     //        Draw the inactive cross-out line
     if (!td->b_active) {
-      wxPoint p1 = transrot(wxPoint(static_cast<int>((-14 * targetscale / 100) * shipSymbolMultiplier), 0), sin_theta,
+      wxPoint p1 = transrot(wxPoint((int)-14 * targetscale / 100, 0), sin_theta,
                             cos_theta, TargetPoint);
-      wxPoint p2 = transrot(wxPoint(static_cast<int>((14 * targetscale / 100) * shipSymbolMultiplier), 0), sin_theta,
+      wxPoint p2 = transrot(wxPoint((int)14 * targetscale / 100, 0), sin_theta,
                             cos_theta, TargetPoint);
 
       dc.SetPen(wxPen(UBLCK, 2));
@@ -1756,9 +1735,6 @@ static void AISDrawTarget(AisTargetData *td, ocpnDC &dc, ViewPort &vp,
         ais_flag_icon[2] = wxPoint((int)-2 * targetscale / 100, 0);
         ais_flag_icon[3] =
             wxPoint((int)-2 * targetscale / 100, (int)-6 * targetscale / 100);
-        if (customShipSymbol) {
-          for (auto& point : ais_flag_icon) point = point * shipSymbolMultiplier;
-        }
         transrot_pts(4, ais_flag_icon, sin_theta, cos_theta, TargetPoint);
 
         if (targetscale < 100) penWidth = 1;
@@ -1784,14 +1760,13 @@ static void AISDrawTarget(AisTargetData *td, ocpnDC &dc, ViewPort &vp,
 
       if (tgt_name != wxEmptyString) {
         dc.SetFont(*AIS_NameFont);
-        dc.SetTextForeground(FontMgr::Get().GetFontColor(_("AIS Target Name")));
+        dc.SetTextForeground(brightVessel ? target_brush.GetColour() :
+            FontMgr::Get().GetFontColor(_("AIS Target Name")));
 
         int w, h;
         dc.GetTextExtent("W", &w, &h);
         h *= g_Platform->GetDisplayDIPMult(wxTheApp->GetTopWindow());
         w *= g_Platform->GetDisplayDIPMult(wxTheApp->GetTopWindow());
-
-        if (customShipSymbol) w = std::max(w, shipSymbolExtent + 3);
 
         if ((td->COG > 90) && (td->COG < 180))
           dc.DrawText(tgt_name, TargetPoint.x + w, TargetPoint.y - h);

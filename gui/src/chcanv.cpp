@@ -121,6 +121,7 @@
 #include "track_prop_dlg.h"
 #include "undo.h"
 #include "user_colors.h"
+#include "custom_navpilot_night_symbols.h"
 
 #include "s57_ocpn_utils.h"
 
@@ -512,7 +513,7 @@ ChartCanvas::ChartCanvas(wxFrame *frame, int canvasIndex, wxWindow *nmea_log)
 
   //    Build Dusk/Night  ownship icons
   double factor_dusk = 0.5;
-  double factor_night = 0.25;
+  double factor_night = 1.0;  // Ownship icons stay bright at night.
 
   // Red
   m_os_image_red_day = style->GetIcon("ship-red").ConvertToImage();
@@ -605,6 +606,10 @@ ChartCanvas::ChartCanvas(wxFrame *frame, int canvasIndex, wxWindow *nmea_log)
       }
     }
   }
+
+  navpilot_symbols::BrightenImage(m_os_image_red_night, navpilot_symbols::Red());
+  navpilot_symbols::BrightenImage(m_os_image_yellow_night, navpilot_symbols::Yellow());
+  navpilot_symbols::BrightenImage(m_os_image_grey_night, navpilot_symbols::Grey(), true);
 
   //  Set initial pointers to ownship images
   m_pos_image_red = &m_os_image_red_day;
@@ -2247,7 +2252,7 @@ bool ChartCanvas::SetUserOwnship() {
   //  defined icons. and will be called "ownship.xpm" or "ownship.png"
   if (pWayPointMan && pWayPointMan->DoesIconExist("ownship")) {
     double factor_dusk = 0.5;
-    double factor_night = 0.25;
+    double factor_night = 1.0;  // Ownship icons stay bright at night.
 
     wxBitmap *pbmp = pWayPointMan->GetIconBitmap("ownship");
     m_pos_image_user_day = new wxImage;
@@ -2352,6 +2357,9 @@ bool ChartCanvas::SetUserOwnship() {
       }
     }
 
+    navpilot_symbols::BrightenImage(*m_pos_image_user_night, navpilot_symbols::Red());
+    navpilot_symbols::BrightenImage(*m_pos_image_user_yellow_night, navpilot_symbols::Yellow());
+    navpilot_symbols::BrightenImage(*m_pos_image_user_grey_night, navpilot_symbols::Grey(), true);
     return true;
   } else
     return false;
@@ -3815,6 +3823,17 @@ void ChartCanvas::SetColorScheme(ColorScheme cs) {
       m_cTideBitmap = m_bmTideDay;
       m_cCurrentBitmap = m_bmCurrentDay;
       break;
+  }
+
+  // The high-contrast night variant uses the same luminous vessel assets,
+  // but leave its tide/current and chart palette selection untouched.
+  if (cs == GLOBAL_COLOR_SCHEME_NIGHT_HICON) {
+    m_pos_image_red = &m_os_image_red_night;
+    m_pos_image_grey = &m_os_image_grey_night;
+    m_pos_image_yellow = &m_os_image_yellow_night;
+    m_pos_image_user = m_pos_image_user_night;
+    m_pos_image_user_grey = m_pos_image_user_grey_night;
+    m_pos_image_user_yellow = m_pos_image_user_yellow_night;
   }
 
   CreateDepthUnitEmbossMaps(cs);
@@ -5978,6 +5997,11 @@ static int s_ownship_icon[] = {5,  -42, 11,  -28, 11, 42, -11, 42, -11, -28,
                                -5, -42, -11, 0,   11, 0,  0,   42, 0,   -42};
 
 wxColour ChartCanvas::PredColor() {
+  if (navpilot_symbols::Night(global_color_scheme)) {
+    if (SHIP_NORMAL == m_ownship_state) return navpilot_symbols::Red();
+    if (SHIP_LOWACCURACY == m_ownship_state) return navpilot_symbols::Yellow();
+    return navpilot_symbols::Grey();
+  }
   //  RAdjust predictor color change on LOW_ACCURACY ship state in interests of
   //  visibility.
   if (SHIP_NORMAL == m_ownship_state)
@@ -5990,6 +6014,11 @@ wxColour ChartCanvas::PredColor() {
 }
 
 wxColour ChartCanvas::ShipColor() {
+  if (navpilot_symbols::Night(global_color_scheme)) {
+    if (SHIP_NORMAL == m_ownship_state) return navpilot_symbols::Red();
+    if (SHIP_LOWACCURACY == m_ownship_state) return navpilot_symbols::Yellow();
+    return navpilot_symbols::Grey();
+  }
   //      Establish ship color
   //     It changes color based on GPS and Chart accuracy/availability
 
@@ -6266,20 +6295,6 @@ bool ChartCanvas::CanAccelerateGlPanning() { return false; }
 void ChartCanvas::SetupGlCompression() {}
 #endif
 
-// Custom ownship: interpolate the maximum nominal icon length in log scale.
-static double CustomOwnshipLength(double scale) {
-  const double scales[] = {10000, 50000, 100000, 300000, 500000, 1000000, 5000000};
-  const double lengths[] = {44, 40, 36, 30, 26, 22, 18};
-  if (scale <= scales[0]) return lengths[0];
-  for (int i = 1; i < 7; ++i) {
-    if (scale <= scales[i]) {
-      double t = log(scale / scales[i - 1]) / log(scales[i] / scales[i - 1]);
-      return lengths[i - 1] + t * (lengths[i] - lengths[i - 1]);
-    }
-  }
-  return lengths[6];
-}
-
 void ChartCanvas::ComputeShipScaleFactor(
     float icon_hdt, int ownShipWidth, int ownShipLength,
     wxPoint2DDouble &lShipMidPoint, wxPoint &GPSOffsetPixels,
@@ -6304,9 +6319,6 @@ void ChartCanvas::ComputeShipScaleFactor(
   //  Set minimum ownship drawing size
   float ownship_min_mm = g_n_ownship_min_mm;
   ownship_min_mm = wxMax(ownship_min_mm, 1.0);
-  if (GetVP().chart_scale > 10000 && screenResolution > 0)
-    ownship_min_mm = wxMin(ownship_min_mm,
-                          CustomOwnshipLength(GetVP().chart_scale) / screenResolution);
 
   //  Calculate Nautical Miles distance from midships to gps antenna
   float hdt_ant = icon_hdt + 180.;
@@ -6320,7 +6332,7 @@ void ChartCanvas::ComputeShipScaleFactor(
 
   //  If the drawn ship size is going to be clamped, adjust the gps antenna
   //  offsets
-  if (shipLength_mm > 0 && shipLength_mm < ownship_min_mm) {
+  if (shipLength_mm < ownship_min_mm) {
     dy /= shipLength_mm / ownship_min_mm;
     dx /= shipLength_mm / ownship_min_mm;
   }
@@ -6395,7 +6407,7 @@ void ChartCanvas::ShipDraw(ocpnDC &dc) {
   // TODO: fix to include actual size of boat that will be rendered
   int img_height = 0;
   if (bb_screen.PointInBox(lShipMidPoint, 20)) {
-    if (false)  // Custom ownship: retain boat silhouette at all chart scales
+    if (false)  // Keep the previously requested silhouette at every zoom.
     {
       ShipDrawLargeScale(dc, lShipMidPoint);
       img_height = 20;
@@ -6509,16 +6521,6 @@ void ChartCanvas::ShipDraw(ocpnDC &dc) {
         dc.SetBrush(wxBrush(GetGlobalColor("UIBCK")));
         dc.StrokeCircle(lGPSPoint.m_x, lGPSPoint.m_y, circle_rad);
       } else {  // Fixed bitmap icon.
-        if (GetVP().chart_scale > 10000) {
-          const double target = CustomOwnshipLength(GetVP().chart_scale);
-          const double factor = g_ShipScaleFactorExp > 1
-              ? log(g_ShipScaleFactorExp) + 1.0 : 1.0;
-          const double ratio = wxMin(1.0, target / (pos_image.GetHeight() * factor));
-          if (ratio < 1.0)
-            pos_image.Rescale(wxMax(1, (int)(pos_image.GetWidth() * ratio)),
-                              wxMax(1, (int)(pos_image.GetHeight() * ratio)),
-                              wxIMAGE_QUALITY_HIGH);
-        }
         /* non opengl, or suboptimal opengl via ocpndc: */
         wxPoint rot_ctr(pos_image.GetWidth() / 2, pos_image.GetHeight() / 2);
         wxImage rot_image =
