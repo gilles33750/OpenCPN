@@ -43,6 +43,7 @@
 #include <wx/listctrl.h>
 #include <wx/list.h>
 #include <wx/notebook.h>
+#include "custom_navpilot_book_fwd.h"
 #include <wx/odcombo.h>
 #include <wx/spinctrl.h>
 #include <wx/tglbtn.h>
@@ -288,7 +289,7 @@ protected:
   wxFlexGridSizer* waypointrrSelect;
   wxGridBagSizer* bGB_SizerProperties;
   wxFlexGridSizer* gbSizerInnerProperties;
-  wxNotebook* m_notebookProperties;
+  navpilot_theme::DialogBook* m_notebookProperties;
   wxObject* m_contextObject;
   wxScrolledWindow* m_panelBasicProperties;
   wxPanel* m_panelDescription;

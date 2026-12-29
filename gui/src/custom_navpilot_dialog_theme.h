@@ -13,6 +13,7 @@
 #include <wx/treectrl.h>
 #include <wx/settings.h>
 #include "custom_navpilot_theme.h"
+#include "custom_navpilot_controls.h"
 
 extern ColorScheme global_color_scheme;
 
@@ -44,6 +45,7 @@ inline void ApplyDialogControl(wxWindow* win, bool dim) {
     win->SetBackgroundColour(Highlight(dim));
     win->SetForegroundColour(text);
     Bold(win);
+    win->Refresh(false);
     return;
   }
   if (auto* link = dynamic_cast<wxHyperlinkCtrl*>(win)) {
@@ -76,8 +78,28 @@ inline void ApplyDialogControl(wxWindow* win, bool dim) {
   }
   for (auto* child : win->GetChildren()) ApplyDialogControl(child, dim);
 }
+#ifdef __WXMSW__
+inline void ApplyWindowCaption(wxWindow* win, bool dim) {
+  if (!win || !win->IsTopLevel() || !win->GetHandle()) return;
+  // Windows 11 supports caption colours; older Windows versions ignore
+  // unsupported DWM attributes. Preserve native close/resize/system menu.
+  using SetDwmAttribute = HRESULT (WINAPI*)(HWND, DWORD, LPCVOID, DWORD);
+  static HMODULE dwm = ::LoadLibraryW(L"dwmapi.dll");
+  static auto set = dwm ? reinterpret_cast<SetDwmAttribute>(
+      ::GetProcAddress(dwm, "DwmSetWindowAttribute")) : nullptr;
+  if (!set) return;
+  const HWND hwnd = reinterpret_cast<HWND>(win->GetHandle());
+  const BOOL dark = TRUE;
+  set(hwnd, 20, &dark, sizeof(dark));
+  const COLORREF caption = Rgb(Background(dim));
+  const COLORREF text = Rgb(Text(dim));
+  set(hwnd, 35, &caption, sizeof(caption));
+  set(hwnd, 36, &text, sizeof(text));
+}
+#endif
 inline void ApplyDialog(wxWindow* win, ColorScheme scheme) {
 #ifdef __WXMSW__
+  ApplyWindowCaption(win, Dim(scheme));
   ApplyDialogControl(win, Dim(scheme));
   win->Layout();
   win->Refresh(false);

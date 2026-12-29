@@ -82,26 +82,26 @@ jobs:
 
       # Pin the tested preceding full build. Future incremental packages
       # change these version/run identifiers, not the updater script.
-      - name: Download validated V2.3 baseline
+      - name: Download validated V2.4 baseline
         uses: actions/download-artifact@v4
         with:
-          name: OpenCPN-Custom-V23-Update-x86
-          run-id: 52486846750
+          name: OpenCPN-Custom-V24-Update-x86
+          run-id: 52492623052
           github-token: ${{ github.token }}
           path: build/custom-update-base
 
-      - name: Create and test V2.4 incremental update
+      - name: Create and test V2.5 incremental update
         shell: pwsh
         run: |
           ./ci/custom-update/Build-Update.ps1 `
             -OldArtifactDir build/custom-update-base `
             -NewExe build/Release/opencpn.exe `
-            -OutputDir build/custom-update-v24 `
-            -FromVersion 2.3 -ToVersion 2.4
+            -OutputDir build/custom-update-v25 `
+            -FromVersion 2.4 -ToVersion 2.5
 
-      - name: Upload V2.4 incremental update
+      - name: Upload V2.5 incremental update
         uses: actions/upload-artifact@v4
         with:
-          name: OpenCPN-Custom-V24-Update-x86
-          path: build/custom-update-v24/*
+          name: OpenCPN-Custom-V25-Update-x86
+          path: build/custom-update-v25/*
           if-no-files-found: error

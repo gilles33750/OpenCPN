@@ -350,7 +350,7 @@ void TrackPropDlg::CreateControlsCompact() {
   itemBoxSizer2->Add(itemStaticText4, 0,
                      wxALIGN_LEFT | wxLEFT | wxRIGHT | wxTOP, 5);
 
-  m_tName = new wxTextCtrl(itemDialog1, wxID_ANY, "", wxDefaultPosition,
+  m_tName = new navpilot_theme::DialogText(itemDialog1, wxID_ANY, "", wxDefaultPosition,
                            wxSize(400, -1), 0);
   itemBoxSizer2->Add(m_tName, 0, wxALIGN_LEFT | wxLEFT | wxRIGHT | wxBOTTOM, 5);
 
@@ -361,7 +361,7 @@ void TrackPropDlg::CreateControlsCompact() {
                      wxALIGN_LEFT | wxALIGN_CENTER_VERTICAL | wxLEFT | wxRIGHT,
                      5);
 
-  m_tFrom = new wxTextCtrl(itemDialog1, wxID_ANY, "", wxDefaultPosition,
+  m_tFrom = new navpilot_theme::DialogText(itemDialog1, wxID_ANY, "", wxDefaultPosition,
                            wxSize(-1, -1), 0);
   itemBoxSizer2->Add(m_tFrom, 0,
                      wxEXPAND | wxALIGN_LEFT | wxALIGN_CENTER_VERTICAL |
@@ -375,7 +375,7 @@ void TrackPropDlg::CreateControlsCompact() {
                      wxALIGN_LEFT | wxALIGN_CENTER_VERTICAL | wxLEFT | wxRIGHT,
                      5);
 
-  m_tTo = new wxTextCtrl(itemDialog1, wxID_ANY, "", wxDefaultPosition,
+  m_tTo = new navpilot_theme::DialogText(itemDialog1, wxID_ANY, "", wxDefaultPosition,
                          wxSize(-1, -1), 0);
   itemBoxSizer2->Add(m_tTo, 0,
                      wxEXPAND | wxALIGN_LEFT | wxALIGN_CENTER_VERTICAL |
@@ -399,7 +399,7 @@ void TrackPropDlg::CreateControlsCompact() {
       itemStaticText11, 0,
       wxALIGN_LEFT | wxALIGN_CENTER_VERTICAL | wxLEFT | wxRIGHT | wxTOP, 5);
 
-  m_tTotDistance = new wxTextCtrl(itemDialog1, wxID_ANY, "", wxDefaultPosition,
+  m_tTotDistance = new navpilot_theme::DialogText(itemDialog1, wxID_ANY, "", wxDefaultPosition,
                                   wxSize(-1, -1), wxTE_READONLY);
   itemFlexGridSizer6a->Add(m_tTotDistance, 0,
                            wxEXPAND | wxALIGN_LEFT | wxALIGN_CENTER_VERTICAL |
@@ -412,7 +412,7 @@ void TrackPropDlg::CreateControlsCompact() {
       m_stAvgSpeed, 0,
       wxALIGN_LEFT | wxALIGN_CENTER_VERTICAL | wxLEFT | wxRIGHT | wxTOP, 5);
 
-  m_tAvgSpeed = new wxTextCtrl(itemDialog1, wxID_ANY, "", wxDefaultPosition,
+  m_tAvgSpeed = new navpilot_theme::DialogText(itemDialog1, wxID_ANY, "", wxDefaultPosition,
                                wxSize(150, -1), wxTE_PROCESS_ENTER);
   itemFlexGridSizer6a->Add(
       m_tAvgSpeed, 0,
@@ -425,7 +425,7 @@ void TrackPropDlg::CreateControlsCompact() {
       m_stTimeEnroute, 0,
       wxALIGN_LEFT | wxALIGN_CENTER_VERTICAL | wxLEFT | wxRIGHT | wxTOP, 5);
 
-  m_tTimeEnroute = new wxTextCtrl(itemDialog1, wxID_ANY, "", wxDefaultPosition,
+  m_tTimeEnroute = new navpilot_theme::DialogText(itemDialog1, wxID_ANY, "", wxDefaultPosition,
                                   wxSize(-1, -1), wxTE_READONLY);
   itemFlexGridSizer6a->Add(m_tTimeEnroute, 0,
                            wxEXPAND | wxALIGN_LEFT | wxALIGN_CENTER_VERTICAL |
@@ -439,7 +439,7 @@ void TrackPropDlg::CreateControlsCompact() {
               wxALIGN_LEFT | wxALIGN_CENTER_VERTICAL | wxLEFT | wxRIGHT | wxTOP,
               5 );
 
-      m_StartTimeCtl = new wxTextCtrl( itemDialog1, ID_STARTTIMECTL, "",
+      m_StartTimeCtl = new navpilot_theme::DialogText( itemDialog1, ID_STARTTIMECTL, "",
      wxDefaultPosition, wxSize( -1, -1 ), wxTE_PROCESS_ENTER );
       itemFlexGridSizer6a->Add( m_StartTimeCtl, 0,
               wxEXPAND | wxALIGN_LEFT | wxALIGN_CENTER_VERTICAL | wxLEFT |
@@ -539,9 +539,9 @@ void TrackPropDlg::CreateControlsCompact() {
                            wxEXPAND | wxALIGN_CENTER_VERTICAL | wxALL, 5);
 
   wxStaticBox* itemStaticBoxSizer14Static =
-      new wxStaticBox(itemDialog1, wxID_ANY, _("Waypoints"));
+      new navpilot_theme::DialogGroup(itemDialog1, wxID_ANY, _("Waypoints"));
   wxStaticBoxSizer* m_pListSizer =
-      new wxStaticBoxSizer(itemStaticBoxSizer14Static, wxVERTICAL);
+      new navpilot_theme::DialogGroupSizer(itemStaticBoxSizer14Static, wxVERTICAL);
   itemBoxSizer2->Add(m_pListSizer, 1, wxEXPAND | wxALL, 1);
 
   wxScrolledWindow* itemlistWin =
@@ -581,7 +581,7 @@ void TrackPropDlg::CreateControlsCompact() {
 
 #ifndef __ANDROID__
 
-  m_sdbBtmBtnsSizerPrint = new wxButton(this, wxID_ANY, _("Print"),
+  m_sdbBtmBtnsSizerPrint = new navpilot_theme::DialogButton(this, wxID_ANY, _("Print"),
                                         wxDefaultPosition, wxDefaultSize, 0);
   itemBoxSizerAux->Add(m_sdbBtmBtnsSizerPrint, 0,
                        wxALIGN_LEFT | wxALIGN_CENTER_VERTICAL | wxALL, 5);
@@ -590,13 +590,13 @@ void TrackPropDlg::CreateControlsCompact() {
   m_sdbBtmBtnsSizerPrint = NULL;
 #endif
 
-  m_sdbBtmBtnsSizerSplit = new wxButton(this, wxID_ANY, _("Split"),
+  m_sdbBtmBtnsSizerSplit = new navpilot_theme::DialogButton(this, wxID_ANY, _("Split"),
                                         wxDefaultPosition, wxDefaultSize, 0);
   itemBoxSizerAux->Add(m_sdbBtmBtnsSizerSplit, 0,
                        wxALIGN_LEFT | wxALIGN_CENTER_VERTICAL | wxALL, 5);
   m_sdbBtmBtnsSizerSplit->Enable(false);
 
-  m_sdbBtmBtnsSizerExtend = new wxButton(this, wxID_ANY, _("Extend"),
+  m_sdbBtmBtnsSizerExtend = new navpilot_theme::DialogButton(this, wxID_ANY, _("Extend"),
                                          wxDefaultPosition, wxDefaultSize, 0);
   m_sdbBtmBtnsSizerExtend->SetToolTip(
       _("Extends this track by connecting it to another track.\n"
@@ -608,13 +608,13 @@ void TrackPropDlg::CreateControlsCompact() {
   itemBoxSizerAux->Add(m_sdbBtmBtnsSizerExtend, 0,
                        wxALIGN_LEFT | wxALIGN_CENTER_VERTICAL | wxALL, 5);
 
-  m_sdbBtmBtnsSizerToRoute = new wxButton(this, wxID_ANY, _("To route"),
+  m_sdbBtmBtnsSizerToRoute = new navpilot_theme::DialogButton(this, wxID_ANY, _("To route"),
                                           wxDefaultPosition, wxDefaultSize, 0);
   itemBoxSizerAux->Add(m_sdbBtmBtnsSizerToRoute, 0,
                        wxALIGN_LEFT | wxALIGN_CENTER_VERTICAL | wxALL, 5);
 
   m_sdbBtmBtnsSizerExport = NULL;
-  //      m_sdbBtmBtnsSizerExport = new wxButton( this, wxID_ANY, _("Export"),
+  //      m_sdbBtmBtnsSizerExport = new navpilot_theme::DialogButton( this, wxID_ANY, _("Export"),
   //      wxDefaultPosition, wxDefaultSize, 0 ); itemBoxSizerAux->Add(
   //      m_sdbBtmBtnsSizerExport, 0, wxALIGN_LEFT | wxALIGN_CENTER_VERTICAL |
   //      wxALL, 5 );
@@ -622,13 +622,13 @@ void TrackPropDlg::CreateControlsCompact() {
   wxBoxSizer* itemBoxSizer16 = new wxBoxSizer(wxHORIZONTAL);
   itemBoxSizerBottom->Add(itemBoxSizer16, 0, wxALIGN_RIGHT | wxALL, 5);
 
-  m_sdbBtmBtnsSizerCancel = new wxButton(this, wxID_CANCEL, _("Cancel"),
+  m_sdbBtmBtnsSizerCancel = new navpilot_theme::DialogButton(this, wxID_CANCEL, _("Cancel"),
                                          wxDefaultPosition, wxDefaultSize, 0);
   itemBoxSizer16->Add(m_sdbBtmBtnsSizerCancel, 0,
                       wxALIGN_RIGHT | wxALIGN_BOTTOM | wxALL, 5);
 
   m_sdbBtmBtnsSizerOK =
-      new wxButton(this, wxID_OK, _("OK"), wxDefaultPosition, wxDefaultSize, 0);
+      new navpilot_theme::DialogButton(this, wxID_OK, _("OK"), wxDefaultPosition, wxDefaultSize, 0);
   itemBoxSizer16->Add(m_sdbBtmBtnsSizerOK, 0,
                       wxALIGN_RIGHT | wxALIGN_BOTTOM | wxALL, 5);
   m_sdbBtmBtnsSizerOK->SetDefault();
@@ -647,7 +647,7 @@ void TrackPropDlg::CreateControls() {
   SetSizer(bSizerMain);
 
   m_notebook1 =
-      new wxNotebook(this, wxID_ANY, wxDefaultPosition, wxDefaultSize, 0);
+      new navpilot_theme::DialogBook(this, wxID_ANY, wxDefaultPosition, wxDefaultSize, 0);
 
   bSizerMain->Add(m_notebook1, 1, wxEXPAND | wxALL, 5);
 
@@ -698,7 +698,7 @@ void TrackPropDlg::CreateControls() {
   // m_stName->Wrap( -1 );
   bSizerName->Add(m_stName, 0, wxALL, 5);
 
-  m_tName = new wxTextCtrl(m_panelBasic, wxID_ANY, "", wxDefaultPosition,
+  m_tName = new navpilot_theme::DialogText(m_panelBasic, wxID_ANY, "", wxDefaultPosition,
                            wxDefaultSize, 0);
   bSizerName->Add(m_tName, 1, 0, 5);
 
@@ -711,7 +711,7 @@ void TrackPropDlg::CreateControls() {
   // m_stFrom->Wrap( -1 );
   bSizerFromTo->Add(m_stFrom, 0, wxALL, 5);
 
-  m_tFrom = new wxTextCtrl(m_panelBasic, wxID_ANY, "", wxDefaultPosition,
+  m_tFrom = new navpilot_theme::DialogText(m_panelBasic, wxID_ANY, "", wxDefaultPosition,
                            wxDefaultSize, 0);
   bSizerFromTo->Add(m_tFrom, 1, 0, 5);
 
@@ -720,13 +720,13 @@ void TrackPropDlg::CreateControls() {
   // m_stTo->Wrap( -1 );
   bSizerFromTo->Add(m_stTo, 0, wxALL, 5);
 
-  m_tTo = new wxTextCtrl(m_panelBasic, wxID_ANY, "", wxDefaultPosition,
+  m_tTo = new navpilot_theme::DialogText(m_panelBasic, wxID_ANY, "", wxDefaultPosition,
                          wxDefaultSize, 0);
   bSizerFromTo->Add(m_tTo, 1, 0, 5);
 
   wxStaticBoxSizer* sbSizerParams;
-  sbSizerParams = new wxStaticBoxSizer(
-      new wxStaticBox(m_panelBasic, wxID_ANY, _("Display parameters")),
+  sbSizerParams = new navpilot_theme::DialogGroupSizer(
+      new navpilot_theme::DialogGroup(m_panelBasic, wxID_ANY, _("Display parameters")),
       wxHORIZONTAL);
   bSizerBasic->Add(sbSizerParams, 0, wxALL | wxEXPAND, 5);
 
@@ -780,8 +780,8 @@ void TrackPropDlg::CreateControls() {
   sbSizerParams->Add(m_cWidth, 1, 0, 5);
 
   wxStaticBoxSizer* sbSizerStats;
-  sbSizerStats = new wxStaticBoxSizer(
-      new wxStaticBox(m_panelBasic, wxID_ANY, _("Statistics")), wxVERTICAL);
+  sbSizerStats = new navpilot_theme::DialogGroupSizer(
+      new navpilot_theme::DialogGroup(m_panelBasic, wxID_ANY, _("Statistics")), wxVERTICAL);
   bSizerBasic->Add(sbSizerStats, 0, wxALL | wxEXPAND, 5);
 
   wxBoxSizer* bSizerStats;
@@ -793,7 +793,7 @@ void TrackPropDlg::CreateControls() {
   // m_stTotDistance->Wrap( -1 );
   bSizerStats->Add(m_stTotDistance, 0, wxALL, 5);
 
-  m_tTotDistance = new wxTextCtrl(m_panelBasic, wxID_ANY, "", wxDefaultPosition,
+  m_tTotDistance = new navpilot_theme::DialogText(m_panelBasic, wxID_ANY, "", wxDefaultPosition,
                                   wxDefaultSize, wxTE_READONLY);
   bSizerStats->Add(m_tTotDistance, 1, 0, 5);
 
@@ -802,7 +802,7 @@ void TrackPropDlg::CreateControls() {
   // m_stAvgSpeed->Wrap( -1 );
   bSizerStats->Add(m_stAvgSpeed, 0, wxALL, 5);
 
-  m_tAvgSpeed = new wxTextCtrl(m_panelBasic, wxID_ANY, "", wxDefaultPosition,
+  m_tAvgSpeed = new navpilot_theme::DialogText(m_panelBasic, wxID_ANY, "", wxDefaultPosition,
                                wxDefaultSize, wxTE_READONLY);
   bSizerStats->Add(m_tAvgSpeed, 1, 0, 5);
 
@@ -811,15 +811,15 @@ void TrackPropDlg::CreateControls() {
   // m_stTimeEnroute->Wrap( -1 );
   bSizerStats->Add(m_stTimeEnroute, 0, wxALL, 5);
 
-  m_tTimeEnroute = new wxTextCtrl(m_panelBasic, wxID_ANY, "", wxDefaultPosition,
+  m_tTimeEnroute = new navpilot_theme::DialogText(m_panelBasic, wxID_ANY, "", wxDefaultPosition,
                                   wxDefaultSize, wxTE_READONLY);
   bSizerStats->Add(m_tTimeEnroute, 2, 0, 5);
 
   sbSizerStats->Add(bSizerStats, 0, wxEXPAND, 5);
 
   wxStaticBoxSizer* sbSizerPoints;
-  sbSizerPoints = new wxStaticBoxSizer(
-      new wxStaticBox(m_panel0, wxID_ANY, _("Recorded points")), wxVERTICAL);
+  sbSizerPoints = new navpilot_theme::DialogGroupSizer(
+      new navpilot_theme::DialogGroup(m_panel0, wxID_ANY, _("Recorded points")), wxVERTICAL);
   bSizer1->Add(sbSizerPoints, 1, wxALL | wxEXPAND, 5);
 
   wxBoxSizer* bSizerShowTime;
@@ -899,12 +899,12 @@ void TrackPropDlg::CreateControls() {
   bSizerAdvanced->Add(m_stDescription, 0, wxALL, 5);
 
   m_tDescription =
-      new wxTextCtrl(m_panelAdvanced, wxID_ANY, "", wxDefaultPosition,
+      new navpilot_theme::DialogText(m_panelAdvanced, wxID_ANY, "", wxDefaultPosition,
                      wxDefaultSize, wxTE_MULTILINE);
   bSizerAdvanced->Add(m_tDescription, 1, wxALL | wxEXPAND, 5);
 
-  sbSizerLinks = new wxStaticBoxSizer(
-      new wxStaticBox(m_panelAdvanced, wxID_ANY, _("Links")), wxVERTICAL);
+  sbSizerLinks = new navpilot_theme::DialogGroupSizer(
+      new navpilot_theme::DialogGroup(m_panelAdvanced, wxID_ANY, _("Links")), wxVERTICAL);
 
   m_scrolledWindowLinks =
       new wxScrolledWindow(m_panelAdvanced, wxID_ANY, wxDefaultPosition,
@@ -944,7 +944,7 @@ void TrackPropDlg::CreateControls() {
   bSizerLinkBtns = new wxBoxSizer(wxHORIZONTAL);
 
   m_buttonAddLink =
-      new wxButton(m_panelAdvanced, wxID_ANY, _("Add"), wxDefaultPosition,
+      new navpilot_theme::DialogButton(m_panelAdvanced, wxID_ANY, _("Add"), wxDefaultPosition,
                    wxDefaultSize, wxBU_EXACTFIT);
   bSizerLinkBtns->Add(m_buttonAddLink, 0, wxALL, 5);
 
@@ -983,7 +983,7 @@ void TrackPropDlg::CreateControls() {
 
 #ifndef __ANDROID__
 
-  m_sdbBtmBtnsSizerPrint = new wxButton(this, wxID_ANY, _("Print"),
+  m_sdbBtmBtnsSizerPrint = new navpilot_theme::DialogButton(this, wxID_ANY, _("Print"),
                                         wxDefaultPosition, wxDefaultSize, 0);
   itemBoxSizerAux->Add(m_sdbBtmBtnsSizerPrint, 0,
                        wxALIGN_LEFT | wxALIGN_CENTER_VERTICAL | wxALL, 5);
@@ -992,23 +992,23 @@ void TrackPropDlg::CreateControls() {
   m_sdbBtmBtnsSizerPrint = NULL;
 #endif
 
-  m_sdbBtmBtnsSizerSplit = new wxButton(this, wxID_ANY, _("Split"),
+  m_sdbBtmBtnsSizerSplit = new navpilot_theme::DialogButton(this, wxID_ANY, _("Split"),
                                         wxDefaultPosition, wxDefaultSize, 0);
   itemBoxSizerAux->Add(m_sdbBtmBtnsSizerSplit, 0,
                        wxALIGN_LEFT | wxALIGN_CENTER_VERTICAL | wxALL, 5);
   m_sdbBtmBtnsSizerSplit->Enable(false);
 
-  m_sdbBtmBtnsSizerExtend = new wxButton(this, wxID_ANY, _("Extend track"),
+  m_sdbBtmBtnsSizerExtend = new navpilot_theme::DialogButton(this, wxID_ANY, _("Extend track"),
                                          wxDefaultPosition, wxDefaultSize, 0);
   itemBoxSizerAux->Add(m_sdbBtmBtnsSizerExtend, 0,
                        wxALIGN_LEFT | wxALIGN_CENTER_VERTICAL | wxALL, 5);
 
-  m_sdbBtmBtnsSizerToRoute = new wxButton(this, wxID_ANY, _("To route"),
+  m_sdbBtmBtnsSizerToRoute = new navpilot_theme::DialogButton(this, wxID_ANY, _("To route"),
                                           wxDefaultPosition, wxDefaultSize, 0);
   itemBoxSizerAux->Add(m_sdbBtmBtnsSizerToRoute, 0,
                        wxALIGN_LEFT | wxALIGN_CENTER_VERTICAL | wxALL, 5);
 
-  m_sdbBtmBtnsSizerExport = new wxButton(this, wxID_ANY, _("Export"),
+  m_sdbBtmBtnsSizerExport = new navpilot_theme::DialogButton(this, wxID_ANY, _("Export"),
                                          wxDefaultPosition, wxDefaultSize, 0);
   itemBoxSizerAux->Add(m_sdbBtmBtnsSizerExport, 0,
                        wxALIGN_LEFT | wxALIGN_CENTER_VERTICAL | wxALL, 5);
@@ -1016,12 +1016,12 @@ void TrackPropDlg::CreateControls() {
   wxBoxSizer* itemBoxSizer16 = new wxBoxSizer(wxHORIZONTAL);
   itemBoxSizerBottom->Add(itemBoxSizer16, 0, wxALIGN_RIGHT | wxALL, 5);
 
-  m_sdbBtmBtnsSizerCancel = new wxButton(this, wxID_CANCEL, _("Cancel"),
+  m_sdbBtmBtnsSizerCancel = new navpilot_theme::DialogButton(this, wxID_CANCEL, _("Cancel"),
                                          wxDefaultPosition, wxDefaultSize, 0);
   itemBoxSizer16->Add(m_sdbBtmBtnsSizerCancel, 0, wxALIGN_BOTTOM | wxALL, 5);
 
   m_sdbBtmBtnsSizerOK =
-      new wxButton(this, wxID_OK, _("OK"), wxDefaultPosition, wxDefaultSize, 0);
+      new navpilot_theme::DialogButton(this, wxID_OK, _("OK"), wxDefaultPosition, wxDefaultSize, 0);
   itemBoxSizer16->Add(m_sdbBtmBtnsSizerOK, 0, wxALIGN_BOTTOM | wxALL, 5);
   m_sdbBtmBtnsSizerOK->SetDefault();
 

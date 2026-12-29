@@ -692,7 +692,7 @@ void AISTargetListDialog::CreateControls() {
   wxBoxSizer *bsRouteButtonsInner = new wxBoxSizer(wxVERTICAL);
   winr->SetSizer(bsRouteButtonsInner);
 
-  m_pButtonInfo = new wxButton(winr, wxID_ANY, _("Target info"),
+  m_pButtonInfo = new navpilot_theme::DialogButton(winr, wxID_ANY, _("Target info"),
                                wxDefaultPosition, wxDefaultSize, wxBU_AUTODRAW);
   m_pButtonInfo->Connect(
       wxEVT_COMMAND_BUTTON_CLICKED,
@@ -701,7 +701,7 @@ void AISTargetListDialog::CreateControls() {
   bsRouteButtonsInner->AddSpacer(5);
 
   m_pButtonJumpTo =
-      new wxButton(winr, wxID_ANY, _("Center view"), wxDefaultPosition,
+      new navpilot_theme::DialogButton(winr, wxID_ANY, _("Center view"), wxDefaultPosition,
                    wxDefaultSize, wxBU_AUTODRAW);
   m_pButtonJumpTo->Connect(
       wxEVT_COMMAND_BUTTON_CLICKED,
@@ -709,7 +709,7 @@ void AISTargetListDialog::CreateControls() {
   bsRouteButtonsInner->Add(m_pButtonJumpTo, 0, wxEXPAND | wxALL, 2);
 
   m_pButtonJumpTo_Close =
-      new wxButton(winr, wxID_ANY, _("Center-Info-Close"), wxDefaultPosition,
+      new navpilot_theme::DialogButton(winr, wxID_ANY, _("Center-Info-Close"), wxDefaultPosition,
                    wxDefaultSize, wxBU_AUTODRAW);
   m_pButtonJumpTo_Close->Connect(
       wxEVT_COMMAND_BUTTON_CLICKED,
@@ -718,7 +718,7 @@ void AISTargetListDialog::CreateControls() {
   bsRouteButtonsInner->Add(m_pButtonJumpTo_Close, 0, wxEXPAND | wxALL, 2);
 
   m_pButtonCreateWpt =
-      new wxButton(winr, wxID_ANY, _("Create WPT"), wxDefaultPosition,
+      new navpilot_theme::DialogButton(winr, wxID_ANY, _("Create WPT"), wxDefaultPosition,
                    wxDefaultSize, wxBU_AUTODRAW);
   m_pButtonCreateWpt->Connect(
       wxEVT_COMMAND_BUTTON_CLICKED,
@@ -727,7 +727,7 @@ void AISTargetListDialog::CreateControls() {
   bsRouteButtonsInner->Add(m_pButtonCreateWpt, 0, wxEXPAND | wxALL, 0);
 
   m_pButtonHideAllTracks =
-      new wxButton(winr, wxID_ANY, _("Hide All Tracks"), wxDefaultPosition,
+      new navpilot_theme::DialogButton(winr, wxID_ANY, _("Hide All Tracks"), wxDefaultPosition,
                    wxDefaultSize, wxBU_AUTODRAW);
   m_pButtonHideAllTracks->Connect(
       wxEVT_COMMAND_BUTTON_CLICKED,
@@ -735,7 +735,7 @@ void AISTargetListDialog::CreateControls() {
   bsRouteButtonsInner->Add(m_pButtonHideAllTracks, 0, wxEXPAND | wxALL, 2);
 
   m_pButtonShowAllTracks =
-      new wxButton(winr, wxID_ANY, _("Show All Tracks"), wxDefaultPosition,
+      new navpilot_theme::DialogButton(winr, wxID_ANY, _("Show All Tracks"), wxDefaultPosition,
                    wxDefaultSize, wxBU_AUTODRAW);
   m_pButtonShowAllTracks->Connect(
       wxEVT_COMMAND_BUTTON_CLICKED,
@@ -743,7 +743,7 @@ void AISTargetListDialog::CreateControls() {
   bsRouteButtonsInner->Add(m_pButtonShowAllTracks, 0, wxEXPAND | wxALL, 2);
 
   m_pButtonToggleTrack =
-      new wxButton(winr, wxID_ANY, _("Toggle track"), wxDefaultPosition,
+      new navpilot_theme::DialogButton(winr, wxID_ANY, _("Toggle track"), wxDefaultPosition,
                    wxDefaultSize, wxBU_AUTODRAW);
   m_pButtonToggleTrack->Connect(
       wxEVT_COMMAND_BUTTON_CLICKED,
@@ -751,7 +751,7 @@ void AISTargetListDialog::CreateControls() {
   bsRouteButtonsInner->Add(m_pButtonToggleTrack, 0, wxEXPAND | wxALL, 2);
 
   m_pButtonCopyMMSI =
-      new wxButton(winr, wxID_ANY, _("Copy MMSI"), wxDefaultPosition,
+      new navpilot_theme::DialogButton(winr, wxID_ANY, _("Copy MMSI"), wxDefaultPosition,
                    wxDefaultSize, wxBU_AUTODRAW);
   m_pButtonCopyMMSI->Connect(
       wxEVT_COMMAND_BUTTON_CLICKED,
@@ -773,7 +773,7 @@ void AISTargetListDialog::CreateControls() {
   bsRouteButtonsInner->Add(m_pStaticTextFind, 0, wxALL, 2);
 
   m_pFindTargetName =
-      new wxTextCtrl(winr, wxID_ANY, "", wxDefaultPosition, wxDefaultSize, 0);
+      new navpilot_theme::DialogText(winr, wxID_ANY, "", wxDefaultPosition, wxDefaultSize, 0);
   m_pFindTargetName->SetMinSize(wxSize(15 * GetCharWidth(), -1));
   bsRouteButtonsInner->Add(m_pFindTargetName, 0, wxALL, 2);
   if (enable_find) {
@@ -822,13 +822,13 @@ void AISTargetListDialog::CreateControls() {
   bsRouteButtonsInner->Add(m_pStaticTextCount, 0, wxALL, 2);
 
   bsRouteButtonsInner->AddSpacer(2);
-  m_pTextTargetCount = new wxTextCtrl(winr, wxID_ANY, "", wxDefaultPosition,
+  m_pTextTargetCount = new navpilot_theme::DialogText(winr, wxID_ANY, "", wxDefaultPosition,
                                       wxDefaultSize, wxTE_READONLY);
   m_pTextTargetCount->SetMinSize(wxSize(6 * GetCharWidth(), -1));
   bsRouteButtonsInner->Add(m_pTextTargetCount, 0, wxALL, 2);
 
   bsRouteButtonsInner->AddSpacer(10);
-  m_pButtonOK = new wxButton(winr, wxID_ANY, _("Close"), wxDefaultPosition,
+  m_pButtonOK = new navpilot_theme::DialogButton(winr, wxID_ANY, _("Close"), wxDefaultPosition,
                              wxDefaultSize, wxBU_AUTODRAW);
   m_pButtonOK->Connect(
       wxEVT_COMMAND_BUTTON_CLICKED,

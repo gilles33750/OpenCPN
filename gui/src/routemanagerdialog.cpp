@@ -340,7 +340,7 @@ void RouteManagerDialog::Create() {
   wxBoxSizer *itemBoxSizer1 = new wxBoxSizer(wxVERTICAL);
   SetSizer(itemBoxSizer1);
 
-  m_pNotebook = new wxNotebook(this, wxID_ANY, wxDefaultPosition,
+  m_pNotebook = new navpilot_theme::DialogBook(this, wxID_ANY, wxDefaultPosition,
                                wxSize(-1, -1), wxNB_TOP);
   itemBoxSizer1->Add(m_pNotebook, 1, wxALL | wxEXPAND, 5);
 
@@ -378,7 +378,7 @@ void RouteManagerDialog::Create() {
   m_stFilterRte->Wrap(-1);
   fgSizerFilterRte->Add(m_stFilterRte, 0, wxALL, 5);
 
-  m_tFilterRte = new wxTextCtrl(m_pPanelRte, wxID_ANY, "", wxDefaultPosition,
+  m_tFilterRte = new navpilot_theme::DialogText(m_pPanelRte, wxID_ANY, "", wxDefaultPosition,
                                 wxDefaultSize, 0);
   fgSizerFilterRte->Add(m_tFilterRte, 1, wxALL | wxEXPAND, 5);
 
@@ -445,7 +445,7 @@ void RouteManagerDialog::Create() {
   wxBoxSizer *bsRouteButtonsInner = new wxBoxSizer(wxVERTICAL);
   winr->SetSizer(bsRouteButtonsInner);
 
-  btnRteProperties = new wxButton(winr, -1, _("&Properties") + "...");
+  btnRteProperties = new navpilot_theme::DialogButton(winr, -1, _("&Properties") + "...");
   bsRouteButtonsInner->Add(btnRteProperties, 0, wxALL | wxEXPAND,
                            DIALOG_MARGIN);
   btnRteProperties->Connect(
@@ -453,7 +453,7 @@ void RouteManagerDialog::Create() {
       wxCommandEventHandler(RouteManagerDialog::OnRtePropertiesClick), NULL,
       this);
 
-  btnRteActivate = new wxButton(winr, -1, _("&Activate"));
+  btnRteActivate = new navpilot_theme::DialogButton(winr, -1, _("&Activate"));
   bsRouteButtonsInner->Add(btnRteActivate, 0, wxALL | wxEXPAND, DIALOG_MARGIN);
   btnRteActivate->Connect(
       wxEVT_COMMAND_BUTTON_CLICKED,
@@ -463,7 +463,7 @@ void RouteManagerDialog::Create() {
       wxEVT_LEFT_DOWN,
       wxMouseEventHandler(RouteManagerDialog::OnRteBtnLeftDown), NULL, this);
 
-  btnRteZoomto = new wxButton(winr, -1, _("&Center View"));
+  btnRteZoomto = new navpilot_theme::DialogButton(winr, -1, _("&Center View"));
   bsRouteButtonsInner->Add(btnRteZoomto, 0, wxALL | wxEXPAND, DIALOG_MARGIN);
   btnRteZoomto->Connect(
       wxEVT_COMMAND_BUTTON_CLICKED,
@@ -472,13 +472,13 @@ void RouteManagerDialog::Create() {
       wxEVT_LEFT_DOWN,
       wxMouseEventHandler(RouteManagerDialog::OnRteBtnLeftDown), NULL, this);
 
-  btnRteReverse = new wxButton(winr, -1, _("&Reverse"));
+  btnRteReverse = new navpilot_theme::DialogButton(winr, -1, _("&Reverse"));
   bsRouteButtonsInner->Add(btnRteReverse, 0, wxALL | wxEXPAND, DIALOG_MARGIN);
   btnRteReverse->Connect(
       wxEVT_COMMAND_BUTTON_CLICKED,
       wxCommandEventHandler(RouteManagerDialog::OnRteReverseClick), NULL, this);
 
-  btnRteDelete = new wxButton(winr, -1, _("&Delete"));
+  btnRteDelete = new navpilot_theme::DialogButton(winr, -1, _("&Delete"));
   bsRouteButtonsInner->Add(btnRteDelete, 0, wxALL | wxEXPAND, DIALOG_MARGIN);
   btnRteDelete->Connect(
       wxEVT_COMMAND_BUTTON_CLICKED,
@@ -496,13 +496,13 @@ void RouteManagerDialog::Create() {
   send_to_peer_label = wxString(_("Send to Peer"));
 #endif
 
-  btnRteExport = new wxButton(winr, -1, export_label);
+  btnRteExport = new navpilot_theme::DialogButton(winr, -1, export_label);
   bsRouteButtonsInner->Add(btnRteExport, 0, wxALL | wxEXPAND, DIALOG_MARGIN);
   btnRteExport->Connect(
       wxEVT_COMMAND_BUTTON_CLICKED,
       wxCommandEventHandler(RouteManagerDialog::OnRteExportClick), NULL, this);
 
-  btnRteResequence = new wxButton(winr, -1, reseq_label);
+  btnRteResequence = new navpilot_theme::DialogButton(winr, -1, reseq_label);
   bsRouteButtonsInner->Add(btnRteResequence, 0, wxALL | wxEXPAND,
                            DIALOG_MARGIN);
   btnRteResequence->Connect(
@@ -510,7 +510,7 @@ void RouteManagerDialog::Create() {
       wxCommandEventHandler(RouteManagerDialog::OnRteResequenceClick), NULL,
       this);
 
-  btnRteSendToPeer = new wxButton(winr, -1, send_to_peer_label);
+  btnRteSendToPeer = new navpilot_theme::DialogButton(winr, -1, send_to_peer_label);
   bsRouteButtonsInner->Add(btnRteSendToPeer, 0, wxALL | wxEXPAND,
                            DIALOG_MARGIN);
   btnRteSendToPeer->Connect(
@@ -518,7 +518,7 @@ void RouteManagerDialog::Create() {
       wxCommandEventHandler(RouteManagerDialog::OnRteSendToPeerClick), NULL,
       this);
 
-  btnRteSendToGPS = new wxButton(winr, -1, send_to_gps_label);
+  btnRteSendToGPS = new navpilot_theme::DialogButton(winr, -1, send_to_gps_label);
   bsRouteButtonsInner->Add(btnRteSendToGPS, 0, wxALL | wxEXPAND, DIALOG_MARGIN);
   btnRteSendToGPS->Connect(
       wxEVT_COMMAND_BUTTON_CLICKED,
@@ -527,7 +527,7 @@ void RouteManagerDialog::Create() {
 
   bsRouteButtonsInner->AddSpacer(10);
 
-  btnRteDeleteAll = new wxButton(winr, -1, _("&Delete All"));
+  btnRteDeleteAll = new navpilot_theme::DialogButton(winr, -1, _("&Delete All"));
   bsRouteButtonsInner->Add(btnRteDeleteAll, 0, wxALL | wxEXPAND, DIALOG_MARGIN);
   btnRteDeleteAll->Connect(
       wxEVT_COMMAND_BUTTON_CLICKED,
@@ -555,7 +555,7 @@ void RouteManagerDialog::Create() {
   m_stFilterTrk->Wrap(-1);
   fgSizerFilterTrk->Add(m_stFilterTrk, 0, wxALL, 5);
 
-  m_tFilterTrk = new wxTextCtrl(m_pPanelTrk, wxID_ANY, "", wxDefaultPosition,
+  m_tFilterTrk = new navpilot_theme::DialogText(m_pPanelTrk, wxID_ANY, "", wxDefaultPosition,
                                 wxDefaultSize, 0);
   fgSizerFilterTrk->Add(m_tFilterTrk, 1, wxALL | wxEXPAND, 5);
 
@@ -628,32 +628,32 @@ void RouteManagerDialog::Create() {
   wxBoxSizer *bsTrkButtonsInner = new wxBoxSizer(wxVERTICAL);
   wint->SetSizer(bsTrkButtonsInner);
 
-  btnTrkNew = new wxButton(wint, -1, _("&Start Track"));
+  btnTrkNew = new navpilot_theme::DialogButton(wint, -1, _("&Start Track"));
   bsTrkButtonsInner->Add(btnTrkNew, 0, wxALL | wxEXPAND, DIALOG_MARGIN);
   btnTrkNew->Connect(wxEVT_COMMAND_BUTTON_CLICKED,
                      wxCommandEventHandler(RouteManagerDialog::OnTrkNewClick),
                      NULL, this);
 
-  btnTrkProperties = new wxButton(wint, -1, _("&Properties"));
+  btnTrkProperties = new navpilot_theme::DialogButton(wint, -1, _("&Properties"));
   bsTrkButtonsInner->Add(btnTrkProperties, 0, wxALL | wxEXPAND, DIALOG_MARGIN);
   btnTrkProperties->Connect(
       wxEVT_COMMAND_BUTTON_CLICKED,
       wxCommandEventHandler(RouteManagerDialog::OnTrkPropertiesClick), NULL,
       this);
 
-  btnTrkDelete = new wxButton(wint, -1, _("&Delete"));
+  btnTrkDelete = new navpilot_theme::DialogButton(wint, -1, _("&Delete"));
   bsTrkButtonsInner->Add(btnTrkDelete, 0, wxALL | wxEXPAND, DIALOG_MARGIN);
   btnTrkDelete->Connect(
       wxEVT_COMMAND_BUTTON_CLICKED,
       wxCommandEventHandler(RouteManagerDialog::OnTrkDeleteClick), NULL, this);
 
-  btnTrkExport = new wxButton(wint, -1, _("&Export selected..."));
+  btnTrkExport = new navpilot_theme::DialogButton(wint, -1, _("&Export selected..."));
   bsTrkButtonsInner->Add(btnTrkExport, 0, wxALL | wxEXPAND, DIALOG_MARGIN);
   btnTrkExport->Connect(
       wxEVT_COMMAND_BUTTON_CLICKED,
       wxCommandEventHandler(RouteManagerDialog::OnTrkExportClick), NULL, this);
 
-  btnTrkRouteFromTrack = new wxButton(wint, -1, _("Route from Track"));
+  btnTrkRouteFromTrack = new navpilot_theme::DialogButton(wint, -1, _("Route from Track"));
   bsTrkButtonsInner->Add(btnTrkRouteFromTrack, 0, wxALL | wxEXPAND,
                          DIALOG_MARGIN);
   btnTrkRouteFromTrack->Connect(
@@ -661,7 +661,7 @@ void RouteManagerDialog::Create() {
       wxCommandEventHandler(RouteManagerDialog::OnTrkRouteFromTrackClick), NULL,
       this);
 
-  btnTrkSendToPeer = new wxButton(wint, -1, _("Send to &Peer"));
+  btnTrkSendToPeer = new navpilot_theme::DialogButton(wint, -1, _("Send to &Peer"));
   bsTrkButtonsInner->Add(btnTrkSendToPeer, 0, wxALL | wxEXPAND, DIALOG_MARGIN);
   btnTrkSendToPeer->Connect(
       wxEVT_COMMAND_BUTTON_CLICKED,
@@ -670,7 +670,7 @@ void RouteManagerDialog::Create() {
 
   bsTrkButtonsInner->AddSpacer(10);
 
-  btnTrkDeleteAll = new wxButton(wint, -1, _("&Delete All"));
+  btnTrkDeleteAll = new navpilot_theme::DialogButton(wint, -1, _("&Delete All"));
   bsTrkButtonsInner->Add(btnTrkDeleteAll, 0, wxALL | wxEXPAND, DIALOG_MARGIN);
   btnTrkDeleteAll->Connect(
       wxEVT_COMMAND_BUTTON_CLICKED,
@@ -698,7 +698,7 @@ void RouteManagerDialog::Create() {
   m_stFilterWpt->Wrap(-1);
   fgSizerFilterWpt->Add(m_stFilterWpt, 0, wxALL, 5);
 
-  m_tFilterWpt = new wxTextCtrl(m_pPanelWpt, wxID_ANY, "", wxDefaultPosition,
+  m_tFilterWpt = new navpilot_theme::DialogText(m_pPanelWpt, wxID_ANY, "", wxDefaultPosition,
                                 wxDefaultSize, 0);
   fgSizerFilterWpt->Add(m_tFilterWpt, 1, wxALL | wxEXPAND, 5);
 
@@ -763,51 +763,51 @@ void RouteManagerDialog::Create() {
   wxBoxSizer *bsWptButtonsInner = new wxBoxSizer(wxVERTICAL);
   winw->SetSizer(bsWptButtonsInner);
 
-  btnWptNew = new wxButton(winw, -1, _("&New"));
+  btnWptNew = new navpilot_theme::DialogButton(winw, -1, _("&New"));
   bsWptButtonsInner->Add(btnWptNew, 0, wxALL | wxEXPAND, DIALOG_MARGIN);
   btnWptNew->Connect(wxEVT_COMMAND_BUTTON_CLICKED,
                      wxCommandEventHandler(RouteManagerDialog::OnWptNewClick),
                      NULL, this);
 
-  btnWptProperties = new wxButton(winw, -1, _("&Properties"));
+  btnWptProperties = new navpilot_theme::DialogButton(winw, -1, _("&Properties"));
   bsWptButtonsInner->Add(btnWptProperties, 0, wxALL | wxEXPAND, DIALOG_MARGIN);
   btnWptProperties->Connect(
       wxEVT_COMMAND_BUTTON_CLICKED,
       wxCommandEventHandler(RouteManagerDialog::OnWptPropertiesClick), NULL,
       this);
 
-  btnWptZoomto = new wxButton(winw, -1, _("&Center View"));
+  btnWptZoomto = new navpilot_theme::DialogButton(winw, -1, _("&Center View"));
   bsWptButtonsInner->Add(btnWptZoomto, 0, wxALL | wxEXPAND, DIALOG_MARGIN);
   btnWptZoomto->Connect(
       wxEVT_COMMAND_BUTTON_CLICKED,
       wxCommandEventHandler(RouteManagerDialog::OnWptZoomtoClick), NULL, this);
 
-  btnWptDelete = new wxButton(winw, -1, _("&Delete"));
+  btnWptDelete = new navpilot_theme::DialogButton(winw, -1, _("&Delete"));
   bsWptButtonsInner->Add(btnWptDelete, 0, wxALL | wxEXPAND, DIALOG_MARGIN);
   btnWptDelete->Connect(
       wxEVT_COMMAND_BUTTON_CLICKED,
       wxCommandEventHandler(RouteManagerDialog::OnWptDeleteClick), NULL, this);
 
-  btnWptGoTo = new wxButton(winw, -1, _("&Go To"));
+  btnWptGoTo = new navpilot_theme::DialogButton(winw, -1, _("&Go To"));
   bsWptButtonsInner->Add(btnWptGoTo, 0, wxALL | wxEXPAND, DIALOG_MARGIN);
   btnWptGoTo->Connect(wxEVT_COMMAND_BUTTON_CLICKED,
                       wxCommandEventHandler(RouteManagerDialog::OnWptGoToClick),
                       NULL, this);
 
-  btnWptExport = new wxButton(winw, -1, _("&Export selected..."));
+  btnWptExport = new navpilot_theme::DialogButton(winw, -1, _("&Export selected..."));
   bsWptButtonsInner->Add(btnWptExport, 0, wxALL | wxEXPAND, DIALOG_MARGIN);
   btnWptExport->Connect(
       wxEVT_COMMAND_BUTTON_CLICKED,
       wxCommandEventHandler(RouteManagerDialog::OnWptExportClick), NULL, this);
 
-  btnWptSendToGPS = new wxButton(winw, -1, _("&Send to GPS"));
+  btnWptSendToGPS = new navpilot_theme::DialogButton(winw, -1, _("&Send to GPS"));
   bsWptButtonsInner->Add(btnWptSendToGPS, 0, wxALL | wxEXPAND, DIALOG_MARGIN);
   btnWptSendToGPS->Connect(
       wxEVT_COMMAND_BUTTON_CLICKED,
       wxCommandEventHandler(RouteManagerDialog::OnWptSendToGPSClick), NULL,
       this);
 
-  btnWptSendToPeer = new wxButton(winw, -1, _("Send to &Peer"));
+  btnWptSendToPeer = new navpilot_theme::DialogButton(winw, -1, _("Send to &Peer"));
   bsWptButtonsInner->Add(btnWptSendToPeer, 0, wxALL | wxEXPAND, DIALOG_MARGIN);
   btnWptSendToPeer->Connect(
       wxEVT_COMMAND_BUTTON_CLICKED,
@@ -816,7 +816,7 @@ void RouteManagerDialog::Create() {
 
   bsWptButtonsInner->AddSpacer(10);
 
-  btnWptDeleteAll = new wxButton(winw, -1, _("Delete All"));
+  btnWptDeleteAll = new navpilot_theme::DialogButton(winw, -1, _("Delete All"));
   bsWptButtonsInner->Add(btnWptDeleteAll, 0, wxALL | wxEXPAND, DIALOG_MARGIN);
   btnWptDeleteAll->Connect(
       wxEVT_COMMAND_BUTTON_CLICKED,
@@ -829,25 +829,25 @@ void RouteManagerDialog::Create() {
   wxBoxSizer *itemBoxSizer6 = new wxBoxSizer(wxHORIZONTAL);
   itemBoxSizer5->Add(itemBoxSizer6, 1, wxALL | wxEXPAND);
 
-  btnImport = new wxButton(this, -1, _("I&mport GPX..."));
+  btnImport = new navpilot_theme::DialogButton(this, -1, _("I&mport GPX..."));
   itemBoxSizer6->Add(btnImport, 0, wxALL | wxALIGN_LEFT, DIALOG_MARGIN);
   btnImport->Connect(wxEVT_COMMAND_BUTTON_CLICKED,
                      wxCommandEventHandler(RouteManagerDialog::OnImportClick),
                      NULL, this);
   /*
-   *    btnExport = new wxButton( this, -1, _("E&xport All...") );
+   *    btnExport = new navpilot_theme::DialogButton( this, -1, _("E&xport All...") );
    *    itemBoxSizer6->Add( btnExport, 0, wxALL | wxALIGN_LEFT, DIALOG_MARGIN );
    *    btnExport->Connect( wxEVT_COMMAND_BUTTON_CLICKED,
    *            wxCommandEventHandler(RouteManagerDialog::OnExportClick), NULL,
    * this );
    */
-  btnExportViz = new wxButton(this, -1, _("Export All Visible..."));
+  btnExportViz = new navpilot_theme::DialogButton(this, -1, _("Export All Visible..."));
   itemBoxSizer6->Add(btnExportViz, 0, wxALL | wxALIGN_LEFT, DIALOG_MARGIN);
   btnExportViz->Connect(
       wxEVT_COMMAND_BUTTON_CLICKED,
       wxCommandEventHandler(RouteManagerDialog::OnExportVizClick), NULL, this);
   // SQLite Backup
-  btnBackup = new wxButton(this, -1, _("Backup..."));
+  btnBackup = new navpilot_theme::DialogButton(this, -1, _("Backup..."));
   itemBoxSizer6->Add(btnBackup, 0, wxALL | wxALIGN_LEFT, DIALOG_MARGIN);
   btnBackup->Connect(wxEVT_COMMAND_BUTTON_CLICKED,
                      wxCommandEventHandler(RouteManagerDialog::OnBackupClick),
@@ -856,7 +856,7 @@ void RouteManagerDialog::Create() {
   wxSize sz = ::wxGetDisplaySize();
   if (sz.y < sz.x) {                           // landscape
     itemBoxSizer6->Add(0, 0, 1, wxEXPAND, 5);  // Spacer
-    itemBoxSizer6->Add(new wxButton(this, wxID_OK), 0, wxALL, DIALOG_MARGIN);
+    itemBoxSizer6->Add(new navpilot_theme::DialogButton(this, wxID_OK), 0, wxALL, DIALOG_MARGIN);
   } else {
     wxStaticLine *staticLine121 = new wxStaticLine(
         this, wxID_ANY, wxDefaultPosition, wxDefaultSize, wxLI_HORIZONTAL);
@@ -869,7 +869,7 @@ void RouteManagerDialog::Create() {
     itemBoxSizer7->Add(itemBoxSizer7a, 1, wxEXPAND);
 
     itemBoxSizer7a->AddStretchSpacer();
-    itemBoxSizer7a->Add(new wxButton(this, wxID_OK), 0, wxRIGHT | wxALIGN_RIGHT,
+    itemBoxSizer7a->Add(new navpilot_theme::DialogButton(this, wxID_OK), 0, wxRIGHT | wxALIGN_RIGHT,
                         DIALOG_MARGIN * 4);
   }
 
@@ -894,7 +894,7 @@ void RouteManagerDialog::Create() {
   m_stFilterLay->Wrap(-1);
   fgSizerFilterLay->Add(m_stFilterLay, 0, wxALL, 5);
 
-  m_tFilterLay = new wxTextCtrl(m_pPanelLay, wxID_ANY, "", wxDefaultPosition,
+  m_tFilterLay = new navpilot_theme::DialogText(m_pPanelLay, wxID_ANY, "", wxDefaultPosition,
                                 wxDefaultSize, 0);
   fgSizerFilterLay->Add(m_tFilterLay, 1, wxALL | wxEXPAND, 5);
 
@@ -959,19 +959,19 @@ void RouteManagerDialog::Create() {
   wxBoxSizer *bsLayButtonsInner = new wxBoxSizer(wxVERTICAL);
   winl->SetSizer(bsLayButtonsInner);
 
-  btnLayNew = new wxButton(winl, -1, _("Create Temporary layer"));
+  btnLayNew = new navpilot_theme::DialogButton(winl, -1, _("Create Temporary layer"));
   bsLayButtonsInner->Add(btnLayNew, 0, wxALL | wxEXPAND, DIALOG_MARGIN);
   btnLayNew->Connect(wxEVT_COMMAND_BUTTON_CLICKED,
                      wxCommandEventHandler(RouteManagerDialog::OnLayNewClick),
                      NULL, this);
 
-  btnPerLayNew = new wxButton(winl, -1, _("Create Persistent layer"));
+  btnPerLayNew = new navpilot_theme::DialogButton(winl, -1, _("Create Persistent layer"));
   bsLayButtonsInner->Add(btnPerLayNew, 0, wxALL | wxEXPAND, DIALOG_MARGIN);
   btnPerLayNew->Connect(
       wxEVT_COMMAND_BUTTON_CLICKED,
       wxCommandEventHandler(RouteManagerDialog::OnPerLayNewClick), NULL, this);
 
-  btnLayDelete = new wxButton(winl, -1, _("&Delete"));
+  btnLayDelete = new navpilot_theme::DialogButton(winl, -1, _("&Delete"));
   bsLayButtonsInner->Add(btnLayDelete, 0, wxALL | wxEXPAND, DIALOG_MARGIN);
   btnLayDelete->Connect(
       wxEVT_COMMAND_BUTTON_CLICKED,

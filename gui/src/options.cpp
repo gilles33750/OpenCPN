@@ -694,7 +694,7 @@ void ConfigCreateDialog::CreateControls() {
   mainSizer->Add(new wxStaticText(this, wxID_STATIC, _("Title")), 0,
                  wxALIGN_LEFT | wxLEFT | wxRIGHT | wxTOP, 5);
 
-  m_TitleCtl = new wxTextCtrl(this, wxID_ANY, wxEmptyString, wxDefaultPosition,
+  m_TitleCtl = new navpilot_theme::DialogText(this, wxID_ANY, wxEmptyString, wxDefaultPosition,
                               wxSize(40 * GetCharHeight(), -1), 0);
   mainSizer->Add(m_TitleCtl, 0,
                  wxALIGN_LEFT | wxLEFT | wxRIGHT | wxBOTTOM | wxEXPAND, 5);
@@ -705,7 +705,7 @@ void ConfigCreateDialog::CreateControls() {
                  wxALIGN_LEFT | wxLEFT | wxRIGHT | wxTOP, 5);
 
   m_DescriptionCtl =
-      new wxTextCtrl(this, wxID_ANY, wxEmptyString, wxDefaultPosition,
+      new navpilot_theme::DialogText(this, wxID_ANY, wxEmptyString, wxDefaultPosition,
                      wxSize(-1, 6 * GetCharHeight()), wxTE_MULTILINE);
   mainSizer->Add(m_DescriptionCtl, 0,
                  wxALIGN_LEFT | wxLEFT | wxRIGHT | wxBOTTOM | wxEXPAND, 5);
@@ -725,12 +725,15 @@ This template will be saved, and may be selected for further use at any time.\n\
   wxBoxSizer* btnSizer = new wxBoxSizer(wxHORIZONTAL);
   mainSizer->Add(btnSizer, 0, wxALIGN_RIGHT | wxALL, 5);
 
-  m_CancelButton = new wxButton(this, ID_CONFIGEDIT_CANCEL, _("Cancel"));
+  m_CancelButton = new navpilot_theme::DialogButton(this, ID_CONFIGEDIT_CANCEL, _("Cancel"));
   btnSizer->Add(m_CancelButton, 0, wxALIGN_CENTER_VERTICAL | wxALL, 5);
 
-  m_OKButton = new wxButton(this, ID_CONFIGEDIT_OK, _("OK"));
+  m_OKButton = new navpilot_theme::DialogButton(this, ID_CONFIGEDIT_OK, _("OK"));
   btnSizer->Add(m_OKButton, 0, wxALIGN_CENTER_VERTICAL | wxALL, 5);
   m_OKButton->SetDefault();
+#ifdef __WXMSW__
+  m_OKButton->SetMinSize(wxSize(FromDIP(100), FromDIP(34)));
+#endif
 }
 
 void ConfigCreateDialog::OnConfigEditCancelClick(wxCommandEvent& event) {
@@ -772,9 +775,9 @@ void MMSIEditDialog::CreateControls() {
   SetSizer(mainSizer);
 
   wxStaticBox* mmsiBox =
-      new wxStaticBox(this, wxID_ANY, _("MMSI Extended Properties"));
+      new navpilot_theme::DialogGroup(this, wxID_ANY, _("MMSI Extended Properties"));
 
-  wxStaticBoxSizer* mmsiSizer = new wxStaticBoxSizer(mmsiBox, wxVERTICAL);
+  wxStaticBoxSizer* mmsiSizer = new navpilot_theme::DialogGroupSizer(mmsiBox, wxVERTICAL);
   mainSizer->Add(mmsiSizer, 0, wxEXPAND | wxALL, 5);
 
   wxStaticText* mmsiLabel = new wxStaticText(this, wxID_STATIC, _("MMSI"));
@@ -784,7 +787,7 @@ void MMSIEditDialog::CreateControls() {
         "in AIS transmissions and DSC calls."));
   mmsiSizer->Add(mmsiLabel, 0, wxALIGN_LEFT | wxLEFT | wxRIGHT | wxTOP, 5);
 
-  m_MMSICtl = new wxTextCtrl(this, ID_MMSI_CTL, wxEmptyString,
+  m_MMSICtl = new navpilot_theme::DialogText(this, ID_MMSI_CTL, wxEmptyString,
                              wxDefaultPosition, wxSize(180, -1), 0);
   m_MMSICtl->SetToolTip(
       _("Enter the 9-digit MMSI number for this vessel or station"));
@@ -798,7 +801,7 @@ void MMSIEditDialog::CreateControls() {
         "in AIS messages"));
   mmsiSizer->Add(userLabelText, 0, wxALIGN_LEFT | wxLEFT | wxRIGHT | wxTOP, 5);
 
-  m_ShipNameCtl = new wxTextCtrl(this, wxID_ANY, wxEmptyString,
+  m_ShipNameCtl = new navpilot_theme::DialogText(this, wxID_ANY, wxEmptyString,
                                  wxDefaultPosition, wxSize(180, -1), 0);
   m_ShipNameCtl->SetToolTip(_(
       "Set the name for this vessel or device. If specified, this name takes "
@@ -809,9 +812,9 @@ void MMSIEditDialog::CreateControls() {
   mmsiSizer->Add(m_ShipNameCtl, 0,
                  wxALIGN_LEFT | wxLEFT | wxRIGHT | wxBOTTOM | wxEXPAND, 5);
 
-  wxStaticBox* trackBox = new wxStaticBox(this, wxID_ANY, _("Tracking"));
+  wxStaticBox* trackBox = new navpilot_theme::DialogGroup(this, wxID_ANY, _("Tracking"));
   trackBox->SetToolTip(_("Control how tracks are created for this MMSI"));
-  wxStaticBoxSizer* trackSizer = new wxStaticBoxSizer(trackBox, wxVERTICAL);
+  wxStaticBoxSizer* trackSizer = new navpilot_theme::DialogGroupSizer(trackBox, wxVERTICAL);
 
   wxGridSizer* gridSizer = new wxGridSizer(0, 3, 0, 0);
 
@@ -878,10 +881,10 @@ void MMSIEditDialog::CreateControls() {
   wxBoxSizer* btnSizer = new wxBoxSizer(wxHORIZONTAL);
   mainSizer->Add(btnSizer, 0, wxALIGN_RIGHT | wxALL, 5);
 
-  m_CancelButton = new wxButton(this, ID_MMSIEDIT_CANCEL, _("Cancel"));
+  m_CancelButton = new navpilot_theme::DialogButton(this, ID_MMSIEDIT_CANCEL, _("Cancel"));
   btnSizer->Add(m_CancelButton, 0, wxALIGN_CENTER_VERTICAL | wxALL, 5);
 
-  m_OKButton = new wxButton(this, ID_MMSIEDIT_OK, _("OK"));
+  m_OKButton = new navpilot_theme::DialogButton(this, ID_MMSIEDIT_OK, _("OK"));
   btnSizer->Add(m_OKButton, 0, wxALIGN_CENTER_VERTICAL | wxALL, 5);
   m_OKButton->SetDefault();
 
@@ -1224,7 +1227,7 @@ MMSI_Props_Panel::MMSI_Props_Panel(wxWindow* parent)
 
   topSizer->Add(m_pListCtrlMMSI, 1, wxEXPAND | wxALL, 0);
 
-  m_pButtonNew = new wxButton(this, wxID_ANY, _("New..."), wxDefaultPosition,
+  m_pButtonNew = new navpilot_theme::DialogButton(this, wxID_ANY, _("New..."), wxDefaultPosition,
                               wxSize(200, -1));
   m_pButtonNew->Connect(wxEVT_COMMAND_BUTTON_CLICKED,
                         wxCommandEventHandler(MMSI_Props_Panel::OnNewButton),
@@ -1459,6 +1462,11 @@ options::options(wxWindow* parent, OptionsCallbacks callbacks, wxWindowID id,
 
   wxDialog::Create(parent, id, caption, pos, size, style, "Options");
   SetFont(*dialogFont);
+#ifdef __WXMSW__
+  wxFont navFont = GetFont();
+  navFont.SetPointSize(wxMax(10, navFont.GetPointSize()));
+  SetFont(navFont);
+#endif
 
   CreateControls();
   RecalculateSize(size.x, size.y);
@@ -1482,8 +1490,8 @@ options::options(wxWindow* parent, OptionsCallbacks callbacks, wxWindowID id,
 }
 
 options::~options() {
-  wxNotebook* nb =
-      dynamic_cast<wxNotebook*>(m_pListbook->GetPage(m_pageCharts));
+  navpilot_theme::DialogBook* nb =
+      dynamic_cast<navpilot_theme::DialogBook*>(m_pListbook->GetPage(m_pageCharts));
   if (nb)
     nb->Disconnect(wxEVT_COMMAND_NOTEBOOK_PAGE_CHANGED,
                    wxListbookEventHandler(options::OnChartsPageChange), NULL,
@@ -1779,11 +1787,11 @@ wxScrolledWindow* options::AddPage(size_t parent, const wxString& title) {
     return NULL;
   }
   wxNotebookPage* page = m_pListbook->GetPage(parent);
-  wxNotebook* nb;
+  navpilot_theme::DialogBook* nb;
   wxScrolledWindow* sw;
 
   int style = wxVSCROLL | wxTAB_TRAVERSAL;
-  if ((nb = dynamic_cast<wxNotebook*>(page))) {
+  if ((nb = dynamic_cast<navpilot_theme::DialogBook*>(page))) {
     // Check and avoid adding duplicate
     for (size_t i_page = 0; i_page < nb->GetPageCount(); i_page++) {
       wxString candidate_title = nb->GetPageText(i_page);
@@ -1797,7 +1805,7 @@ wxScrolledWindow* options::AddPage(size_t parent, const wxString& title) {
     nb->AddPage(sw, title);
   } else if ((sw = dynamic_cast<wxScrolledWindow*>(page))) {
     wxString toptitle = m_pListbook->GetPageText(parent);
-    wxNotebook* nb = new wxNotebook(m_pListbook, wxID_ANY, wxDefaultPosition,
+    navpilot_theme::DialogBook* nb = new navpilot_theme::DialogBook(m_pListbook, wxID_ANY, wxDefaultPosition,
                                     wxDefaultSize, wxNB_TOP);
     /* Only remove the tab from listbook, we still have original content in
      * {page} */
@@ -1838,7 +1846,7 @@ wxScrolledWindow* options::AddPage(size_t parent, const wxString& title) {
 bool options::DeletePluginPage(wxScrolledWindow* page) {
   for (size_t i = 0; i < m_pListbook->GetPageCount(); i++) {
     wxNotebookPage* pg = m_pListbook->GetPage(i);
-    auto nb = dynamic_cast<wxNotebook*>(pg);
+    auto nb = dynamic_cast<navpilot_theme::DialogBook*>(pg);
 
     if (nb) {
       for (size_t j = 0; j < nb->GetPageCount(); j++) {
@@ -1895,8 +1903,8 @@ void options::CreatePanel_Ownship(size_t parent, int border_size,
 
   // OwnShip Display options
   wxStaticBox* osdBox =
-      new wxStaticBox(itemPanelShip, wxID_ANY, _("Display Options"));
-  dispOptions = new wxStaticBoxSizer(osdBox, wxVERTICAL);
+      new navpilot_theme::DialogGroup(itemPanelShip, wxID_ANY, _("Display Options"));
+  dispOptions = new navpilot_theme::DialogGroupSizer(osdBox, wxVERTICAL);
   ownShip->Add(dispOptions, 0, wxTOP | wxALL | wxEXPAND, border_size);
 
   wxFlexGridSizer* dispOptionsGrid =
@@ -1908,14 +1916,14 @@ void options::CreatePanel_Ownship(size_t parent, int border_size,
       itemPanelShip, wxID_ANY, _("COG Predictor Length (min)"));
   dispOptionsGrid->Add(pStatic_OSCOG_Predictor, 0);
 
-  m_pText_OSCOG_Predictor = new wxTextCtrl(itemPanelShip, wxID_ANY, "TEXT");
+  m_pText_OSCOG_Predictor = new navpilot_theme::DialogText(itemPanelShip, wxID_ANY, "TEXT");
   dispOptionsGrid->Add(m_pText_OSCOG_Predictor, 0, wxALIGN_RIGHT);
 
   wxStaticText* pStatic_OSHDT_Predictor = new wxStaticText(
       itemPanelShip, wxID_ANY, _("Heading Predictor Length (NMi)"));
   dispOptionsGrid->Add(pStatic_OSHDT_Predictor, 0);
 
-  m_pText_OSHDT_Predictor = new wxTextCtrl(itemPanelShip, wxID_ANY, "TEXT");
+  m_pText_OSHDT_Predictor = new navpilot_theme::DialogText(itemPanelShip, wxID_ANY, "TEXT");
   dispOptionsGrid->Add(m_pText_OSHDT_Predictor, 0, wxALIGN_RIGHT);
 
   wxStaticText* iconTypeTxt =
@@ -1940,31 +1948,31 @@ void options::CreatePanel_Ownship(size_t parent, int border_size,
   realSizes->Add(
       new wxStaticText(itemPanelShip, wxID_ANY, _("Length Over All (m)")), 1,
       wxALIGN_LEFT);
-  m_pOSLength = new wxTextCtrl(itemPanelShip, 1, "TEXT  ");
+  m_pOSLength = new navpilot_theme::DialogText(itemPanelShip, 1, "TEXT  ");
   realSizes->Add(m_pOSLength, 1, wxALIGN_RIGHT | wxALL, group_item_spacing);
 
   realSizes->Add(
       new wxStaticText(itemPanelShip, wxID_ANY, _("Width Over All (m)")), 1,
       wxALIGN_LEFT);
-  m_pOSWidth = new wxTextCtrl(itemPanelShip, wxID_ANY, "TEXT  ");
+  m_pOSWidth = new navpilot_theme::DialogText(itemPanelShip, wxID_ANY, "TEXT  ");
   realSizes->Add(m_pOSWidth, 1, wxALIGN_RIGHT | wxALL, group_item_spacing);
 
   realSizes->Add(
       new wxStaticText(itemPanelShip, wxID_ANY, _("GPS Offset from Bow (m)")),
       1, wxALIGN_LEFT);
-  m_pOSGPSOffsetY = new wxTextCtrl(itemPanelShip, wxID_ANY, "TEXT  ");
+  m_pOSGPSOffsetY = new navpilot_theme::DialogText(itemPanelShip, wxID_ANY, "TEXT  ");
   realSizes->Add(m_pOSGPSOffsetY, 1, wxALIGN_RIGHT | wxALL, group_item_spacing);
 
   realSizes->Add(new wxStaticText(itemPanelShip, wxID_ANY,
                                   _("GPS Offset from Midship (m)")),
                  1, wxALIGN_LEFT);
-  m_pOSGPSOffsetX = new wxTextCtrl(itemPanelShip, wxID_ANY, "TEXT  ");
+  m_pOSGPSOffsetX = new navpilot_theme::DialogText(itemPanelShip, wxID_ANY, "TEXT  ");
   realSizes->Add(m_pOSGPSOffsetX, 1, wxALIGN_RIGHT | wxALL, group_item_spacing);
 
   realSizes->Add(
       new wxStaticText(itemPanelShip, wxID_ANY, _("Minimum Screen Size (mm)")),
       1, wxALIGN_LEFT);
-  m_pOSMinSize = new wxTextCtrl(itemPanelShip, wxID_ANY, "TEXT  ");
+  m_pOSMinSize = new navpilot_theme::DialogText(itemPanelShip, wxID_ANY, "TEXT  ");
   realSizes->Add(m_pOSMinSize, 1, wxALIGN_RIGHT | wxALL, group_item_spacing);
 
   // Radar rings
@@ -1993,7 +2001,7 @@ void options::CreatePanel_Ownship(size_t parent, int border_size,
       new wxStaticText(itemPanelShip, wxID_STATIC, _("Distance between rings"));
   radarGrid->Add(distanceText, 1, wxEXPAND | wxALL, group_item_spacing);
 
-  pNavAidRadarRingsStep = new wxTextCtrl(itemPanelShip, ID_OPTEXTCTRL, "",
+  pNavAidRadarRingsStep = new navpilot_theme::DialogText(itemPanelShip, ID_OPTEXTCTRL, "",
                                          wxDefaultPosition, wxSize(100, -1), 0);
   radarGrid->Add(pNavAidRadarRingsStep, 0, wxALIGN_RIGHT | wxALL,
                  group_item_spacing);
@@ -2063,8 +2071,8 @@ void options::CreatePanel_Ownship(size_t parent, int border_size,
 
   // Ship's data
   wxStaticBox* shipdata =
-      new wxStaticBox(itemPanelShip, wxID_ANY, _("Ship's identifier"));
-  wxStaticBoxSizer* datasizer = new wxStaticBoxSizer(shipdata, wxVERTICAL);
+      new navpilot_theme::DialogGroup(itemPanelShip, wxID_ANY, _("Ship's identifier"));
+  wxStaticBoxSizer* datasizer = new navpilot_theme::DialogGroupSizer(shipdata, wxVERTICAL);
   ownShip->Add(datasizer, 0, wxGROW | wxALL, border_size);
 
   wxFlexGridSizer* ownmmsisizer =
@@ -2085,14 +2093,14 @@ void options::CreatePanel_Ownship(size_t parent, int border_size,
   wxArrayString ArrayAllowDigits(10, AllowDigits);
   wxTextValidator mmsiVal(wxFILTER_INCLUDE_CHAR_LIST);
   mmsiVal.SetIncludes(ArrayAllowDigits);
-  m_pTxt_OwnMMSI = new wxTextCtrl(itemPanelShip, wxID_ANY, "",
+  m_pTxt_OwnMMSI = new navpilot_theme::DialogText(itemPanelShip, wxID_ANY, "",
                                   wxDefaultPosition, wxDefaultSize, 0, mmsiVal);
   ownmmsisizer->Add(m_pTxt_OwnMMSI, 0, wxALIGN_RIGHT);
 
   //  Tracks
   wxStaticBox* trackText =
-      new wxStaticBox(itemPanelShip, wxID_ANY, _("Tracks"));
-  wxStaticBoxSizer* trackSizer = new wxStaticBoxSizer(trackText, wxVERTICAL);
+      new navpilot_theme::DialogGroup(itemPanelShip, wxID_ANY, _("Tracks"));
+  wxStaticBoxSizer* trackSizer = new navpilot_theme::DialogGroupSizer(trackText, wxVERTICAL);
   wxBoxSizer* trackSizer1 = new wxBoxSizer(wxHORIZONTAL);
   ownShip->Add(trackSizer, 0, wxGROW | wxALL, border_size);
 
@@ -2189,14 +2197,14 @@ void options::CreatePanel_Routes(size_t parent, int border_size,
 
   //  Routes
   wxStaticBox* routeText =
-      new wxStaticBox(itemPanelRoutes, wxID_ANY, _("New Routes"));
-  wxStaticBoxSizer* routeSizer = new wxStaticBoxSizer(routeText, wxVERTICAL);
+      new navpilot_theme::DialogGroup(itemPanelRoutes, wxID_ANY, _("New Routes"));
+  wxStaticBoxSizer* routeSizer = new navpilot_theme::DialogGroupSizer(routeText, wxVERTICAL);
   Routes->Add(routeSizer, 0, wxGROW | wxALL, border_size);
 
   wxStaticBox* activeRouteText =
-      new wxStaticBox(itemPanelRoutes, wxID_ANY, _("Active Route"));
+      new navpilot_theme::DialogGroup(itemPanelRoutes, wxID_ANY, _("Active Route"));
   wxStaticBoxSizer* activeRouteSizer =
-      new wxStaticBoxSizer(activeRouteText, wxVERTICAL);
+      new navpilot_theme::DialogGroupSizer(activeRouteText, wxVERTICAL);
 
   m_persist_active_route_chkbox = new wxCheckBox(
       itemPanelRoutes, wxID_ANY,
@@ -2243,7 +2251,7 @@ void options::CreatePanel_Routes(size_t parent, int border_size,
       itemPanelRoutes, wxID_STATIC, _("Waypoint Arrival Circle Radius (NMi)"));
   pRouteGrid->Add(raText, 1, wxEXPAND | wxALL, group_item_spacing);
 
-  m_pText_ACRadius = new wxTextCtrl(itemPanelRoutes, -1, "TEXT  ");
+  m_pText_ACRadius = new navpilot_theme::DialogText(itemPanelRoutes, -1, "TEXT  ");
   pRouteGrid->Add(m_pText_ACRadius, 0, wxALL | wxALIGN_RIGHT,
                   group_item_spacing);
 
@@ -2262,9 +2270,9 @@ void options::CreatePanel_Routes(size_t parent, int border_size,
 
   //  Waypoints
   wxStaticBox* waypointText =
-      new wxStaticBox(itemPanelRoutes, wxID_ANY, _("New Marks"));
+      new navpilot_theme::DialogGroup(itemPanelRoutes, wxID_ANY, _("New Marks"));
   wxStaticBoxSizer* waypointSizer =
-      new wxStaticBoxSizer(waypointText, wxVERTICAL);
+      new navpilot_theme::DialogGroupSizer(waypointText, wxVERTICAL);
   Routes->Add(waypointSizer, 0, wxTOP | wxALL | wxEXPAND, border_size);
 
   waypointSizer->AddSpacer(5);
@@ -2305,7 +2313,7 @@ void options::CreatePanel_Routes(size_t parent, int border_size,
       new wxCheckBox(itemPanelRoutes, wxID_ANY,
                      _("Show marks only at a chartscale greater than 1 :"));
   ScaMinSizer->Add(pScaMinChckB, 0);
-  m_pText_ScaMin = new wxTextCtrl(itemPanelRoutes, -1, "TEXTTEXTTEXT");
+  m_pText_ScaMin = new navpilot_theme::DialogText(itemPanelRoutes, -1, "TEXTTEXTTEXT");
   ScaMinSizer->Add(m_pText_ScaMin, 0, wxALL | wxALIGN_RIGHT,
                    group_item_spacing);
 
@@ -2317,7 +2325,7 @@ void options::CreatePanel_Routes(size_t parent, int border_size,
       new wxStaticText(itemPanelRoutes, wxID_ANY,
                        _("Show marks only at a chartscale smaller than 1 :"));
   ScaMaxSizer->Add(scaMaxLabel, 0);
-  m_pText_ScaMax = new wxTextCtrl(itemPanelRoutes, -1, "TEXTTEXTTEXT");
+  m_pText_ScaMax = new navpilot_theme::DialogText(itemPanelRoutes, -1, "TEXTTEXTTEXT");
   ScaMaxSizer->Add(m_pText_ScaMax, 0, wxALL | wxALIGN_RIGHT,
                    group_item_spacing);
 
@@ -2357,7 +2365,7 @@ void options::CreatePanel_Routes(size_t parent, int border_size,
                          group_item_spacing);
 
   pWaypointRangeRingsStep =
-      new wxTextCtrl(itemPanelRoutes, ID_OPTEXTCTRL, "", wxDefaultPosition,
+      new navpilot_theme::DialogText(itemPanelRoutes, ID_OPTEXTCTRL, "", wxDefaultPosition,
                      wxSize(100, -1), 0);
   waypointradarGrid->Add(pWaypointRangeRingsStep, 0, wxALIGN_RIGHT | wxALL,
                          group_item_spacing);
@@ -2395,9 +2403,9 @@ void options::CreatePanel_Routes(size_t parent, int border_size,
 #endif
 
   wxStaticBox* waypointControl =
-      new wxStaticBox(itemPanelRoutes, wxID_ANY, _("Control Options"));
+      new navpilot_theme::DialogGroup(itemPanelRoutes, wxID_ANY, _("Control Options"));
   wxStaticBoxSizer* ControlSizer =
-      new wxStaticBoxSizer(waypointControl, wxVERTICAL);
+      new navpilot_theme::DialogGroupSizer(waypointControl, wxVERTICAL);
   Routes->Add(ControlSizer, 0, wxTOP | wxALL | wxEXPAND, border_size);
 
   ControlSizer->AddSpacer(5);
@@ -2473,8 +2481,8 @@ void options::CreatePanel_ChartsLoad(size_t parent, int border_size,
   chartPanel = new wxBoxSizer(wxVERTICAL);
   chartPanelWin->SetSizer(chartPanel);
 
-  loadedBox = new wxStaticBox(chartPanelWin, wxID_ANY, _("Directories"));
-  activeSizer = new wxStaticBoxSizer(loadedBox, wxHORIZONTAL);
+  loadedBox = new navpilot_theme::DialogGroup(chartPanelWin, wxID_ANY, _("Directories"));
+  activeSizer = new navpilot_theme::DialogGroupSizer(loadedBox, wxHORIZONTAL);
   chartPanel->Add(activeSizer, 1, wxALL | wxEXPAND, border_size);
 
   m_scrollWinChartList = new wxScrolledWindow(
@@ -2506,19 +2514,19 @@ void options::CreatePanel_ChartsLoad(size_t parent, int border_size,
     b3 = _("Compress");
   }
 
-  wxButton* addBtn = new wxButton(chartPanelWin, ID_BUTTONADD, b1);
+  wxButton* addBtn = new navpilot_theme::DialogButton(chartPanelWin, ID_BUTTONADD, b1);
   cmdButtonSizer->Add(addBtn, 1, wxALL | wxEXPAND, group_item_spacing);
 
   cmdButtonSizer->AddSpacer(GetCharHeight());
 
-  m_removeBtn = new wxButton(chartPanelWin, ID_BUTTONDELETE, b2);
+  m_removeBtn = new navpilot_theme::DialogButton(chartPanelWin, ID_BUTTONDELETE, b2);
   cmdButtonSizer->Add(m_removeBtn, 1, wxALL | wxEXPAND, group_item_spacing);
   m_removeBtn->Disable();
 
   cmdButtonSizer->AddSpacer(GetCharHeight());
 
 #ifdef OCPN_USE_LZMA
-  m_compressBtn = new wxButton(chartPanelWin, ID_BUTTONCOMPRESS, b3);
+  m_compressBtn = new navpilot_theme::DialogButton(chartPanelWin, ID_BUTTONCOMPRESS, b3);
   cmdButtonSizer->Add(m_compressBtn, 1, wxALL | wxEXPAND, group_item_spacing);
   m_compressBtn->Disable();
 #else
@@ -2528,7 +2536,7 @@ void options::CreatePanel_ChartsLoad(size_t parent, int border_size,
 #ifdef __ANDROID__
   if (g_Android_SDK_Version >= 30) {
     m_migrateBtn =
-        new wxButton(chartPanelWin, ID_BUTTONMIGRATE, _("Migrate Charts.."));
+        new navpilot_theme::DialogButton(chartPanelWin, ID_BUTTONMIGRATE, _("Migrate Charts.."));
     cmdButtonSizer->Add(m_migrateBtn, 1, wxALL | wxEXPAND, group_item_spacing);
   }
 #endif
@@ -2536,9 +2544,9 @@ void options::CreatePanel_ChartsLoad(size_t parent, int border_size,
   cmdButtonSizer->AddSpacer(GetCharHeight());
 
   wxStaticBox* itemStaticBoxUpdateStatic =
-      new wxStaticBox(chartPanelWin, wxID_ANY, _("Update Control"));
+      new navpilot_theme::DialogGroup(chartPanelWin, wxID_ANY, _("Update Control"));
   wxStaticBoxSizer* itemStaticBoxSizerUpdate =
-      new wxStaticBoxSizer(itemStaticBoxUpdateStatic, wxVERTICAL);
+      new navpilot_theme::DialogGroupSizer(itemStaticBoxUpdateStatic, wxVERTICAL);
   chartPanel->Add(itemStaticBoxSizerUpdate, 0, wxGROW | wxALL, 5);
 
   wxFlexGridSizer* itemFlexGridSizerUpdate = new wxFlexGridSizer(1);
@@ -2553,11 +2561,11 @@ void options::CreatePanel_ChartsLoad(size_t parent, int border_size,
   // itemFlexGridSizerUpdate->Add(pUpdateCheckBox, 1, wxALL, 5);
   pUpdateCheckBox->Hide();
 
-  pRebuildChartDatabase = new wxButton(chartPanelWin, ID_REBUILDBUTTON,
+  pRebuildChartDatabase = new navpilot_theme::DialogButton(chartPanelWin, ID_REBUILDBUTTON,
                                        _("Rebuild Chart Database"));
   itemFlexGridSizerUpdate->Add(pRebuildChartDatabase, 1, wxALL, 5);
 
-  pParseENCButton = new wxButton(chartPanelWin, ID_PARSEENCBUTTON,
+  pParseENCButton = new navpilot_theme::DialogButton(chartPanelWin, ID_PARSEENCBUTTON,
                                  _("Prepare all ENC Charts"));
   itemFlexGridSizerUpdate->Add(pParseENCButton, 1, wxALL, 5);
 
@@ -2645,9 +2653,9 @@ void options::CreatePanel_Configs(size_t parent, int border_size,
     // Template management
 
     wxStaticBox* templateStatusBox =
-        new wxStaticBox(m_DisplayConfigsPage, wxID_ANY, _("Template Status"));
+        new navpilot_theme::DialogGroup(m_DisplayConfigsPage, wxID_ANY, _("Template Status"));
     m_templateStatusBoxSizer =
-        new wxStaticBoxSizer(templateStatusBox, wxHORIZONTAL);
+        new navpilot_theme::DialogGroupSizer(templateStatusBox, wxHORIZONTAL);
     wrapperSizer->Add(m_templateStatusBoxSizer, 1, wxALL | wxEXPAND,
                       border_size);
 
@@ -2668,9 +2676,9 @@ void options::CreatePanel_Configs(size_t parent, int border_size,
     UpdateTemplateTitleText();
 
     wxStaticBox* configsBox =
-        new wxStaticBox(m_DisplayConfigsPage, wxID_ANY, _("Saved Templates"));
+        new navpilot_theme::DialogGroup(m_DisplayConfigsPage, wxID_ANY, _("Saved Templates"));
     wxStaticBoxSizer* configSizer =
-        new wxStaticBoxSizer(configsBox, wxHORIZONTAL);
+        new navpilot_theme::DialogGroupSizer(configsBox, wxHORIZONTAL);
     wrapperSizer->Add(configSizer, 4, wxALL | wxEXPAND, border_size);
 
     wxPanel* cPanel = new wxPanel(m_DisplayConfigsPage, wxID_ANY);
@@ -2695,18 +2703,18 @@ void options::CreatePanel_Configs(size_t parent, int border_size,
 
     //    Add the "Insert/Remove" buttons
     wxButton* createButton =
-        new wxButton(m_DisplayConfigsPage, wxID_ANY, _("Create Config..."));
+        new navpilot_theme::DialogButton(m_DisplayConfigsPage, wxID_ANY, _("Create Config..."));
     btnSizer->Add(createButton, 1, wxALL | wxEXPAND, group_item_spacing);
     createButton->Connect(wxEVT_COMMAND_BUTTON_CLICKED,
                           wxCommandEventHandler(options::OnCreateConfig), NULL,
                           this);
 
-    // wxButton* editButton = new wxButton(m_DisplayConfigsPage, wxID_ANY,
+    // wxButton* editButton = new navpilot_theme::DialogButton(m_DisplayConfigsPage, wxID_ANY,
     // _("Edit Config...")); btnSizer->Add(editButton, 1, wxALL | wxEXPAND,
     // group_item_spacing); editButton->Connect(wxEVT_COMMAND_BUTTON_CLICKED,
     // wxCommandEventHandler(options::OnEditConfig), NULL, this);
 
-    m_configDeleteButton = new wxButton(m_DisplayConfigsPage, wxID_ANY,
+    m_configDeleteButton = new navpilot_theme::DialogButton(m_DisplayConfigsPage, wxID_ANY,
                                         _("Delete Selected Config..."));
     btnSizer->Add(m_configDeleteButton, 1, wxALL | wxEXPAND,
                   group_item_spacing);
@@ -2714,7 +2722,7 @@ void options::CreatePanel_Configs(size_t parent, int border_size,
         wxEVT_COMMAND_BUTTON_CLICKED,
         wxCommandEventHandler(options::OnDeleteConfig), NULL, this);
 
-    m_configApplyButton = new wxButton(m_DisplayConfigsPage, wxID_ANY,
+    m_configApplyButton = new navpilot_theme::DialogButton(m_DisplayConfigsPage, wxID_ANY,
                                        _("Apply Selected Config"));
     btnSizer->Add(m_configApplyButton, 1, wxALL | wxEXPAND, group_item_spacing);
     m_configApplyButton->Connect(wxEVT_COMMAND_BUTTON_CLICKED,
@@ -2950,7 +2958,7 @@ void options::CreatePanel_Advanced(size_t parent, int border_size,
     OpenGLSizer->Add(pOpenGL, inputFlags);
     pOpenGL->Enable(!g_bdisable_opengl && g_Platform->IsGLCapable());
 
-    auto* bOpenGL = new wxButton(m_ChartDisplayPage, ID_OPENGLOPTIONS,
+    auto* bOpenGL = new navpilot_theme::DialogButton(m_ChartDisplayPage, ID_OPENGLOPTIONS,
                                  _("OpenGL Options") + "...");
     OpenGLSizer->Add(bOpenGL, inputFlags);
 
@@ -2976,7 +2984,7 @@ void options::CreatePanel_Advanced(size_t parent, int border_size,
     wrapperSizer->Add(pCOGUPFilterRow, 0, wxALL | wxEXPAND, group_item_spacing);
 
     pCOGUPUpdateSecs =
-        new wxTextCtrl(m_ChartDisplayPage, ID_OPTEXTCTRL, "", wxDefaultPosition,
+        new navpilot_theme::DialogText(m_ChartDisplayPage, ID_OPTEXTCTRL, "", wxDefaultPosition,
                        wxSize(sz.x / 5, -1), wxTE_RIGHT);
     pCOGUPFilterRow->Add(pCOGUPUpdateSecs, 0, wxALIGN_RIGHT | wxALL,
                          group_item_spacing);
@@ -3063,7 +3071,7 @@ void options::CreatePanel_Advanced(size_t parent, int border_size,
     itemBoxSizerUI->Add(pmmRow, 0, wxEXPAND);
 
     pScreenMM =
-        new wxTextCtrl(m_ChartDisplayPage, ID_OPTEXTCTRL, "", wxDefaultPosition,
+        new navpilot_theme::DialogText(m_ChartDisplayPage, ID_OPTEXTCTRL, "", wxDefaultPosition,
                        wxSize(sz.x / 5, -1), wxTE_RIGHT);
     pmmRow->Add(pScreenMM, 0, wxALIGN_RIGHT | wxALL, group_item_spacing);
 
@@ -3147,7 +3155,7 @@ void options::CreatePanel_Advanced(size_t parent, int border_size,
                         group_item_spacing);
 
     pCOGUPUpdateSecs =
-        new wxTextCtrl(m_ChartDisplayPage, ID_OPTEXTCTRL, "", wxDefaultPosition,
+        new navpilot_theme::DialogText(m_ChartDisplayPage, ID_OPTEXTCTRL, "", wxDefaultPosition,
                        wxSize(50, -1), wxTE_RIGHT);
     pCOGUPFilterRow->Add(pCOGUPUpdateSecs, 0, wxALL, group_item_spacing);
 
@@ -3253,7 +3261,7 @@ With a higher value, the same zoom level shows a more detailed chart."));
     pDPIRow->Add(pRBSizeManual, inputFlags);
 
     pScreenMM =
-        new wxTextCtrl(m_ChartDisplayPage, ID_OPTEXTCTRL, "", wxDefaultPosition,
+        new navpilot_theme::DialogText(m_ChartDisplayPage, ID_OPTEXTCTRL, "", wxDefaultPosition,
                        wxSize(3 * m_fontHeight, -1), wxTE_RIGHT);
     pDPIRow->Add(pScreenMM, 0, wxALL, group_item_spacing);
 
@@ -3292,7 +3300,7 @@ With a higher value, the same zoom level shows a more detailed chart."));
     pOpenGL->Disable();
 #endif
 
-    auto* bOpenGL = new wxButton(m_ChartDisplayPage, ID_OPENGLOPTIONS,
+    auto* bOpenGL = new navpilot_theme::DialogButton(m_ChartDisplayPage, ID_OPENGLOPTIONS,
                                  _("Options") + "...");
     OpenGLSizer->Add(bOpenGL, inputFlags);
 
@@ -3493,7 +3501,7 @@ void options::CreatePanel_VectorCharts(size_t parent, int border_size,
                        labelFlags);
     wxBoxSizer* depShalRow = new wxBoxSizer(wxHORIZONTAL);
     optionsColumn->Add(depShalRow);
-    m_ShallowCtl = new wxTextCtrl(ps57Ctl, ID_OPTEXTCTRL, "", wxDefaultPosition,
+    m_ShallowCtl = new navpilot_theme::DialogText(ps57Ctl, ID_OPTEXTCTRL, "", wxDefaultPosition,
                                   item_size, wxTE_RIGHT);
     depShalRow->Add(m_ShallowCtl, inputFlags);
     m_depthUnitsShal = new wxStaticText(ps57Ctl, wxID_ANY, _("meters"));
@@ -3503,7 +3511,7 @@ void options::CreatePanel_VectorCharts(size_t parent, int border_size,
                        labelFlags);
     wxBoxSizer* depSafeRow = new wxBoxSizer(wxHORIZONTAL);
     optionsColumn->Add(depSafeRow);
-    m_SafetyCtl = new wxTextCtrl(ps57Ctl, ID_OPTEXTCTRL, "", wxDefaultPosition,
+    m_SafetyCtl = new navpilot_theme::DialogText(ps57Ctl, ID_OPTEXTCTRL, "", wxDefaultPosition,
                                  item_size, wxTE_RIGHT);
     depSafeRow->Add(m_SafetyCtl, inputFlags);
     m_depthUnitsSafe = new wxStaticText(ps57Ctl, wxID_ANY, _("meters"));
@@ -3513,7 +3521,7 @@ void options::CreatePanel_VectorCharts(size_t parent, int border_size,
                        labelFlags);
     wxBoxSizer* depDeepRow = new wxBoxSizer(wxHORIZONTAL);
     optionsColumn->Add(depDeepRow);
-    m_DeepCtl = new wxTextCtrl(ps57Ctl, ID_OPTEXTCTRL, "", wxDefaultPosition,
+    m_DeepCtl = new navpilot_theme::DialogText(ps57Ctl, ID_OPTEXTCTRL, "", wxDefaultPosition,
                                item_size, wxTE_RIGHT);
     depDeepRow->Add(m_DeepCtl, inputFlags);
     m_depthUnitsDeep = new wxStaticText(ps57Ctl, wxID_ANY, _("meters"));
@@ -3524,9 +3532,9 @@ void options::CreatePanel_VectorCharts(size_t parent, int border_size,
     vectorPanel->Add(dispSizer, 2, wxALL | wxEXPAND, border_size);
 
     wxStaticBox* marinersBox =
-        new wxStaticBox(ps57Ctl, wxID_ANY, _("User Standard Objects"));
+        new navpilot_theme::DialogGroup(ps57Ctl, wxID_ANY, _("User Standard Objects"));
     wxStaticBoxSizer* marinersSizer =
-        new wxStaticBoxSizer(marinersBox, wxVERTICAL);
+        new navpilot_theme::DialogGroupSizer(marinersBox, wxVERTICAL);
     dispSizer->Add(marinersSizer, 1, wxALL | wxEXPAND, border_size);
 
     ps57CtlListBox = new OCPNCheckedListCtrl(
@@ -3535,15 +3543,15 @@ void options::CreatePanel_VectorCharts(size_t parent, int border_size,
 
     wxBoxSizer* btnRow1 = new wxBoxSizer(wxHORIZONTAL);
     itemButtonSelectList =
-        new wxButton(ps57Ctl, ID_SELECTLIST, _("Select All"));
+        new navpilot_theme::DialogButton(ps57Ctl, ID_SELECTLIST, _("Select All"));
     btnRow1->Add(itemButtonSelectList, 1, wxALL | wxEXPAND, group_item_spacing);
-    itemButtonClearList = new wxButton(ps57Ctl, ID_CLEARLIST, _("Clear All"));
+    itemButtonClearList = new navpilot_theme::DialogButton(ps57Ctl, ID_CLEARLIST, _("Clear All"));
     btnRow1->Add(itemButtonClearList, 1, wxALL | wxEXPAND, group_item_spacing);
     marinersSizer->Add(btnRow1);
 
     wxBoxSizer* btnRow2 = new wxBoxSizer(wxHORIZONTAL);
     itemButtonSetStd =
-        new wxButton(ps57Ctl, ID_SETSTDLIST, _("Reset to STANDARD"));
+        new navpilot_theme::DialogButton(ps57Ctl, ID_SETSTDLIST, _("Reset to STANDARD"));
     btnRow2->Add(itemButtonSetStd, 1, wxALL | wxEXPAND, group_item_spacing);
     marinersSizer->Add(btnRow2);
 
@@ -3708,7 +3716,7 @@ void options::CreatePanel_VectorCharts(size_t parent, int border_size,
     DepthColumn->Add(new wxStaticText(ps57Ctl, wxID_ANY, _("Shallow Depth")),
                      inputFlags);
     m_ShallowCtl =
-        new wxTextCtrl(ps57Ctl, ID_OPTEXTCTRL, "", wxDefaultPosition,
+        new navpilot_theme::DialogText(ps57Ctl, ID_OPTEXTCTRL, "", wxDefaultPosition,
                        wxSize(m_fontHeight * 2, m_fontHeight), wxTE_RIGHT);
     DepthColumn->Add(m_ShallowCtl, inputFlags);
     m_depthUnitsShal = new wxStaticText(ps57Ctl, wxID_ANY, _("meters"));
@@ -3717,7 +3725,7 @@ void options::CreatePanel_VectorCharts(size_t parent, int border_size,
     DepthColumn->Add(new wxStaticText(ps57Ctl, wxID_ANY, _("Safety Depth")),
                      inputFlags);
     m_SafetyCtl =
-        new wxTextCtrl(ps57Ctl, ID_OPTEXTCTRL, "", wxDefaultPosition,
+        new navpilot_theme::DialogText(ps57Ctl, ID_OPTEXTCTRL, "", wxDefaultPosition,
                        wxSize(m_fontHeight * 2, m_fontHeight), wxTE_RIGHT);
     DepthColumn->Add(m_SafetyCtl, inputFlags);
     m_depthUnitsSafe = new wxStaticText(ps57Ctl, wxID_ANY, _("meters"));
@@ -3726,7 +3734,7 @@ void options::CreatePanel_VectorCharts(size_t parent, int border_size,
     DepthColumn->Add(new wxStaticText(ps57Ctl, wxID_ANY, _("Deep Depth")),
                      inputFlags);
     m_DeepCtl =
-        new wxTextCtrl(ps57Ctl, ID_OPTEXTCTRL, "", wxDefaultPosition,
+        new navpilot_theme::DialogText(ps57Ctl, ID_OPTEXTCTRL, "", wxDefaultPosition,
                        wxSize(m_fontHeight * 2, m_fontHeight), wxTE_CENTER);
     DepthColumn->Add(m_DeepCtl, inputFlags);
     m_depthUnitsDeep = new wxStaticText(ps57Ctl, wxID_ANY, _("meters"));
@@ -3741,22 +3749,22 @@ void options::CreatePanel_VectorCharts(size_t parent, int border_size,
     vectorPanel->Add(dispSizer, 2, wxALL | wxEXPAND, border_size);
 
     wxStaticBox* marinersBox =
-        new wxStaticBox(ps57Ctl, wxID_ANY, _("User Standard Objects"));
+        new navpilot_theme::DialogGroup(ps57Ctl, wxID_ANY, _("User Standard Objects"));
     wxStaticBoxSizer* marinersSizer =
-        new wxStaticBoxSizer(marinersBox, wxVERTICAL);
+        new navpilot_theme::DialogGroupSizer(marinersBox, wxVERTICAL);
     dispSizer->Add(marinersSizer, 1, wxALL | wxEXPAND, border_size);
 
     wxBoxSizer* btnRow1 = new wxBoxSizer(wxHORIZONTAL);
     itemButtonSelectList =
-        new wxButton(ps57Ctl, ID_SELECTLIST, _("Select All"));
+        new navpilot_theme::DialogButton(ps57Ctl, ID_SELECTLIST, _("Select All"));
     btnRow1->Add(itemButtonSelectList, 1, wxALL | wxEXPAND, group_item_spacing);
-    itemButtonClearList = new wxButton(ps57Ctl, ID_CLEARLIST, _("Clear All"));
+    itemButtonClearList = new navpilot_theme::DialogButton(ps57Ctl, ID_CLEARLIST, _("Clear All"));
     btnRow1->Add(itemButtonClearList, 1, wxALL | wxEXPAND, group_item_spacing);
     marinersSizer->Add(btnRow1);
 
     wxBoxSizer* btnRow2 = new wxBoxSizer(wxHORIZONTAL);
     itemButtonSetStd =
-        new wxButton(ps57Ctl, ID_SETSTDLIST, _("Reset to STANDARD"));
+        new navpilot_theme::DialogButton(ps57Ctl, ID_SETSTDLIST, _("Reset to STANDARD"));
     btnRow2->Add(itemButtonSetStd, 1, wxALL | wxEXPAND, group_item_spacing);
     marinersSizer->Add(btnRow2);
 
@@ -3774,8 +3782,8 @@ void options::CreatePanel_TidesCurrents(size_t parent, int border_size,
   wxBoxSizer* mainHBoxSizer = new wxBoxSizer(wxVERTICAL);
   tcPanel->SetSizer(mainHBoxSizer);
 
-  wxStaticBox* tcBox = new wxStaticBox(tcPanel, wxID_ANY, _("Active Datasets"));
-  wxStaticBoxSizer* tcSizer = new wxStaticBoxSizer(tcBox, wxHORIZONTAL);
+  wxStaticBox* tcBox = new navpilot_theme::DialogGroup(tcPanel, wxID_ANY, _("Active Datasets"));
+  wxStaticBoxSizer* tcSizer = new navpilot_theme::DialogGroupSizer(tcBox, wxHORIZONTAL);
   mainHBoxSizer->Add(tcSizer, 1, wxALL | wxEXPAND, border_size);
 
   tcDataSelected =
@@ -3818,9 +3826,9 @@ void options::CreatePanel_TidesCurrents(size_t parent, int border_size,
 
   //    Add the "Insert/Remove" buttons
   wxButton* insertButton =
-      new wxButton(tcPanel, ID_TCDATAADD, _("Add Dataset..."));
+      new navpilot_theme::DialogButton(tcPanel, ID_TCDATAADD, _("Add Dataset..."));
   wxButton* removeButton =
-      new wxButton(tcPanel, ID_TCDATADEL, _("Remove Selected"));
+      new navpilot_theme::DialogButton(tcPanel, ID_TCDATADEL, _("Remove Selected"));
 
   wxBoxSizer* btnSizer = new wxBoxSizer(wxVERTICAL);
   tcSizer->Add(btnSizer);
@@ -3835,7 +3843,7 @@ void options::CreatePanel_ChartGroups(size_t parent, int border_size,
   // and we have the actual widgets in a separate class (because of its
   // complexity)
 
-  wxNotebook* chartsPageNotebook = (wxNotebook*)m_pListbook->GetPage(parent);
+  navpilot_theme::DialogBook* chartsPageNotebook = (navpilot_theme::DialogBook*)m_pListbook->GetPage(parent);
   wxScrolledWindow* sw = new ChartGroupsUI(chartsPageNotebook);
   sw->SetScrollRate(m_scrollRate, m_scrollRate);
   chartsPageNotebook->AddPage(sw, _("Chart Groups"));
@@ -3882,9 +3890,9 @@ void ChartGroupsUI::CompletePanel() {
 #endif
   activeListSizer->Add(allAvailableCtl, 1, wxEXPAND);
 
-  m_pAddButton = new wxButton(m_panel, ID_GROUPINSERTDIR, _("Add"));
+  m_pAddButton = new navpilot_theme::DialogButton(m_panel, ID_GROUPINSERTDIR, _("Add"));
   m_pAddButton->Disable();
-  m_pRemoveButton = new wxButton(m_panel, ID_GROUPREMOVEDIR, _("Remove Chart"));
+  m_pRemoveButton = new navpilot_theme::DialogButton(m_panel, ID_GROUPREMOVEDIR, _("Remove Chart"));
   m_pRemoveButton->Disable();
 
   m_pAddButton->Connect(wxEVT_COMMAND_BUTTON_CLICKED,
@@ -3910,7 +3918,7 @@ void ChartGroupsUI::CompletePanel() {
 
   wxBoxSizer* nbSizer = new wxBoxSizer(wxVERTICAL);
   sizerGroups->Add(nbSizer, 1, wxALL | wxEXPAND, m_border_size);
-  m_GroupNB = new wxNotebook(m_panel, ID_GROUPNOTEBOOK, wxDefaultPosition,
+  m_GroupNB = new navpilot_theme::DialogBook(m_panel, ID_GROUPNOTEBOOK, wxDefaultPosition,
                              wxDefaultSize, wxNB_TOP);
   nbSizer->Add(m_GroupNB, 1, wxEXPAND);
 
@@ -3940,9 +3948,9 @@ void ChartGroupsUI::CompletePanel() {
 
   //    Add the Chart Group (page) "New" and "Delete" buttons
   m_pNewGroupButton =
-      new wxButton(m_panel, ID_GROUPNEWGROUP, _("New Group..."));
+      new navpilot_theme::DialogButton(m_panel, ID_GROUPNEWGROUP, _("New Group..."));
   m_pDeleteGroupButton =
-      new wxButton(m_panel, ID_GROUPDELETEGROUP, _("Delete Group"));
+      new navpilot_theme::DialogButton(m_panel, ID_GROUPDELETEGROUP, _("Delete Group"));
   m_pDeleteGroupButton->Disable();  // for default "all Charts" group
 
   m_pNewGroupButton->Connect(wxEVT_COMMAND_BUTTON_CLICKED,
@@ -3990,7 +3998,11 @@ void options::CreatePanel_Display(size_t parent, int border_size,
     // another sizer instead of letting it grow.
     wxBoxSizer* wrapperSizer = new wxBoxSizer(wxVERTICAL);
     pDisplayPanel->SetSizer(wrapperSizer);
+#ifdef __WXMSW__
+    wrapperSizer->Add(generalSizer, 0, wxALL | wxALIGN_LEFT, FromDIP(14));
+#else
     wrapperSizer->Add(generalSizer, 1, wxALL | wxALIGN_CENTER, border_size);
+#endif
 
     // spacer
     generalSizer->Add(0, border_size * 4);
@@ -4126,7 +4138,7 @@ void options::CreatePanel_Display(size_t parent, int border_size,
 
     defaultBoatSpeedSizer->Add(m_Text_def_boat_speed, groupLabelFlagsHoriz);
     pSDefaultBoatSpeed =
-        new wxTextCtrl(pDisplayPanel, ID_DEFAULT_BOAT_SPEED, "",
+        new navpilot_theme::DialogText(pDisplayPanel, ID_DEFAULT_BOAT_SPEED, "",
                        wxDefaultPosition, wxSize(50, -1), wxTE_RIGHT);
     defaultBoatSpeedSizer->Add(pSDefaultBoatSpeed, 0, wxALIGN_CENTER_VERTICAL,
                                group_item_spacing);
@@ -4138,10 +4150,15 @@ void options::CreatePanel_Display(size_t parent, int border_size,
     // MultiChart selection panel
     if (g_Platform->GetDisplayAreaCM2() > 100) {
       wxStaticBox* itemStaticBoxScreenConfig =
-          new wxStaticBox(pDisplayPanel, wxID_ANY, _("Canvas Layout"));
+          new navpilot_theme::DialogGroup(pDisplayPanel, wxID_ANY, _("Canvas Layout"));
       wxStaticBoxSizer* itemStaticBoxSizerScreenConfig =
-          new wxStaticBoxSizer(itemStaticBoxScreenConfig, wxHORIZONTAL);
+          new navpilot_theme::DialogGroupSizer(itemStaticBoxScreenConfig, wxHORIZONTAL);
+#ifdef __WXMSW__
+      wrapperSizer->Add(itemStaticBoxSizerScreenConfig, 0, wxALL | wxEXPAND,
+                        FromDIP(12));
+#else
       wrapperSizer->Add(itemStaticBoxSizerScreenConfig, 1, wxALL | wxEXPAND, 5);
+#endif
 
       //  The standard screen configs...
       wxString iconDir = g_Platform->GetSharedDataDir();
@@ -4181,7 +4198,11 @@ void options::CreatePanel_Display(size_t parent, int border_size,
     // another sizer instead of letting it grow.
     wxBoxSizer* wrapperSizer = new wxBoxSizer(wxVERTICAL);
     pDisplayPanel->SetSizer(wrapperSizer);
+#ifdef __WXMSW__
+    wrapperSizer->Add(generalSizer, 0, wxALL | wxALIGN_LEFT, FromDIP(14));
+#else
     wrapperSizer->Add(generalSizer, 1, wxALL | wxALIGN_CENTER, border_size);
+#endif
 
     // spacer
     generalSizer->Add(0, border_size * 4);
@@ -4311,7 +4332,7 @@ void options::CreatePanel_Display(size_t parent, int border_size,
         _("Default Boat Speed ") + "(" + getUsrSpeedUnit() + ")    ");
     defaultBoatSpeedSizer->Add(m_Text_def_boat_speed, groupLabelFlagsHoriz);
     pSDefaultBoatSpeed =
-        new wxTextCtrl(pDisplayPanel, ID_DEFAULT_BOAT_SPEED, "",
+        new navpilot_theme::DialogText(pDisplayPanel, ID_DEFAULT_BOAT_SPEED, "",
                        wxDefaultPosition, wxSize(50, -1), wxTE_RIGHT);
     defaultBoatSpeedSizer->Add(pSDefaultBoatSpeed, 0, wxALIGN_CENTER_VERTICAL,
                                group_item_spacing);
@@ -4323,10 +4344,15 @@ void options::CreatePanel_Display(size_t parent, int border_size,
     if (g_Platform->GetDisplayAreaCM2() > 100) {
       // MultiChart selection panel
       wxStaticBox* itemStaticBoxScreenConfig =
-          new wxStaticBox(pDisplayPanel, wxID_ANY, _("Canvas Layout"));
+          new navpilot_theme::DialogGroup(pDisplayPanel, wxID_ANY, _("Canvas Layout"));
       wxStaticBoxSizer* itemStaticBoxSizerScreenConfig =
-          new wxStaticBoxSizer(itemStaticBoxScreenConfig, wxHORIZONTAL);
+          new navpilot_theme::DialogGroupSizer(itemStaticBoxScreenConfig, wxHORIZONTAL);
+#ifdef __WXMSW__
+      wrapperSizer->Add(itemStaticBoxSizerScreenConfig, 0, wxALL | wxEXPAND,
+                        FromDIP(12));
+#else
       wrapperSizer->Add(itemStaticBoxSizerScreenConfig, 1, wxALL | wxEXPAND, 5);
+#endif
 
       //  The standard screen configs...
       wxString iconDir = g_Platform->GetSharedDataDir();
@@ -4544,10 +4570,10 @@ void options::CreatePanel_Units(size_t parent, int border_size,
 
     //  Mag Heading user variation
 
-    wxStaticBox* itemStaticBoxVar = new wxStaticBox(panelUnits, wxID_ANY, "");
+    wxStaticBox* itemStaticBoxVar = new navpilot_theme::DialogGroup(panelUnits, wxID_ANY, "");
 
     wxStaticBoxSizer* itemStaticBoxSizerVar =
-        new wxStaticBoxSizer(itemStaticBoxVar, wxVERTICAL);
+        new navpilot_theme::DialogGroupSizer(itemStaticBoxVar, wxVERTICAL);
     wrapperSizer->Add(itemStaticBoxSizerVar, 0, wxALL | wxEXPAND, 5);
 
     itemStaticBoxSizerVar->Add(0, border_size * 4);
@@ -4561,7 +4587,7 @@ void options::CreatePanel_Units(size_t parent, int border_size,
     itemStaticBoxSizerVar->Add(magVarSizer, 1, wxEXPAND | wxALL,
                                group_item_spacing);
 
-    pMagVar = new wxTextCtrl(panelUnits, ID_OPTEXTCTRL, "", wxDefaultPosition,
+    pMagVar = new navpilot_theme::DialogText(panelUnits, ID_OPTEXTCTRL, "", wxDefaultPosition,
                              wxSize(150, -1), wxTE_RIGHT);
     magVarSizer->AddSpacer(100);
 
@@ -4767,7 +4793,7 @@ void options::CreatePanel_Units(size_t parent, int border_size,
     magVarSizer->Add(itemStaticTextUserVar, 0, wxALL | wxALIGN_CENTRE_VERTICAL,
                      group_item_spacing);
 
-    pMagVar = new wxTextCtrl(panelUnits, ID_OPTEXTCTRL, "", wxDefaultPosition,
+    pMagVar = new navpilot_theme::DialogText(panelUnits, ID_OPTEXTCTRL, "", wxDefaultPosition,
                              wxSize(50, -1), wxTE_RIGHT);
     magVarSizer->Add(pMagVar, 0, wxALIGN_CENTRE_VERTICAL, group_item_spacing);
 
@@ -4860,9 +4886,9 @@ OCPNSoundPanel::OCPNSoundPanel(wxWindow* parent, wxWindowID id,
   wxBoxSizer* wrapperSizer = new wxBoxSizer(wxVERTICAL);
   SetSizer(wrapperSizer);
 
-  wxStaticBox* StaticBox1 = new wxStaticBox(this, wxID_ANY, title);
+  wxStaticBox* StaticBox1 = new navpilot_theme::DialogGroup(this, wxID_ANY, title);
   wxStaticBoxSizer* StaticBoxSizer1 =
-      new wxStaticBoxSizer(StaticBox1, wxVERTICAL);
+      new navpilot_theme::DialogGroupSizer(StaticBox1, wxVERTICAL);
   wrapperSizer->Add(StaticBoxSizer1, 0, wxALL | wxEXPAND, border_size);
 
   m_pCheck_Sound = new wxCheckBox(this, ID_ANCHORALERTAUDIO, checkLegend);
@@ -4894,11 +4920,11 @@ OCPNSoundPanel::OCPNSoundPanel(wxWindow* parent, wxWindowID id,
   soundSizer1->SetHGap(border_size * 2);
   StaticBoxSizer1->Add(soundSizer1, 1, wxALL | wxLEFT, border_size);
 
-  SelSound = new wxButton(this, ID_SELECTSOUND, selectLegend, wxDefaultPosition,
+  SelSound = new navpilot_theme::DialogButton(this, ID_SELECTSOUND, selectLegend, wxDefaultPosition,
                           m_small_button_size, 0);
   soundSizer1->Add(SelSound, 0, wxALL | wxALIGN_RIGHT, group_item_spacing);
   soundSizer1->AddSpacer(group_item_spacing * 4);
-  TestSound = new wxButton(this, ID_TESTSOUND, _("Test"), wxDefaultPosition,
+  TestSound = new navpilot_theme::DialogButton(this, ID_TESTSOUND, _("Test"), wxDefaultPosition,
                            m_small_button_size, 0);
   soundSizer1->Add(TestSound, 0, wxALL | wxALIGN_RIGHT, group_item_spacing);
   auto sound_action = [this](ObservedEvt ev) { m_soundPlaying = false; };
@@ -5058,9 +5084,9 @@ void options::CreatePanel_Sounds(size_t parent, int border_size,
 
   //  Sound Device Configuration
   wxStaticBox* StatBoxSoundConfig =
-      new wxStaticBox(panelSounds, wxID_ANY, _("Sound Device Configuration"));
+      new navpilot_theme::DialogGroup(panelSounds, wxID_ANY, _("Sound Device Configuration"));
   wxStaticBoxSizer* StatBoxSoundConfigSizer =
-      new wxStaticBoxSizer(StatBoxSoundConfig, wxVERTICAL);
+      new navpilot_theme::DialogGroupSizer(StatBoxSoundConfig, wxVERTICAL);
   wrapperSizer->Add(StatBoxSoundConfigSizer, 0, wxALL | wxEXPAND, border_size);
 
   auto sound = std::unique_ptr<o_sound::Sound>(o_sound::Factory());
@@ -5117,7 +5143,7 @@ void options::CreatePanel_Sounds(size_t parent, int border_size,
     StatBoxSoundConfigSizer->Add(pSoundSizer, 0, wxALL | wxEXPAND,
                                  group_item_spacing);
     pCmdSoundString =
-        new wxTextCtrl(panelSounds, wxID_ANY, "", wxDefaultPosition,
+        new navpilot_theme::DialogText(panelSounds, wxID_ANY, "", wxDefaultPosition,
                        wxSize(450, -1), wxTE_LEFT);
     pSoundSizer->Add(
         new wxStaticText(panelSounds, wxID_ANY, _("Audio Play command:")), 0,
@@ -5143,9 +5169,9 @@ void options::CreatePanel_MMSI(size_t parent, int border_size,
 
   // MMSI list control (panel)
   wxStaticBox* itemStaticBoxMMSI =
-      new wxStaticBox(panelMMSI, wxID_ANY, _("MMSI Properties"));
+      new navpilot_theme::DialogGroup(panelMMSI, wxID_ANY, _("MMSI Properties"));
   wxStaticBoxSizer* itemStaticBoxSizerMMSI =
-      new wxStaticBoxSizer(itemStaticBoxMMSI, wxVERTICAL);
+      new navpilot_theme::DialogGroupSizer(itemStaticBoxMMSI, wxVERTICAL);
   MMSISizer->Add(itemStaticBoxSizerMMSI, 0, wxALL | wxEXPAND, border_size);
 
   pPropsPanel = new MMSI_Props_Panel(panelMMSI);
@@ -5166,9 +5192,9 @@ void options::CreatePanel_AIS(size_t parent, int border_size,
 
   //      CPA Box
   wxStaticBox* itemStaticBoxCPA =
-      new wxStaticBox(panelAIS, wxID_ANY, _("CPA Calculation"));
+      new navpilot_theme::DialogGroup(panelAIS, wxID_ANY, _("CPA Calculation"));
   wxStaticBoxSizer* itemStaticBoxSizerCPA =
-      new wxStaticBoxSizer(itemStaticBoxCPA, wxVERTICAL);
+      new navpilot_theme::DialogGroupSizer(itemStaticBoxCPA, wxVERTICAL);
   aisSizer->Add(itemStaticBoxSizerCPA, 0, wxALL | wxEXPAND, border_size);
 
   wxFlexGridSizer* pCPAGrid = new wxFlexGridSizer(2);
@@ -5183,7 +5209,7 @@ void options::CreatePanel_AIS(size_t parent, int border_size,
         "for targets beyond this distance from your vessel"));
   pCPAGrid->Add(m_pCheck_CPA_Max, 0, wxALL, group_item_spacing);
 
-  m_pText_CPA_Max = new wxTextCtrl(panelAIS, -1, "TEXT  ");
+  m_pText_CPA_Max = new navpilot_theme::DialogText(panelAIS, -1, "TEXT  ");
   m_pText_CPA_Max->SetToolTip(
       _("Maximum distance in nautical miles at which Closest Point of Approach "
         "alerts will be triggered"));
@@ -5197,7 +5223,7 @@ void options::CreatePanel_AIS(size_t parent, int border_size,
   pCPAGrid->Add(m_pCheck_CPA_Warn, 0, wxALL, group_item_spacing);
 
   m_pText_CPA_Warn =
-      new wxTextCtrl(panelAIS, -1, "TEXT  ", wxDefaultPosition, wxSize(-1, -1));
+      new navpilot_theme::DialogText(panelAIS, -1, "TEXT  ", wxDefaultPosition, wxSize(-1, -1));
   m_pText_CPA_Warn->SetToolTip(
       _("Distance threshold in nautical miles for CPA warning alerts"));
   pCPAGrid->Add(m_pText_CPA_Warn, 0, wxALL | wxALIGN_RIGHT, group_item_spacing);
@@ -5213,15 +5239,15 @@ void options::CreatePanel_AIS(size_t parent, int border_size,
         "Point of Approach is less than this value"));
   pCPAGrid->Add(m_pCheck_CPA_WarnT, 0, wxALL, group_item_spacing);
 
-  m_pText_CPA_WarnT = new wxTextCtrl(panelAIS, -1, "TEXT  ");
+  m_pText_CPA_WarnT = new navpilot_theme::DialogText(panelAIS, -1, "TEXT  ");
   m_pText_CPA_WarnT->SetToolTip(
       _("Time threshold in minutes for TCPA constraints"));
   pCPAGrid->Add(m_pText_CPA_WarnT, 0, wxALL | wxALIGN_RIGHT,
                 group_item_spacing);
 
   //      Lost Targets
-  wxStaticBox* lostBox = new wxStaticBox(panelAIS, wxID_ANY, _("Lost Targets"));
-  wxStaticBoxSizer* lostSizer = new wxStaticBoxSizer(lostBox, wxVERTICAL);
+  wxStaticBox* lostBox = new navpilot_theme::DialogGroup(panelAIS, wxID_ANY, _("Lost Targets"));
+  wxStaticBoxSizer* lostSizer = new navpilot_theme::DialogGroupSizer(lostBox, wxVERTICAL);
   aisSizer->Add(lostSizer, 0, wxALL | wxEXPAND, 3);
 
   wxFlexGridSizer* pLostGrid = new wxFlexGridSizer(2);
@@ -5235,7 +5261,7 @@ void options::CreatePanel_AIS(size_t parent, int border_size,
         "time period"));
   pLostGrid->Add(m_pCheck_Mark_Lost, 1, wxALL, group_item_spacing);
 
-  m_pText_Mark_Lost = new wxTextCtrl(panelAIS, -1, "TEXT  ");
+  m_pText_Mark_Lost = new navpilot_theme::DialogText(panelAIS, -1, "TEXT  ");
   m_pText_Mark_Lost->SetToolTip(
       _("Time in minutes after which targets with no updates are marked as "
         "lost"));
@@ -5249,7 +5275,7 @@ void options::CreatePanel_AIS(size_t parent, int border_size,
         "additional time period"));
   pLostGrid->Add(m_pCheck_Remove_Lost, 1, wxALL, group_item_spacing);
 
-  m_pText_Remove_Lost = new wxTextCtrl(panelAIS, -1, "TEXT  ");
+  m_pText_Remove_Lost = new navpilot_theme::DialogText(panelAIS, -1, "TEXT  ");
   m_pText_Remove_Lost->SetToolTip(_(
       "Time in minutes after which lost targets are removed from the display"));
   pLostGrid->Add(m_pText_Remove_Lost, 1, wxALL | wxALIGN_RIGHT,
@@ -5258,8 +5284,8 @@ void options::CreatePanel_AIS(size_t parent, int border_size,
   if (g_bInlandEcdis) lostSizer->Hide(pLostGrid, true);
 
   //      Display
-  wxStaticBox* displBox = new wxStaticBox(panelAIS, wxID_ANY, _("Display"));
-  wxStaticBoxSizer* displSizer = new wxStaticBoxSizer(displBox, wxHORIZONTAL);
+  wxStaticBox* displBox = new navpilot_theme::DialogGroup(panelAIS, wxID_ANY, _("Display"));
+  wxStaticBoxSizer* displSizer = new navpilot_theme::DialogGroupSizer(displBox, wxHORIZONTAL);
   aisSizer->Add(displSizer, 0, wxALL | wxEXPAND, border_size);
 
   wxFlexGridSizer* pDisplayGrid = new wxFlexGridSizer(2);
@@ -5273,7 +5299,7 @@ void options::CreatePanel_AIS(size_t parent, int border_size,
         "course over ground for the specified number of minutes."));
   pDisplayGrid->Add(m_pCheck_Show_COG, 1, wxALL | wxEXPAND, group_item_spacing);
 
-  m_pText_COG_Predictor = new wxTextCtrl(panelAIS, -1, "TEXT  ");
+  m_pText_COG_Predictor = new navpilot_theme::DialogText(panelAIS, -1, "TEXT  ");
   m_pText_COG_Predictor->SetToolTip(
       _("Set the length in minutes for the COG predictor arrow for AIS "
         "targets."));
@@ -5297,7 +5323,7 @@ void options::CreatePanel_AIS(size_t parent, int border_size,
         "specified number of minutes."));
   pDisplayGrid->Add(m_pCheck_Show_Tracks, 1, wxALL, group_item_spacing);
 
-  m_pText_Track_Length = new wxTextCtrl(panelAIS, -1, "TEXT  ");
+  m_pText_Track_Length = new navpilot_theme::DialogText(panelAIS, -1, "TEXT  ");
   pDisplayGrid->Add(m_pText_Track_Length, 1, wxALL | wxALIGN_RIGHT,
                     group_item_spacing);
 
@@ -5308,7 +5334,7 @@ void options::CreatePanel_AIS(size_t parent, int border_size,
         "indicating they are anchored or moored."));
   pDisplayGrid->Add(m_pCheck_Hide_Moored, 1, wxALL, group_item_spacing);
 
-  m_pText_Moored_Speed = new wxTextCtrl(panelAIS, -1, "TEXT  ");
+  m_pText_Moored_Speed = new navpilot_theme::DialogText(panelAIS, -1, "TEXT  ");
   pDisplayGrid->Add(m_pText_Moored_Speed, 1, wxALL | wxALIGN_RIGHT,
                     group_item_spacing);
 
@@ -5320,7 +5346,7 @@ void options::CreatePanel_AIS(size_t parent, int border_size,
   pDisplayGrid->Add(m_pCheck_Draw_Realtime_Prediction, 1, wxALL,
                     group_item_spacing);
 
-  m_pText_RealtPred_Speed = new wxTextCtrl(panelAIS, -1, "TEXT  ");
+  m_pText_RealtPred_Speed = new navpilot_theme::DialogText(panelAIS, -1, "TEXT  ");
   pDisplayGrid->Add(m_pText_RealtPred_Speed, 1, wxALL | wxALIGN_RIGHT,
                     group_item_spacing);
 
@@ -5332,7 +5358,7 @@ void options::CreatePanel_AIS(size_t parent, int border_size,
         "number of targets exceeds the specified value."));
   pDisplayGrid->Add(m_pCheck_Scale_Priority, 1, wxALL, group_item_spacing);
 
-  m_pText_Scale_Priority = new wxTextCtrl(panelAIS, -1, "TEXT  ");
+  m_pText_Scale_Priority = new navpilot_theme::DialogText(panelAIS, -1, "TEXT  ");
   pDisplayGrid->Add(m_pText_Scale_Priority, 1, wxALL | wxALIGN_RIGHT,
                     group_item_spacing);
 
@@ -5362,7 +5388,7 @@ void options::CreatePanel_AIS(size_t parent, int border_size,
         "the specified value."));
   pDisplayGrid->Add(m_pCheck_Show_Target_Name, 1, wxALL, group_item_spacing);
 
-  m_pText_Show_Target_Name_Scale = new wxTextCtrl(panelAIS, -1, "TEXT     ");
+  m_pText_Show_Target_Name_Scale = new navpilot_theme::DialogText(panelAIS, -1, "TEXT     ");
   pDisplayGrid->Add(m_pText_Show_Target_Name_Scale, 1, wxALL | wxALIGN_RIGHT,
                     group_item_spacing);
 
@@ -5383,9 +5409,9 @@ void options::CreatePanel_AIS(size_t parent, int border_size,
   pDisplayGrid->Add(m_pWplAction, 1, wxALIGN_RIGHT | wxALL, group_item_spacing);
 
   // Rollover
-  wxStaticBox* rolloverBox = new wxStaticBox(panelAIS, wxID_ANY, _("Rollover"));
+  wxStaticBox* rolloverBox = new navpilot_theme::DialogGroup(panelAIS, wxID_ANY, _("Rollover"));
   wxStaticBoxSizer* rolloverSizer =
-      new wxStaticBoxSizer(rolloverBox, wxVERTICAL);
+      new navpilot_theme::DialogGroupSizer(rolloverBox, wxVERTICAL);
   aisSizer->Add(rolloverSizer, 0, wxALL | wxEXPAND, border_size);
 
   pRollover = new wxCheckBox(panelAIS, ID_ROLLOVERBOX,
@@ -5426,8 +5452,8 @@ void options::CreatePanel_AIS(size_t parent, int border_size,
 
   //      Alert Box
   wxStaticBox* alertBox =
-      new wxStaticBox(panelAIS, wxID_ANY, _("CPA/TCPA Alerts"));
-  wxStaticBoxSizer* alertSizer = new wxStaticBoxSizer(alertBox, wxVERTICAL);
+      new navpilot_theme::DialogGroup(panelAIS, wxID_ANY, _("CPA/TCPA Alerts"));
+  wxStaticBoxSizer* alertSizer = new navpilot_theme::DialogGroupSizer(alertBox, wxVERTICAL);
   aisSizer->Add(alertSizer, 0, wxALL | wxEXPAND, group_item_spacing);
 
   wxFlexGridSizer* pAlertGrid = new wxFlexGridSizer(2);
@@ -5443,7 +5469,7 @@ void options::CreatePanel_AIS(size_t parent, int border_size,
       wxCommandEventHandler(options::OnAlertEnableButtonClick), NULL, this);
 
   //   wxButton* m_SelSound =
-  //       new wxButton(panelAIS, ID_AISALERTSELECTSOUND, _("Select Alert
+  //       new navpilot_theme::DialogButton(panelAIS, ID_AISALERTSELECTSOUND, _("Select Alert
   //       Sound"),
   //                    wxDefaultPosition, m_small_button_size, 0);
   //   pAlertGrid->Add(m_SelSound, 0, wxALL | wxALIGN_RIGHT,
@@ -5463,7 +5489,7 @@ void options::CreatePanel_AIS(size_t parent, int border_size,
       this);
 
   wxButton* m_pPlay_Sound =
-      new wxButton(panelAIS, -1, _("Test AIS Alert Sound"), wxDefaultPosition,
+      new navpilot_theme::DialogButton(panelAIS, -1, _("Test AIS Alert Sound"), wxDefaultPosition,
                    m_small_button_size, 0);
   pAlertGrid->Add(m_pPlay_Sound, 0, wxALL | wxALIGN_RIGHT, group_item_spacing);
 
@@ -5485,7 +5511,7 @@ void options::CreatePanel_AIS(size_t parent, int border_size,
       panelAIS, -1, _("Enable Target Alert Acknowledge timeout (min)"));
   pAlertGrid->Add(m_pCheck_Ack_Timout, 1, wxALL, group_item_spacing);
 
-  m_pText_ACK_Timeout = new wxTextCtrl(panelAIS, -1, "TEXT  ");
+  m_pText_ACK_Timeout = new navpilot_theme::DialogText(panelAIS, -1, "TEXT  ");
   pAlertGrid->Add(m_pText_ACK_Timeout, 1, wxALL | wxALIGN_RIGHT,
                   group_item_spacing);
 
@@ -5515,9 +5541,9 @@ void options::CreatePanel_UI(size_t parent, int border_size,
   m_itemBoxSizerFontPanel->Add(langStyleBox, 0, wxEXPAND | wxALL, border_size);
 
   wxStaticBox* itemLangStaticBox =
-      new wxStaticBox(itemPanelFont, wxID_ANY, _("Language"));
+      new navpilot_theme::DialogGroup(itemPanelFont, wxID_ANY, _("Language"));
   wxStaticBoxSizer* itemLangStaticBoxSizer =
-      new wxStaticBoxSizer(itemLangStaticBox, wxVERTICAL);
+      new navpilot_theme::DialogGroupSizer(itemLangStaticBox, wxVERTICAL);
 
   langStyleBox->Add(itemLangStaticBoxSizer, 1, wxEXPAND | wxALL, border_size);
 
@@ -5538,7 +5564,7 @@ void options::CreatePanel_UI(size_t parent, int border_size,
 
   // Fonts
   wxStaticBox* itemFontStaticBox =
-      new wxStaticBox(itemPanelFont, wxID_ANY, _("Fonts"));
+      new navpilot_theme::DialogGroup(itemPanelFont, wxID_ANY, _("Fonts"));
 
   wxSize fontChoiceSize = wxSize(-1, -1);
 
@@ -5552,7 +5578,7 @@ void options::CreatePanel_UI(size_t parent, int border_size,
 #endif
 
   wxStaticBoxSizer* itemFontStaticBoxSizer =
-      new wxStaticBoxSizer(itemFontStaticBox, fLayout);
+      new navpilot_theme::DialogGroupSizer(itemFontStaticBox, fLayout);
   m_itemBoxSizerFontPanel->Add(itemFontStaticBoxSizer, 0, wxEXPAND | wxALL,
                                border_size);
 
@@ -5570,17 +5596,17 @@ void options::CreatePanel_UI(size_t parent, int border_size,
   itemFontStaticBoxSizer->Add(m_itemFontElementListBox, 0, wxALL, border_size);
 
   wxButton* itemFontChooseButton =
-      new wxButton(itemPanelFont, ID_BUTTONFONTCHOOSE, _("Choose Font..."),
+      new navpilot_theme::DialogButton(itemPanelFont, ID_BUTTONFONTCHOOSE, _("Choose Font..."),
                    wxDefaultPosition, wxDefaultSize, 0);
   itemFontStaticBoxSizer->Add(itemFontChooseButton, 0, wxALL, border_size);
 #if defined(__WXGTK__) || defined(__WXQT__)
   wxButton* itemFontColorButton =
-      new wxButton(itemPanelFont, ID_BUTTONFONTCOLOR, _("Choose Font Color..."),
+      new navpilot_theme::DialogButton(itemPanelFont, ID_BUTTONFONTCOLOR, _("Choose Font Color..."),
                    wxDefaultPosition, wxDefaultSize, 0);
   itemFontStaticBoxSizer->Add(itemFontColorButton, 0, wxALL, border_size);
 #endif
   wxButton* itemFontResetButton =
-      new wxButton(itemPanelFont, ID_BUTTONFONT_RESET, _("Reset to Default"),
+      new navpilot_theme::DialogButton(itemPanelFont, ID_BUTTONFONT_RESET, _("Reset to Default"),
                    wxDefaultPosition, wxDefaultSize, 0);
   itemFontStaticBoxSizer->Add(itemFontResetButton, 0, wxALL, border_size);
 
@@ -5592,9 +5618,9 @@ void options::CreatePanel_UI(size_t parent, int border_size,
 
 #if 0
   wxStaticBox* itemStyleStaticBox =
-      new wxStaticBox(itemPanelFont, wxID_ANY, _("Toolbar and Window Style"));
+      new navpilot_theme::DialogGroup(itemPanelFont, wxID_ANY, _("Toolbar and Window Style"));
   wxStaticBoxSizer* itemStyleStaticBoxSizer =
-      new wxStaticBoxSizer(itemStyleStaticBox, wxVERTICAL);
+      new navpilot_theme::DialogGroupSizer(itemStyleStaticBox, wxVERTICAL);
   langStyleBox->Add(itemStyleStaticBoxSizer, 1, wxEXPAND | wxALL, border_size);
 
   m_itemStyleListBox = new wxChoice(itemPanelFont, ID_STYLESCOMBOBOX);
@@ -5610,9 +5636,9 @@ void options::CreatePanel_UI(size_t parent, int border_size,
                                border_size);
 #endif
   wxStaticBox* miscOptionsBox =
-      new wxStaticBox(itemPanelFont, wxID_ANY, _("Interface Options"));
+      new navpilot_theme::DialogGroup(itemPanelFont, wxID_ANY, _("Interface Options"));
   wxStaticBoxSizer* miscOptions =
-      new wxStaticBoxSizer(miscOptionsBox, wxVERTICAL);
+      new navpilot_theme::DialogGroupSizer(miscOptionsBox, wxVERTICAL);
   m_itemBoxSizerFontPanel->Add(miscOptions, 0, wxALL | wxEXPAND, border_size);
 
   pShowStatusBar =
@@ -5646,7 +5672,7 @@ void options::CreatePanel_UI(size_t parent, int border_size,
       new wxCheckBox(itemPanelFont, wxID_ANY, _("Enable Toolbar auto-hide"));
   pToolbarAutoHide->Add(pToolbarAutoHideCB, 0, wxALL, group_item_spacing);
   pToolbarHideSecs =
-      new wxTextCtrl(itemPanelFont, ID_OPTEXTCTRL, "", wxDefaultPosition,
+      new navpilot_theme::DialogText(itemPanelFont, ID_OPTEXTCTRL, "", wxDefaultPosition,
                      wxSize(50, -1), wxTE_RIGHT);
   pToolbarAutoHide->Add(pToolbarHideSecs, 0, wxALL, group_item_spacing);
 
@@ -5700,7 +5726,7 @@ void options::CreatePanel_UI(size_t parent, int border_size,
   miscOptions->Add(pInlandEcdis, 0, wxALL, border_size);
 
   wxButton* itemEcdisHelp =
-      new wxButton(itemPanelFont, ID_BUTTONECDISHELP, _("Inland ECDIS Manual"),
+      new navpilot_theme::DialogButton(itemPanelFont, ID_BUTTONECDISHELP, _("Inland ECDIS Manual"),
                    wxDefaultPosition, wxDefaultSize, 0);
   miscOptions->Add(itemEcdisHelp, 0, wxALL, border_size);
 
@@ -5981,6 +6007,10 @@ void options::CreateControls() {
     group_item_spacing = 1;
   }
 
+#ifdef __WXMSW__
+  border_size = FromDIP(6);
+  group_item_spacing = FromDIP(3);
+#endif
   labelFlags =
       wxSizerFlags(0).Align(wxALIGN_RIGHT).Border(wxALL, group_item_spacing);
   inputFlags = wxSizerFlags(0)
@@ -6024,7 +6054,12 @@ void options::CreateControls() {
 
   int flags = 0;
 
-#ifdef OCPN_OPTIONS_USE_LISTBOOK
+#if defined(__WXMSW__)
+  m_pListbook = new navpilot_theme::DialogBook(itemDialog1, ID_NOTEBOOK,
+      wxDefaultPosition, wxDefaultSize, wxNB_TOP, true);
+  m_pListbook->Connect(wxEVT_COMMAND_LISTBOOK_PAGE_CHANGED,
+      wxListbookEventHandler(options::OnPageChange), NULL, this);
+#elif defined(OCPN_OPTIONS_USE_LISTBOOK)
   flags = wxLB_TOP;
   m_pListbook = new wxListbook(itemDialog1, ID_NOTEBOOK, wxDefaultPosition,
                                wxSize(-1, -1), flags);
@@ -6033,7 +6068,7 @@ void options::CreateControls() {
                        this);
 #else
   flags = wxNB_TOP;
-  m_pListbook = new wxNotebook(itemDialog1, ID_NOTEBOOK, wxDefaultPosition,
+  m_pListbook = new navpilot_theme::DialogBook(itemDialog1, ID_NOTEBOOK, wxDefaultPosition,
                                wxSize(-1, -1), flags);
   m_pListbook->Connect(wxEVT_COMMAND_NOTEBOOK_PAGE_CHANGED,
                        wxNotebookEventHandler(options::OnTopNBPageChange), NULL,
@@ -6047,25 +6082,32 @@ void options::CreateControls() {
 
 #endif
 
+#ifndef __WXMSW__
   CreateListbookIcons();
-
   m_pListbook->SetImageList(m_topImgList);
+#endif
   itemBoxSizer2->Add(m_pListbook, 1, wxALL | wxEXPAND, border_size);
 
   m_OK_Cancel_Apply_buttons = new wxBoxSizer(wxHORIZONTAL);
   itemBoxSizer2->Add(m_OK_Cancel_Apply_buttons, 0, wxALIGN_RIGHT | wxALL,
                      border_size);
 
-  m_OKButton = new wxButton(itemDialog1, xID_OK, _("Ok"));
+  m_OKButton = new navpilot_theme::DialogButton(itemDialog1, xID_OK, _("Ok"));
   m_OKButton->SetDefault();
   m_OK_Cancel_Apply_buttons->Add(m_OKButton, 0, wxALIGN_CENTER_VERTICAL | wxALL,
                                  border_size);
 
-  m_CancelButton = new wxButton(itemDialog1, wxID_CANCEL, _("Cancel"));
+  m_CancelButton = new navpilot_theme::DialogButton(itemDialog1, wxID_CANCEL, _("Cancel"));
+#ifdef __WXMSW__
+  m_CancelButton->SetMinSize(wxSize(FromDIP(100), FromDIP(34)));
+#endif
   m_OK_Cancel_Apply_buttons->Add(m_CancelButton, 0,
                                  wxALIGN_CENTER_VERTICAL | wxALL, border_size);
 
-  m_ApplyButton = new wxButton(itemDialog1, ID_APPLY, _("Apply"));
+  m_ApplyButton = new navpilot_theme::DialogButton(itemDialog1, ID_APPLY, _("Apply"));
+#ifdef __WXMSW__
+  m_ApplyButton->SetMinSize(wxSize(FromDIP(100), FromDIP(34)));
+#endif
   m_OK_Cancel_Apply_buttons->Add(m_ApplyButton, 0,
                                  wxALIGN_CENTER_VERTICAL | wxALL, border_size);
 
@@ -6083,8 +6125,8 @@ void options::CreateControls() {
   CreatePanel_ChartGroups(m_pageCharts, border_size, group_item_spacing);
   CreatePanel_TidesCurrents(m_pageCharts, border_size, group_item_spacing);
 
-  wxNotebook* nb =
-      dynamic_cast<wxNotebook*>(m_pListbook->GetPage(m_pageCharts));
+  navpilot_theme::DialogBook* nb =
+      dynamic_cast<navpilot_theme::DialogBook*>(m_pListbook->GetPage(m_pageCharts));
   if (nb) {
 #ifdef OCPN_OPTIONS_USE_LISTBOOK
     nb->Connect(wxEVT_COMMAND_NOTEBOOK_PAGE_CHANGED,
@@ -6160,7 +6202,7 @@ void options::SetInitialPage(int page_sel, int sub_page) {
   if (sub_page >= 0) {
     for (size_t i = 0; i < m_pListbook->GetPageCount(); i++) {
       wxNotebookPage* pg = m_pListbook->GetPage(i);
-      wxNotebook* nb = dynamic_cast<wxNotebook*>(pg);
+      navpilot_theme::DialogBook* nb = dynamic_cast<navpilot_theme::DialogBook*>(pg);
       if (nb) {
         if (i == (size_t)page_sel) {
           if (sub_page < (int)nb->GetPageCount())
@@ -6177,7 +6219,7 @@ void options::SetInitialPage(int page_sel, int sub_page) {
 void options::SetColorScheme(ColorScheme cs) {
   DimeControl(this);
 
-#ifdef OCPN_OPTIONS_USE_LISTBOOK
+#if defined(OCPN_OPTIONS_USE_LISTBOOK) && !defined(__WXMSW__)
   wxListView* lv = m_pListbook->GetListView();
   lv->SetBackgroundColour(GetBackgroundColour());
 
@@ -7872,7 +7914,7 @@ void options::Finish() {
   m_pListbook->ChangeSelection(0);
   for (size_t i = 0; i < m_pListbook->GetPageCount(); i++) {
     wxNotebookPage* pg = m_pListbook->GetPage(i);
-    wxNotebook* nb = dynamic_cast<wxNotebook*>(pg);
+    navpilot_theme::DialogBook* nb = dynamic_cast<navpilot_theme::DialogBook*>(pg);
     if (nb) nb->ChangeSelection(0);
   }
 
@@ -8586,7 +8628,7 @@ void options::OnSubNBPageChange(wxNotebookEvent& event) {
     if (dynamic_cast<wxWindow*>(event.GetEventObject())) {
       wxWindow* win = dynamic_cast<wxWindow*>(event.GetEventObject());
       wxWindow* parent = dynamic_cast<wxWindow*>(win->GetParent());
-      if (dynamic_cast<wxNotebook*>(parent)) {
+      if (dynamic_cast<navpilot_theme::DialogBook*>(parent)) {
         lastSubPage = event.GetSelection();
         return;
       }
@@ -9507,9 +9549,9 @@ OpenGLOptionsDlg::OpenGLOptionsDlg(wxWindow* parent)
   m_cacheSize =
       new wxStaticText(this, wxID_ANY, _("Size: ") + GetTextureCacheSize());
   wxButton* btnRebuild =
-      new wxButton(this, ID_BUTTON_REBUILD, _("Rebuild Texture Cache"));
+      new navpilot_theme::DialogButton(this, ID_BUTTON_REBUILD, _("Rebuild Texture Cache"));
   wxButton* btnClear =
-      new wxButton(this, ID_BUTTON_CLEAR, _("Clear Texture Cache"));
+      new navpilot_theme::DialogButton(this, ID_BUTTON_CLEAR, _("Clear Texture Cache"));
   btnRebuild->Enable(g_GLOptions.m_bTextureCompressionCaching);
   if (!g_bopengl || g_raster_format == GL_RGB) btnRebuild->Disable();
   btnClear->Enable(g_GLOptions.m_bTextureCompressionCaching);
@@ -9548,8 +9590,8 @@ OpenGLOptionsDlg::OpenGLOptionsDlg(wxWindow* parent)
   mainSizer->Add(flexSizer, 0, wxALL | wxEXPAND, 5);
 
   wxStdDialogButtonSizer* btnSizer = new wxStdDialogButtonSizer();
-  btnSizer->AddButton(new wxButton(this, wxID_OK));
-  btnSizer->AddButton(new wxButton(this, wxID_CANCEL, _("Cancel")));
+  btnSizer->AddButton(new navpilot_theme::DialogButton(this, wxID_OK));
+  btnSizer->AddButton(new navpilot_theme::DialogButton(this, wxID_CANCEL, _("Cancel")));
   btnSizer->Realize();
 
   mainSizer->AddStretchSpacer();
@@ -9748,7 +9790,24 @@ void CanvasConfigSelect::OnPaint(wxPaintEvent& event) {
   int width, height;
   GetSize(&width, &height);
   wxPaintDC dc(this);
-
+#ifdef __WXMSW__
+  const bool dim = navpilot_theme::Dim(global_color_scheme);
+  dc.SetBackground(wxBrush(navpilot_theme::Background(dim)));
+  dc.Clear();
+  dc.SetPen(*wxTRANSPARENT_PEN);
+  dc.SetBrush(wxBrush(m_bSelected
+      ? (dim ? wxColour(49, 73, 104) : wxColour(42, 91, 145))
+      : navpilot_theme::Tile(dim)));
+  dc.DrawRoundedRectangle(0, 0, width - 1, height - 1, FromDIP(6));
+  const int margin = FromDIP(9);
+  dc.SetPen(wxPen(navpilot_theme::Text(dim), FromDIP(2)));
+  dc.SetBrush(*wxTRANSPARENT_BRUSH);
+  dc.DrawRoundedRectangle(margin, margin, width - 2*margin,
+                          height - 2*margin, FromDIP(3));
+  if (GetId() == ID_SCREENCONFIG2)
+    dc.DrawLine(width/2, margin, width/2, height-margin);
+  return;
+#endif
   dc.SetBackground(*wxLIGHT_GREY);
 
   dc.SetPen(*wxTRANSPARENT_PEN);

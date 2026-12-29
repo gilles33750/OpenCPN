@@ -284,7 +284,7 @@ void MarkInfoDlg::Create() {
   bSizer1->SetSizeHints(this);  // set size hints to honour minimum size
 
   // Notebook with fixed width tabs
-  m_notebookProperties = new wxNotebook(this, wxID_ANY, wxDefaultPosition,
+  m_notebookProperties = new navpilot_theme::DialogBook(this, wxID_ANY, wxDefaultPosition,
                                         wxDefaultSize, wxNB_FIXEDWIDTH);
 
   m_panelBasicProperties = new wxScrolledWindow(
@@ -351,10 +351,10 @@ void MarkInfoDlg::Create() {
 
   // Description box
   wxStaticBox* desc_box =
-      new wxStaticBox(m_panelBasicProperties, wxID_ANY, _("Description"));
-  wxStaticBoxSizer* desc_sizer = new wxStaticBoxSizer(desc_box, wxHORIZONTAL);
+      new navpilot_theme::DialogGroup(m_panelBasicProperties, wxID_ANY, _("Description"));
+  wxStaticBoxSizer* desc_sizer = new navpilot_theme::DialogGroupSizer(desc_box, wxHORIZONTAL);
   bSizerBasicProperties->Add(desc_sizer, 1, wxALL | wxEXPAND, 8);
-  m_textDescription = new wxTextCtrl(m_panelBasicProperties, ID_DESCR_CTR_BASIC,
+  m_textDescription = new navpilot_theme::DialogText(m_panelBasicProperties, ID_DESCR_CTR_BASIC,
                                      "", wxDefaultPosition, wxDefaultSize,
                                      wxTE_MULTILINE | wxTE_READONLY);
   m_textDescription->SetMinSize(wxSize(-1, 80));
@@ -362,14 +362,14 @@ void MarkInfoDlg::Create() {
 
   // Description expand button
   m_buttonExtDescription =
-      new wxButton(m_panelBasicProperties, ID_BTN_DESC_BASIC, "...",
+      new navpilot_theme::DialogButton(m_panelBasicProperties, ID_BTN_DESC_BASIC, "...",
                    wxDefaultPosition, wxSize(GetCharHeight() * 15 / 10, -1), 0);
   desc_sizer->Add(m_buttonExtDescription, 0, wxEXPAND);
 
   // Links box
   wxStaticBox* links_box =
-      new wxStaticBox(m_panelBasicProperties, wxID_ANY, _("Links"));
-  wxStaticBoxSizer* links_sizer = new wxStaticBoxSizer(links_box, wxHORIZONTAL);
+      new navpilot_theme::DialogGroup(m_panelBasicProperties, wxID_ANY, _("Links"));
+  wxStaticBoxSizer* links_sizer = new navpilot_theme::DialogGroupSizer(links_box, wxHORIZONTAL);
   bSizerBasicProperties->Add(links_sizer, 1, wxALL | wxEXPAND, 8);
 
 #ifndef __ANDROID__  // wxSimpleHtmlListBox is broken on Android....
@@ -407,7 +407,7 @@ void MarkInfoDlg::Create() {
   wxBoxSizer* bSizer9 = new wxBoxSizer(wxHORIZONTAL);
 
   m_buttonAddLink =
-      new wxButton(m_panelBasicProperties, wxID_ANY, _("Add new"),
+      new navpilot_theme::DialogButton(m_panelBasicProperties, wxID_ANY, _("Add new"),
                    wxDefaultPosition, wxDefaultSize, wxBU_EXACTFIT);
   bSizer9->Add(m_buttonAddLink, 0, wxALL, 5);
 
@@ -426,7 +426,7 @@ void MarkInfoDlg::Create() {
   bSizer15 = new wxBoxSizer(wxVERTICAL);
 
   m_textCtrlExtDescription =
-      new wxTextCtrl(m_panelDescription, ID_DESCR_CTR_DESC, "",
+      new navpilot_theme::DialogText(m_panelDescription, ID_DESCR_CTR_DESC, "",
                      wxDefaultPosition, wxDefaultSize, wxTE_MULTILINE);
   bSizer15->Add(m_textCtrlExtDescription, 1, wxALL | wxEXPAND, 5);
 
@@ -451,7 +451,7 @@ void MarkInfoDlg::Create() {
   m_notebookProperties->AddPage(m_panelExtendedProperties, _("Extended"),
                                 false);
 
-  sbSizerExtProperties = new wxStaticBoxSizer(
+  sbSizerExtProperties = new navpilot_theme::DialogGroupSizer(
       wxVERTICAL, m_panelExtendedProperties, _("Extended Properties"));
   wxFlexGridSizer* gbSizerInnerExtProperties = new wxFlexGridSizer(3, 0, 0);
   gbSizerInnerExtProperties->AddGrowableCol(2);
@@ -474,14 +474,14 @@ void MarkInfoDlg::Create() {
                                         wxID_ANY, _("Show at scale > 1 :"));
   gbSizerInnerExtProperties->Add(m_staticTextScaMin, 0, wxALIGN_CENTRE_VERTICAL,
                                  0);
-  m_textScaMin = new wxTextCtrl(sbSizerExtProperties->GetStaticBox(), wxID_ANY);
+  m_textScaMin = new navpilot_theme::DialogText(sbSizerExtProperties->GetStaticBox(), wxID_ANY);
   gbSizerInnerExtProperties->Add(m_textScaMin, 0, wxALL | wxEXPAND, 5);
   gbSizerInnerExtProperties->Add(0, 0, 1, wxEXPAND, 0);
   m_staticTextScaMax = new wxStaticText(sbSizerExtProperties->GetStaticBox(),
                                         wxID_ANY, _("Show at scale < 1 :"));
   gbSizerInnerExtProperties->Add(m_staticTextScaMax, 0, wxALIGN_CENTRE_VERTICAL,
                                  0);
-  m_textScaMax = new wxTextCtrl(sbSizerExtProperties->GetStaticBox(), wxID_ANY);
+  m_textScaMax = new navpilot_theme::DialogText(sbSizerExtProperties->GetStaticBox(), wxID_ANY);
   gbSizerInnerExtProperties->Add(m_textScaMax, 0, wxALL | wxEXPAND, 5);
 
   m_checkBoxShowNameExt =
@@ -495,7 +495,7 @@ void MarkInfoDlg::Create() {
   gbSizerInnerExtProperties->Add(m_staticTextShowNameExt);
   gbSizerInnerExtProperties->Add(0, 0, 1, wxEXPAND, 0);
 
-  sbRangeRingsExtProperties = new wxStaticBoxSizer(
+  sbRangeRingsExtProperties = new navpilot_theme::DialogGroupSizer(
       wxVERTICAL, sbSizerExtProperties->GetStaticBox(), _("Range rings"));
   wxFlexGridSizer* gbRRExtProperties = new wxFlexGridSizer(4, 0, 0);
   gbRRExtProperties->AddGrowableCol(0);
@@ -521,7 +521,7 @@ void MarkInfoDlg::Create() {
   gbRRExtProperties->Add(m_ChoiceWaypointRangeRingsNumber, 0, wxALL | wxEXPAND,
                          5);
   m_textWaypointRangeRingsStep =
-      new wxTextCtrl(sbSizerExtProperties->GetStaticBox(), wxID_ANY, _("0.05"),
+      new navpilot_theme::DialogText(sbSizerExtProperties->GetStaticBox(), wxID_ANY, _("0.05"),
                      wxDefaultPosition, wxDefaultSize, 0);
   gbRRExtProperties->Add(m_textWaypointRangeRingsStep, 0, wxALL | wxEXPAND, 5);
 
@@ -550,7 +550,7 @@ void MarkInfoDlg::Create() {
   gbSizerInnerExtProperties2->Add(m_staticTextGuid, 0, wxALIGN_CENTRE_VERTICAL,
                                   0);
   m_textCtrlGuid =
-      new wxTextCtrl(sbSizerExtProperties->GetStaticBox(), wxID_ANY, "",
+      new navpilot_theme::DialogText(sbSizerExtProperties->GetStaticBox(), wxID_ANY, "",
                      wxDefaultPosition, wxDefaultSize, wxTE_READONLY);
   m_textCtrlGuid->SetEditable(false);
   gbSizerInnerExtProperties2->Add(m_textCtrlGuid, 0, wxALL | wxEXPAND, 5);
@@ -596,7 +596,7 @@ void MarkInfoDlg::Create() {
   gbSizerInnerExtProperties1->Add(m_staticTextArrivalRadius, 0,
                                   wxALIGN_CENTRE_VERTICAL, 0);
   m_textArrivalRadius =
-      new wxTextCtrl(sbSizerExtProperties->GetStaticBox(), wxID_ANY, "",
+      new navpilot_theme::DialogText(sbSizerExtProperties->GetStaticBox(), wxID_ANY, "",
                      wxDefaultPosition, wxDefaultSize, 0);
   m_textArrivalRadius->SetToolTip(
       _("Distance from the waypoint at which OpenCPN will consider the "
@@ -615,7 +615,7 @@ void MarkInfoDlg::Create() {
   gbSizerInnerExtProperties1->Add(m_staticTextPlSpeed, 0,
                                   wxALIGN_CENTRE_VERTICAL, 0);
   m_textCtrlPlSpeed =
-      new wxTextCtrl(sbSizerExtProperties->GetStaticBox(), wxID_ANY, "",
+      new navpilot_theme::DialogText(sbSizerExtProperties->GetStaticBox(), wxID_ANY, "",
                      wxDefaultPosition, wxDefaultSize, 0);
   m_textCtrlPlSpeed->SetToolTip(_(
       "Enter the planned vessel speed for the leg FOLLOWING this waypoint. "
@@ -691,9 +691,9 @@ void MarkInfoDlg::Create() {
   btnSizer->Add(0, 0, 1, wxEXPAND);  // spacer
 
   m_sdbSizerButtons = new wxStdDialogButtonSizer();
-  m_buttonOkay = new wxButton(this, wxID_OK);
+  m_buttonOkay = new navpilot_theme::DialogButton(this, wxID_OK);
   m_sdbSizerButtons->AddButton(m_buttonOkay);
-  m_sdbSizerButtons->AddButton(new wxButton(this, wxID_CANCEL, _("Cancel")));
+  m_sdbSizerButtons->AddButton(new navpilot_theme::DialogButton(this, wxID_CANCEL, _("Cancel")));
   m_sdbSizerButtons->Realize();
   btnSizer->Add(m_sdbSizerButtons, 0, wxALL, 5);
 
@@ -1858,9 +1858,9 @@ SaveDefaultsDialog::SaveDefaultsDialog(MarkInfoDlg* parent)
   bSizer1->Add(fgSizer1, 0, wxALL | wxEXPAND, 5);
 
   StdDialogButtonSizer1 = new wxStdDialogButtonSizer();
-  StdDialogButtonSizer1->AddButton(new wxButton(this, wxID_OK));
+  StdDialogButtonSizer1->AddButton(new navpilot_theme::DialogButton(this, wxID_OK));
   StdDialogButtonSizer1->AddButton(
-      new wxButton(this, wxID_CANCEL, _("Cancel")));
+      new navpilot_theme::DialogButton(this, wxID_CANCEL, _("Cancel")));
   StdDialogButtonSizer1->Realize();
   bSizer1->Add(StdDialogButtonSizer1, 0, wxALL | wxEXPAND, 5);
 

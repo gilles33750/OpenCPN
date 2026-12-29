@@ -42,6 +42,7 @@
 #include <wx/dirctrl.h>
 #include <wx/frame.h>
 #include <wx/listbook.h>
+#include "custom_navpilot_book_fwd.h"
 #include <wx/listctrl.h>
 #include <wx/scrolwin.h>
 #include <wx/spinctrl.h>
@@ -399,7 +400,9 @@ public:
   // Should we show tooltips?
   static bool ShowToolTips(void);
 
-#ifdef OCPN_OPTIONS_USE_LISTBOOK
+#if defined(__WXMSW__)
+  navpilot_theme::DialogBook* m_pListbook;
+#elif defined(OCPN_OPTIONS_USE_LISTBOOK)
   wxListbook *m_pListbook;
 #else
   wxNotebook *m_pListbook;
@@ -792,7 +795,7 @@ private:
   wxGenericDirCtrl *allAvailableCtl, *defaultAllCtl;
   wxTreeCtrl *m_pActiveChartsTree, *lastSelectedCtl;
   wxTreeItemId lastDeletedItem;
-  wxNotebook *m_GroupNB;
+  navpilot_theme::DialogBook* m_GroupNB;
   wxFont *iFont;
   wxFont *dialogFont;
 

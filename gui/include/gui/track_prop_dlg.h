@@ -47,6 +47,7 @@
 #include <wx/intl.h>
 #include <wx/listctrl.h>
 #include <wx/notebook.h>
+#include "custom_navpilot_book_fwd.h"
 #include <wx/panel.h>
 #include <wx/radiobut.h>
 #include <wx/scrolwin.h>
@@ -108,7 +109,7 @@ private:
   void OnActivate(wxActivateEvent& event);
 
 protected:
-  wxNotebook* m_notebook1;
+  navpilot_theme::DialogBook* m_notebook1;
   wxScrolledWindow* m_panelBasic;
   wxStaticText* m_stName;
   wxTextCtrl* m_tName;

@@ -32,6 +32,7 @@
 #include "route_prop_dlg.h"
 #include "route_prop_dlg_impl.h"
 #include "styles.h"
+#include "custom_navpilot_dialog_theme.h"
 
 #if wxCHECK_VERSION(3, 1, 2)
 #define CELL_EDITABLE wxDATAVIEW_CELL_EDITABLE
@@ -86,7 +87,7 @@ RoutePropDlg::RoutePropDlg(wxWindow* parent, wxWindowID id,
   bSizerMain = new wxBoxSizer(wxVERTICAL);
 
   m_ntbRteProp =
-      new wxNotebook(this, wxID_ANY, wxDefaultPosition, wxDefaultSize, 0);
+      new navpilot_theme::DialogBook(this, wxID_ANY, wxDefaultPosition, wxDefaultSize, 0);
   m_pnlBasic = new wxPanel(m_ntbRteProp, wxID_ANY, wxDefaultPosition,
                            wxDefaultSize, wxTAB_TRAVERSAL);
   wxBoxSizer* bSizerData;
@@ -100,7 +101,7 @@ RoutePropDlg::RoutePropDlg(wxWindow* parent, wxWindowID id,
   m_stName->Wrap(-1);
   bSizerName->Add(m_stName, 0, wxALIGN_CENTER_VERTICAL | wxALL, 5);
 
-  m_tcName = new wxTextCtrl(m_pnlBasic, wxID_ANY, "", wxDefaultPosition,
+  m_tcName = new navpilot_theme::DialogText(m_pnlBasic, wxID_ANY, "", wxDefaultPosition,
                             wxDefaultSize, 0);
   bSizerName->Add(m_tcName, 1, wxALL, 5);
 
@@ -114,7 +115,7 @@ RoutePropDlg::RoutePropDlg(wxWindow* parent, wxWindowID id,
   m_stFrom->Wrap(-1);
   bSizerFromTo->Add(m_stFrom, 0, wxALIGN_CENTER_VERTICAL | wxALL, 5);
 
-  m_tcFrom = new wxTextCtrl(m_pnlBasic, wxID_ANY, "", wxDefaultPosition,
+  m_tcFrom = new navpilot_theme::DialogText(m_pnlBasic, wxID_ANY, "", wxDefaultPosition,
                             wxDefaultSize, 0);
   bSizerFromTo->Add(m_tcFrom, 1, wxALL, 5);
 
@@ -123,7 +124,7 @@ RoutePropDlg::RoutePropDlg(wxWindow* parent, wxWindowID id,
   m_stTo->Wrap(-1);
   bSizerFromTo->Add(m_stTo, 0, wxALIGN_CENTER_VERTICAL | wxALL, 5);
 
-  m_tcTo = new wxTextCtrl(m_pnlBasic, wxID_ANY, "", wxDefaultPosition,
+  m_tcTo = new navpilot_theme::DialogText(m_pnlBasic, wxID_ANY, "", wxDefaultPosition,
                           wxDefaultSize, 0);
   bSizerFromTo->Add(m_tcTo, 1, wxALL, 5);
 
@@ -144,7 +145,7 @@ RoutePropDlg::RoutePropDlg(wxWindow* parent, wxWindowID id,
   m_stDistTotal->Wrap(-1);
   bSizerDistance->Add(m_stDistTotal, 0, wxALL, 5);
 
-  m_tcDistance = new wxTextCtrl(m_pnlBasic, wxID_ANY, "", wxDefaultPosition,
+  m_tcDistance = new navpilot_theme::DialogText(m_pnlBasic, wxID_ANY, "", wxDefaultPosition,
                                 wxDefaultSize, wxTE_READONLY);
   m_tcDistance->SetToolTip(
       _("Total route distance calculated using rhumb line (Mercator) distances "
@@ -165,7 +166,7 @@ RoutePropDlg::RoutePropDlg(wxWindow* parent, wxWindowID id,
   m_stPlanSpeed->Wrap(-1);
   bSizerSpeed->Add(m_stPlanSpeed, 0, wxALL, 5);
 
-  m_tcPlanSpeed = new wxTextCtrl(m_pnlBasic, wxID_ANY, "", wxDefaultPosition,
+  m_tcPlanSpeed = new navpilot_theme::DialogText(m_pnlBasic, wxID_ANY, "", wxDefaultPosition,
                                  wxDefaultSize, wxTE_PROCESS_ENTER);
   m_tcPlanSpeed->SetToolTip(
       _("Default speed in knots used for route time calculations. This speed "
@@ -188,7 +189,7 @@ RoutePropDlg::RoutePropDlg(wxWindow* parent, wxWindowID id,
   m_stEnroute->Wrap(-1);
   bSizerEnroute->Add(m_stEnroute, 0, wxALL, 5);
 
-  m_tcEnroute = new wxTextCtrl(m_pnlBasic, wxID_ANY, "", wxDefaultPosition,
+  m_tcEnroute = new navpilot_theme::DialogText(m_pnlBasic, wxID_ANY, "", wxDefaultPosition,
                                wxDefaultSize, wxTE_READONLY);
   m_tcEnroute->SetToolTip(
       _("Estimated total time to complete the route based on planned speeds "
@@ -442,13 +443,13 @@ RoutePropDlg::RoutePropDlg(wxWindow* parent, wxWindowID id,
   bSizerAdvanced->Add(m_stDescription, 0, wxALL, 5);
 
   m_tcDescription =
-      new wxTextCtrl(m_pnlAdvanced, wxID_ANY, "", wxDefaultPosition,
+      new navpilot_theme::DialogText(m_pnlAdvanced, wxID_ANY, "", wxDefaultPosition,
                      wxDefaultSize, wxTE_MULTILINE);
   bSizerAdvanced->Add(m_tcDescription, 0, wxALL | wxEXPAND, 5);
 
   wxStaticBoxSizer* sbSizerLinks;
-  sbSizerLinks = new wxStaticBoxSizer(
-      new wxStaticBox(m_pnlAdvanced, wxID_ANY, _("Links")), wxVERTICAL);
+  sbSizerLinks = new navpilot_theme::DialogGroupSizer(
+      new navpilot_theme::DialogGroup(m_pnlAdvanced, wxID_ANY, _("Links")), wxVERTICAL);
 
   m_scrolledWindowLinks = new wxScrolledWindow(
       sbSizerLinks->GetStaticBox(), wxID_ANY, wxDefaultPosition, wxDefaultSize,
@@ -493,7 +494,7 @@ RoutePropDlg::RoutePropDlg(wxWindow* parent, wxWindowID id,
   wxBoxSizer* bSizerLinkBtns;
   bSizerLinkBtns = new wxBoxSizer(wxHORIZONTAL);
 
-  m_btnAddLink = new wxButton(m_scrolledWindowLinks, wxID_ANY, _("Add"),
+  m_btnAddLink = new navpilot_theme::DialogButton(m_scrolledWindowLinks, wxID_ANY, _("Add"),
                               wxDefaultPosition, wxDefaultSize, 0);
   bSizerLinkBtns->Add(m_btnAddLink, 0, wxALL, 5);
 
@@ -539,7 +540,7 @@ RoutePropDlg::RoutePropDlg(wxWindow* parent, wxWindowID id,
   wxWrapSizer* wSizerCustomBtns;
   wSizerCustomBtns = new wxWrapSizer(wxHORIZONTAL, wxWRAPSIZER_DEFAULT_FLAGS);
 
-  m_btnPrint = new wxButton(this, wxID_ANY, _("Print"), wxDefaultPosition,
+  m_btnPrint = new navpilot_theme::DialogButton(this, wxID_ANY, _("Print"), wxDefaultPosition,
                             wxDefaultSize, 0);
   wSizerCustomBtns->Add(m_btnPrint, 0, wxALIGN_CENTER_VERTICAL | wxALL, 5);
 
@@ -547,7 +548,7 @@ RoutePropDlg::RoutePropDlg(wxWindow* parent, wxWindowID id,
   m_btnPrint->Hide();
 #endif
 
-  m_btnExtend = new wxButton(this, wxID_ANY, _("Extend"), wxDefaultPosition,
+  m_btnExtend = new navpilot_theme::DialogButton(this, wxID_ANY, _("Extend"), wxDefaultPosition,
                              wxDefaultSize, 0);
   m_btnExtend->SetToolTip(_(
       "Extend this route by connecting it to another route. The button is "
@@ -557,16 +558,16 @@ RoutePropDlg::RoutePropDlg(wxWindow* parent, wxWindowID id,
       "(or have a waypoint very close to the last point of this route)."));
   wSizerCustomBtns->Add(m_btnExtend, 0, wxALIGN_CENTER_VERTICAL | wxALL, 5);
 
-  m_btnSplit = new wxButton(this, wxID_ANY, _("Split"), wxDefaultPosition,
+  m_btnSplit = new navpilot_theme::DialogButton(this, wxID_ANY, _("Split"), wxDefaultPosition,
                             wxDefaultSize, 0);
   wSizerCustomBtns->Add(m_btnSplit, 0, wxALIGN_CENTER_VERTICAL | wxALL, 5);
 
   wSizerCustomBtns->Add(0, 0, 1, wxEXPAND, 5);
 
   m_sdbSizerBtns = new wxStdDialogButtonSizer();
-  m_sdbSizerBtnsOK = new wxButton(this, wxID_OK);
+  m_sdbSizerBtnsOK = new navpilot_theme::DialogButton(this, wxID_OK);
   m_sdbSizerBtns->AddButton(m_sdbSizerBtnsOK);
-  m_sdbSizerBtnsCancel = new wxButton(this, wxID_CANCEL, _("Cancel"));
+  m_sdbSizerBtnsCancel = new navpilot_theme::DialogButton(this, wxID_CANCEL, _("Cancel"));
   m_sdbSizerBtns->AddButton(m_sdbSizerBtnsCancel);
   m_sdbSizerBtns->Realize();
 

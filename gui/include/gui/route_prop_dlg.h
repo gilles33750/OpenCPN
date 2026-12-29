@@ -24,6 +24,7 @@
 #include <wx/intl.h>
 #include <wx/menu.h>
 #include <wx/notebook.h>
+#include "custom_navpilot_book_fwd.h"
 #include <wx/panel.h>
 #include <wx/scrolwin.h>
 #include <wx/settings.h>
@@ -63,7 +64,7 @@ private:
   ObservableListener navobj_del_route_listener;
 
 protected:
-  wxNotebook* m_ntbRteProp;
+  navpilot_theme::DialogBook* m_ntbRteProp;
   wxPanel* m_pnlBasic;
   wxStaticText* m_stName;
   wxTextCtrl* m_tcName;

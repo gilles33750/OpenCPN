@@ -33,6 +33,7 @@
 #include <wx/list.h>
 #include <wx/listctrl.h>
 #include <wx/notebook.h>
+#include "custom_navpilot_book_fwd.h"
 #include <wx/panel.h>
 #include <wx/stattext.h>
 #include <wx/textctrl.h>
@@ -166,7 +167,7 @@ private:
   void OnShowAllLayCBClicked(wxCommandEvent &event);
 
   // properties
-  wxNotebook *m_pNotebook;
+  navpilot_theme::DialogBook* m_pNotebook;
   wxPanel *m_pPanelRte;
   wxPanel *m_pPanelTrk;
   wxPanel *m_pPanelWpt;
