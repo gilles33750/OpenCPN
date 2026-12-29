@@ -73,8 +73,8 @@ extern AISTargetQueryDialog *g_pais_query_dialog_active;
 
 static float CustomAisShipScale(float original, double chartScale,
                                 int importance, double dipRatio) {
-  // Double the ship symbol at navigation scales, reducing progressively
-  // on overview charts while retaining a readable minimum.
+  // Preserve the V2.3 aspect ratio and zoom response, but reduce both axes
+  // uniformly by 20% following the on-board display feedback.
   if (!std::isfinite(dipRatio) || dipRatio <= 0.0) dipRatio = 1.0;
   if (!std::isfinite(original) || original <= 0.0) original = dipRatio;
   if (!std::isfinite(chartScale) || chartScale <= 0.0) chartScale = 100000.0;
@@ -86,7 +86,9 @@ static float CustomAisShipScale(float original, double chartScale,
   const double minLength = (14.0 + 16.0 * weight) * dipRatio;
   const int clampedImportance = std::max(50, std::min(100, importance));
   const double hullLength = 24 * clampedImportance / 100 + 6 * clampedImportance / 100;
-  return static_cast<float>(std::max(original * factor, minLength / hullLength));
+  constexpr double visualAdjustment = 0.80;
+  return static_cast<float>(visualAdjustment *
+                            std::max(original * factor, minLength / hullLength));
 }
 
 int ImportanceSwitchPoint = 100;
