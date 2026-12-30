@@ -6036,7 +6036,9 @@ void ChartCanvas::ShipDrawLargeScale(ocpnDC &dc,
   if (SHIP_NORMAL == m_ownship_state)
     dc.SetBrush(wxBrush(ShipColor(), wxBRUSHSTYLE_TRANSPARENT));
   else
-    dc.SetBrush(wxBrush(GetGlobalColor("YELO1")));
+    dc.SetBrush(wxBrush(navpilot_symbols::Night(global_color_scheme)
+                            ? navpilot_symbols::Yellow()
+                            : GetGlobalColor("YELO1")));
 
   dc.DrawEllipse(lShipMidPoint.m_x - 10, lShipMidPoint.m_y - 10, 20, 20);
   dc.DrawEllipse(lShipMidPoint.m_x - 6, lShipMidPoint.m_y - 6, 12, 12);
@@ -6407,7 +6409,8 @@ void ChartCanvas::ShipDraw(ocpnDC &dc) {
   // TODO: fix to include actual size of boat that will be rendered
   int img_height = 0;
   if (bb_screen.PointInBox(lShipMidPoint, 20)) {
-    if (false)  // Keep the previously requested silhouette at every zoom.
+    if (GetVP().chart_scale >
+        300000)  // According to S52, this should be 50,000
     {
       ShipDrawLargeScale(dc, lShipMidPoint);
       img_height = 20;

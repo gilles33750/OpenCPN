@@ -69,6 +69,7 @@
 #include "chartdb.h"
 #include "chartimg.h"
 #include "chcanv.h"
+#include "custom_navpilot_night_symbols.h"
 #include "ch_info_win.h"
 #include "cm93.h"  // for chart outline draw
 #include "color_handler.h"
@@ -2246,7 +2247,8 @@ void glChartCanvas::ShipDraw(ocpnDC &dc) {
     if (g_GLOptions.m_GLLineSmoothing) glEnable(GL_LINE_SMOOTH);
     if (g_GLOptions.m_GLPolygonSmoothing) glEnable(GL_POLYGON_SMOOTH);
 
-    if (false)  // Keep the previously requested silhouette at every zoom.
+    if (m_pParentCanvas->GetVP().chart_scale >
+        300000)  // According to S52, this should be 50,000
     {
       float scale_factor = 1.0;
       // Scale the generic icon to ChartScaleFactor, slightly softened....
@@ -2266,12 +2268,15 @@ void glChartCanvas::ShipDraw(ocpnDC &dc) {
       float v = (nominal_ownship_size_pixels * scale_factor) / 3;
 
       wxPen ppSmallScaleShip;
+      const bool night = navpilot_symbols::Night(global_color_scheme);
       if (SHIP_NORMAL == m_pParentCanvas->m_ownship_state)
         ppSmallScaleShip =
-            wxPen(GetGlobalColor("URED"), v / 5, wxPENSTYLE_SOLID);
+            wxPen(night ? navpilot_symbols::Red() : GetGlobalColor("URED"),
+                  v / 5, wxPENSTYLE_SOLID);
       else
         ppSmallScaleShip =
-            wxPen(GetGlobalColor("YELO1"), v / 5, wxPENSTYLE_SOLID);
+            wxPen(night ? navpilot_symbols::Yellow() : GetGlobalColor("YELO1"),
+                  v / 5, wxPENSTYLE_SOLID);
       dc.SetPen(ppSmallScaleShip);
 
       dc.SetBrush(wxBrush(GetGlobalColor("URED"), wxBRUSHSTYLE_TRANSPARENT));
