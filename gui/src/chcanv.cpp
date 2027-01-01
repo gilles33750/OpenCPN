@@ -122,6 +122,7 @@
 #include "undo.h"
 #include "user_colors.h"
 #include "custom_navpilot_night_symbols.h"
+#include "custom_navpilot_ownship_overview.h"
 
 #include "s57_ocpn_utils.h"
 
@@ -6409,10 +6410,23 @@ void ChartCanvas::ShipDraw(ocpnDC &dc) {
   // TODO: fix to include actual size of boat that will be rendered
   int img_height = 0;
   if (bb_screen.PointInBox(lShipMidPoint, 20)) {
-    if (GetVP().chart_scale >
-        300000)  // According to S52, this should be 50,000
-    {
-      ShipDrawLargeScale(dc, lShipMidPoint);
+    if (navpilot_ownship::Overview(GetVP().chart_scale)) {
+      if (SHIP_NORMAL == m_ownship_state) {
+        const float scale = navpilot_ownship::AisScale(
+            g_current_monitor_dip_px_ratio, g_Platform->GetDisplayDPmm(),
+            g_ShipScaleFactorExp);
+        const auto triangle = navpilot_ownship::Triangle(icon_rad, scale);
+        wxPoint points[3];
+        for (size_t i = 0; i < triangle.size(); ++i)
+          points[i] = wxPoint(triangle[i].x, triangle[i].y);
+        dc.SetPen(wxPen(GetGlobalColor("UBLCK"), 1));
+        dc.SetBrush(wxBrush(ShipColor()));
+        dc.StrokePolygon(3, points, wxRound(lShipMidPoint.m_x),
+                         wxRound(lShipMidPoint.m_y));
+      } else {
+        // Keep the existing warning symbol for degraded/invalid GPS.
+        ShipDrawLargeScale(dc, lShipMidPoint);
+      }
       img_height = 20;
     } else {
       wxImage pos_image;

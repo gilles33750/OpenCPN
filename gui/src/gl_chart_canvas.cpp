@@ -70,6 +70,7 @@
 #include "chartimg.h"
 #include "chcanv.h"
 #include "custom_navpilot_night_symbols.h"
+#include "custom_navpilot_ownship_overview.h"
 #include "ch_info_win.h"
 #include "cm93.h"  // for chart outline draw
 #include "color_handler.h"
@@ -2247,9 +2248,28 @@ void glChartCanvas::ShipDraw(ocpnDC &dc) {
     if (g_GLOptions.m_GLLineSmoothing) glEnable(GL_LINE_SMOOTH);
     if (g_GLOptions.m_GLPolygonSmoothing) glEnable(GL_POLYGON_SMOOTH);
 
-    if (m_pParentCanvas->GetVP().chart_scale >
-        300000)  // According to S52, this should be 50,000
-    {
+    if (navpilot_ownship::Overview(m_pParentCanvas->GetVP().chart_scale) &&
+        SHIP_NORMAL == m_pParentCanvas->m_ownship_state) {
+      // Draw the same nominal triangle as a standard AIS vessel, in the
+      // ownship colour, with an outline and the existing heading angle.
+      const double dpmm = g_Platform->GetDisplayDPmm();
+      const double dpi = g_Platform->GetDisplayDIPMult(wxTheApp->GetTopWindow());
+      const int outline = static_cast<int>(
+          1.4 * std::max(2.0, dpmm / (4.0 / dpi)));
+      const float scale = navpilot_ownship::AisScale(
+          g_current_monitor_dip_px_ratio, g_Platform->GetDisplayDPmm(),
+          g_ShipScaleFactorExp);
+      const auto triangle = navpilot_ownship::Triangle(icon_rad, scale);
+      wxPoint points[3];
+      for (size_t i = 0; i < triangle.size(); ++i)
+        points[i] = wxPoint(triangle[i].x, triangle[i].y);
+      dc.SetPen(wxPen(GetGlobalColor("UBLCK"), outline));
+      dc.SetBrush(wxBrush(m_pParentCanvas->ShipColor()));
+      dc.StrokePolygon(3, points, wxRound(lShipMidPoint.m_x),
+                       wxRound(lShipMidPoint.m_y));
+      img_height = 20;
+    } else if (navpilot_ownship::Overview(m_pParentCanvas->GetVP().chart_scale)) {
+      // Preserve the overview warning for degraded/invalid GPS.
       float scale_factor = 1.0;
       // Scale the generic icon to ChartScaleFactor, slightly softened....
       if ((g_ChartScaleFactorExp > 1.0) && (g_OwnShipIconType == 0))
